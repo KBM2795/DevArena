@@ -123,7 +123,7 @@ export function SocialProof() {
         restDelta: 0.001
     });
 
-    const text = "At  DevArena";
+    const text = "At DevArena";
     const characters = text.split("");
     const centerIndex = Math.floor(characters.length / 2);
 
@@ -163,9 +163,9 @@ export function SocialProof() {
                 className="relative box-border flex h-[90vh] items-start pt-[20vh] justify-center gap-[2vw] overflow-hidden bg-[#f5f4f3] p-[2vw]"
             >
                 <div
-                    className="w-full max-w-4xl text-center text-6xl md:text-8xl font-bold uppercase tracking-tighter text-[#1A1A1A]"
+                    className="md:w-full md:max-w-6xl text-center text-5xl md:text-8xl font-bold uppercase tracking-tighter text-[#1A1A1A]"
                     style={{
-                        perspective: "400px",
+                        perspective: "500px",
                     }}
                 >
                     {characters.map((char, index) => (
