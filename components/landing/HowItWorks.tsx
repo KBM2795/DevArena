@@ -9,9 +9,9 @@ const features = [
         description: "Choose from 50+ industry-standard tasks.",
         href: "#challenges",
         cta: "Start Solving",
-        className: "col-span-3 lg:col-span-1 rounded-3xl shadow-xl bg-white overflow-hidden min-h-[22rem]",
+        className: "col-span-3 lg:col-span-1 rounded-3xl z-5 shadow-xl bg-white overflow-hidden min-h-[22rem]",
         background: (
-            <div className="absolute right-[-30px] top-[-30px] w-80 h-80 pointer-events-none">
+            <div className="absolute right-[-30px] top-[-30px] w-80 h-80 pointer-events-none z-0">
                 <Image
                     src="/assets/clay/aim.png"
                     alt="Target Aim"
@@ -28,9 +28,9 @@ const features = [
         description: "Solve in VS Code. Push to GitHub.",
         href: "#",
         cta: "Read Docs",
-        className: "col-span-3 lg:col-span-2 rounded-3xl shadow-xl bg-white overflow-hidden min-h-[22rem]",
+        className: "col-span-3 lg:col-span-2 rounded-3xl z-5 shadow-xl bg-white overflow-hidden min-h-[22rem]",
         background: (
-            <div className="absolute right-[-40px] top-[-30px] w-96 h-96 pointer-events-none">
+            <div className="absolute right-[-40px] top-[-30px] z-0 w-96 h-96 pointer-events-none">
                 <Image
                     src="/assets/clay/codingBracket.png"
                     alt="Coding Brackets"
@@ -47,9 +47,9 @@ const features = [
         description: "Our AI Agent reviews your repo instantly for architecture & logic. Top scorers get direct interview invites.",
         href: "#",
         cta: "View Leaderboard",
-        className: "col-span-3 lg:col-span-3 rounded-3xl shadow-xl bg-white overflow-hidden min-h-[20rem]",
+        className: "col-span-3 lg:col-span-3 rounded-3xl z-5 shadow-xl bg-white text-black overflow-hidden min-h-[20rem]",
         background: (
-            <div className="absolute right-[-60px] md:right-[-10px] top-[-60px] md:top-[-150px] md:w-[600px] md:h-[600px] w-[400px] h-[400px] pointer-events-none opacity-100">
+            <div className="absolute right-[-60px] md:right-[-10px] top-[-60px] md:top-[-150px] z-0 md:w-[600px] md:h-[600px] w-[400px] h-[400px] pointer-events-none opacity-100">
                 <Image
                     src="/assets/clay/rocket.png"
                     alt="Rocket Launch"
