@@ -7,10 +7,6 @@ export function CTA() {
         <section className="py-24 px-4 md:px-8 relative">
             <div className="container mx-auto max-w-7xl relative">
                 <div className="bg-[#F6F6F3] rounded-[48px] p-8 md:p-20 text-center relative overflow-hidden flex flex-col items-center justify-center min-h-[500px]">
-                    {/* Background Gradients */}
-                    <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-white/5 to-transparent pointer-events-none" />
-                    <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-indigo-500/20 rounded-full blur-[100px] pointer-events-none" />
-
                     {/* Decorative Clay Element - Bottom Left as requested */}
                     <div className="absolute bottom-[-90px] right-[-5px] md:bottom-[-140px] md:right-[-20px] w-96 h-96 md:w-[600px] md:h-[600px] z-10 pointer-events-none opacity-100 block">
                         <Image

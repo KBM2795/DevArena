@@ -41,7 +41,7 @@ export function Hero() {
                 </div>
             </div>
             {/* Blur/Fade Effect at the bottom */}
-            <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-neutral-100 to-transparent z-20 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-full h-24 md:h-32 bg-gradient-to-t from-neutral-50 to-transparent z-20 pointer-events-none" />
         </section>
     )
 }
