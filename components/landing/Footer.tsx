@@ -1,0 +1,76 @@
+import Link from "next/link"
+import Image from "next/image"
+import { Github, Linkedin, Twitter } from "lucide-react"
+
+export function Footer() {
+    return (
+        <footer className="py-8 px-4 md:px-8 z-6 bg-transparent">
+            
+            <div className="container mx-auto max-w-7xl relative">
+                {/* Background Container with Clay Style - Added bg-[#1A1A1A] as fallback */}
+                <div className="relative rounded-[40px] overflow-hidden min-h-[400px] flex flex-col justify-between bg-[#1A1A1A] isolate">
+                    {/* Background Image - Changed z-index logic */}
+                    <Image
+                        src="/assets/footer_BG.png"
+                        alt="Footer Background"
+                        fill
+                        className="object-contain z-0 md:object-cover"
+                        priority
+                    />
+
+                    {/* Glass Overlay - Changed z-index logic */}
+                    <div className="absolute inset-0 bg-black/20 z-0" />
+
+                    <div className="p-8 md:p-12 lg:p-16 flex flex-col h-full justify-between relative z-10">
+                        {/* Top Section */}
+                        <div className="flex flex-col md:flex-row justify-between items-start gap-12">
+                            <div className="space-y-6 max-w-sm">
+                                <p className="text-white/80 leading-relaxed text-lg">
+                                    The playground for future engineering leaders. Build, ship, and get hired.
+                                </p>
+                            </div>
+
+                            <nav className="grid grid-cols-2 gap-x-12 gap-y-4 text-white/90">
+                                <Link href="#" className="hover:text-white transition-colors font-medium">Challenges</Link>
+                                <Link href="#" className="hover:text-white transition-colors font-medium">Leaderboard</Link>
+                                <Link href="#" className="hover:text-white transition-colors font-medium">For Startups</Link>
+                                <Link href="#" className="hover:text-white transition-colors font-medium">About Us</Link>
+                                <Link href="#" className="hover:text-white transition-colors font-medium">Privacy</Link>
+                                <Link href="#" className="hover:text-white transition-colors font-medium">Terms</Link>
+                            </nav>
+                        </div>
+
+                        {/* Bottom Section */}
+                        <div className="flex flex-col md:flex-row justify-between items-center gap-8 mt-36 md:mt-36">
+                            <div className="text-white/60 text-sm font-medium">
+                                © 2025 DevArena. All rights reserved.
+                            </div>
+
+                            <div className="flex gap-4">
+                                <Link
+                                    href="#"
+                                    className="h-10 w-10 rounded-full bg-black/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300"
+                                >
+                                    <Linkedin className="h-5 w-5" />
+                                </Link>
+                                <Link
+                                    href="#"
+                                    className="h-10 w-10 rounded-full bg-black/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300"
+                                >
+                                    <Twitter className="h-5 w-5" />
+                                </Link>
+                                <Link
+                                    href="#"
+                                    className="h-10 w-10 rounded-full bg-black/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300"
+                                >
+                                    <Github className="h-5 w-5" />
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    )
+}
+
