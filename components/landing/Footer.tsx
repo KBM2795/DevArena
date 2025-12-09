@@ -5,7 +5,7 @@ import { Github, Linkedin, Twitter } from "lucide-react"
 export function Footer() {
     return (
         <footer className="py-8 px-4 md:px-8 z-6 bg-transparent">
-            
+
             <div className="container mx-auto max-w-7xl relative">
                 {/* Background Container with Clay Style - Added bg-[#1A1A1A] as fallback */}
                 <div className="relative rounded-[40px] overflow-hidden min-h-[400px] flex flex-col justify-between bg-[#1A1A1A] isolate">
@@ -31,12 +31,12 @@ export function Footer() {
                             </div>
 
                             <nav className="grid grid-cols-2 gap-x-12 gap-y-4 text-white/90">
-                                <Link href="#" className="hover:text-white transition-colors font-medium">Challenges</Link>
-                                <Link href="#" className="hover:text-white transition-colors font-medium">Leaderboard</Link>
-                                <Link href="#" className="hover:text-white transition-colors font-medium">For Startups</Link>
-                                <Link href="#" className="hover:text-white transition-colors font-medium">About Us</Link>
-                                <Link href="#" className="hover:text-white transition-colors font-medium">Privacy</Link>
-                                <Link href="#" className="hover:text-white transition-colors font-medium">Terms</Link>
+                                <Link href="#" className="hover:text-white transition-colors font-medium cursor-pointer">Challenges</Link>
+                                <Link href="#" className="hover:text-white transition-colors font-medium cursor-pointer">Leaderboard</Link>
+                                <Link href="#" className="hover:text-white transition-colors font-medium cursor-pointer">For Startups</Link>
+                                <Link href="#" className="hover:text-white transition-colors font-medium cursor-pointer">About Us</Link>
+                                <Link href="#" className="hover:text-white transition-colors font-medium cursor-pointer">Privacy</Link>
+                                <Link href="#" className="hover:text-white transition-colors font-medium cursor-pointer">Terms</Link>
                             </nav>
                         </div>
 
@@ -49,19 +49,19 @@ export function Footer() {
                             <div className="flex gap-4">
                                 <Link
                                     href="#"
-                                    className="h-10 w-10 rounded-full bg-black/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300"
+                                    className="h-10 w-10 rounded-full bg-black/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300 cursor-pointer"
                                 >
                                     <Linkedin className="h-5 w-5" />
                                 </Link>
                                 <Link
                                     href="#"
-                                    className="h-10 w-10 rounded-full bg-black/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300"
+                                    className="h-10 w-10 rounded-full bg-black/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300 cursor-pointer"
                                 >
                                     <Twitter className="h-5 w-5" />
                                 </Link>
                                 <Link
                                     href="#"
-                                    className="h-10 w-10 rounded-full bg-black/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300"
+                                    className="h-10 w-10 rounded-full bg-black/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300 cursor-pointer"
                                 >
                                     <Github className="h-5 w-5" />
                                 </Link>

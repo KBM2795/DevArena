@@ -28,23 +28,23 @@ export function CTA() {
                         />
                     </div>
 
-                    <div className="relative z-10 max-w-3xl mx-auto space-y-8">
-                        <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-black leading-tight">
+                    <div className="relative z-10 max-w-3xl h-[500px] md:h-[400px] mx-auto space-y-4 md:space-y-8">
+                        <h2 className="text-3xl md:text-6xl font-bold tracking-tight text-black leading-tight">
                             Ready to build your <br />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-600">
                                 engineering career?
                             </span>
                         </h2>
 
-                        <p className="text-lg md:text-xl text-black/70 max-w-2xl mx-auto leading-relaxed">
+                        <p className="text-sm md:text-lg text-black/70 max-w-2xl mx-auto leading-relaxed">
                             Stop watching tutorials. Start shipping code. Join thousands of developers building real-world projects on DevArena.
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
-                            <Button size="lg" className="h-14 px-8 rounded-full bg-black text-white hover:bg-black/90 font-semibold text-lg transition-all hover:scale-105">
+                            <Button size="lg" className="h-12 px-8 rounded-full bg-black text-white hover:bg-black/90 font-semibold text-lg transition-all hover:scale-105">
                                 Start Coding Now
                             </Button>
-                            <Button variant="outline" size="lg" className="h-14 px-8 rounded-full border-black/10 bg-white text-black hover:bg-black/5 font-semibold text-lg transition-all hover:scale-105">
+                            <Button variant="outline" size="lg" className="h-12 px-8 rounded-full border-black/10 bg-white text-black hover:bg-black/5 font-semibold text-lg transition-all hover:scale-105">
                                 View Challenges <ArrowRight className="ml-2 h-5 w-5" />
                             </Button>
                         </div>
