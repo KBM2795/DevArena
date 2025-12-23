@@ -36,7 +36,7 @@ const CharacterV1 = ({
 
     return (
         <motion.span
-            className={cn("inline-block text-[#1A1A1A]", isSpace && "w-4")}
+            className={cn("inline-block text-foreground", isSpace && "w-4")}
             style={{
                 x,
                 rotateX,
@@ -80,7 +80,7 @@ const TechItem = ({
                 transformOrigin: "center",
             }}
         >
-            <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-white shadow-sm border border-black/5 flex items-center justify-center text-[#1A1A1A] p-4 relative overflow-hidden">
+            <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-card shadow-sm border border-border flex items-center justify-center text-card-foreground p-4 relative overflow-hidden">
                 {typeof icon === 'string' ? (
                     <Image
                         src={icon}
@@ -92,7 +92,7 @@ const TechItem = ({
                     icon
                 )}
             </div>
-            <span className="text-sm font-medium text-black/60">{label}</span>
+            <span className="text-sm font-medium text-muted-foreground">{label}</span>
         </motion.div>
     );
 };
@@ -139,7 +139,7 @@ export function SocialProof() {
     const iconCenterIndex = Math.floor(techStack.length / 2);
 
     return (
-        <div className="w-full bg-[#f5f4f3] overflow-hidden relative">
+        <div className="w-full bg-muted/20 overflow-hidden relative">
             {/* Decorative Clay Element */}
             <div className="absolute top-20 right-10 md:right-32 w-28 h-28 md:w-44 md:h-44 z-0 pointer-events-none opacity-80 hidden md:block">
                 <Image
@@ -151,8 +151,8 @@ export function SocialProof() {
                 />
             </div>
 
-            <div className="pt-20 pb-4 relative z-10 grid content-start justify-items-center gap-6 text-center text-black">
-                <span className="relative max-w-[12ch] text-xs uppercase leading-tight opacity-40 after:absolute after:left-1/2 after:top-full after:h-16 after:w-px after:bg-gradient-to-b after:from-[#f5f4f3] after:to-black after:content-['']">
+            <div className="pt-20 pb-4 relative z-10 grid content-start justify-items-center gap-6 text-center text-foreground">
+                <span className="relative max-w-[12ch] text-xs uppercase leading-tight opacity-40 after:absolute after:left-1/2 after:top-full after:h-16 after:w-px after:bg-gradient-to-b after:from-background after:to-foreground after:content-['']">
                     Scroll to explore
                 </span>
             </div>
@@ -160,10 +160,10 @@ export function SocialProof() {
             {/* Section 1: Text Animation */}
             <div
                 ref={targetRef}
-                className="relative box-border flex h-[90vh] items-start pt-[20vh] justify-center gap-[2vw] overflow-hidden bg-[#f5f4f3] p-[2vw]"
+                className="relative box-border flex h-[90vh] items-start pt-[20vh] justify-center gap-[2vw] overflow-hidden bg-transparent p-[2vw]"
             >
                 <div
-                    className="md:w-full md:max-w-6xl text-center text-5xl md:text-8xl font-bold uppercase tracking-tighter text-[#1A1A1A]"
+                    className="md:w-full md:max-w-6xl text-center text-5xl md:text-8xl font-bold uppercase tracking-tighter text-foreground"
                     style={{
                         perspective: "500px",
                     }}
@@ -183,14 +183,14 @@ export function SocialProof() {
             {/* Section 2: Tech Animation */}
             <div
                 ref={targetRef2}
-                className="relative -mt-[50vh] box-border flex h-[100vh] flex-col items-center pt-[30vh] justify-start gap-[2vw] overflow-hidden bg-[#f5f4f3] p-[2vw]"
+                className="relative -mt-[50vh] box-border flex h-[100vh] flex-col items-center pt-[30vh] justify-start gap-[2vw] overflow-hidden bg-transparent p-[2vw]"
             >
-                <p className="flex items-center justify-center gap-3 text-2xl font-medium tracking-tight text-black mb-8">
-                    <Bracket className="h-12 text-black" />
+                <p className="flex items-center justify-center gap-3 text-2xl font-medium tracking-tight text-foreground mb-8">
+                    <Bracket className="h-12 text-foreground" />
                     <span className="font-medium">
                         You will learn to build with
                     </span>
-                    <Bracket className="h-12 scale-x-[-1] text-black" />
+                    <Bracket className="h-12 scale-x-[-1] text-foreground" />
                 </p>
                 <div className="w-full max-w-6xl text-center flex justify-center items-center flex-wrap md:flex-nowrap">
                     {techStack.map((tech, index) => (
@@ -220,7 +220,7 @@ const Bracket = ({ className }: { className: string }) => {
             className={className}
         >
             <path
-                fill="#000"
+                fill="currentColor"
                 d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"
             ></path>
         </svg>

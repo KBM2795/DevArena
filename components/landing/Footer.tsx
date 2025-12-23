@@ -33,10 +33,10 @@ export function Footer() {
                             <nav className="grid grid-cols-2 gap-x-12 gap-y-4 text-white/90">
                                 <Link href="#" className="hover:text-white transition-colors font-medium cursor-pointer">Challenges</Link>
                                 <Link href="#" className="hover:text-white transition-colors font-medium cursor-pointer">Leaderboard</Link>
-                                <Link href="#" className="hover:text-white transition-colors font-medium cursor-pointer">For Startups</Link>
+                                <Link href="#" className="hover:text-white transition-colors font-medium cursor-pointer">Community</Link>
                                 <Link href="#" className="hover:text-white transition-colors font-medium cursor-pointer">About Us</Link>
-                                <Link href="#" className="hover:text-white transition-colors font-medium cursor-pointer">Privacy</Link>
-                                <Link href="#" className="hover:text-white transition-colors font-medium cursor-pointer">Terms</Link>
+                                <Link href="/privacy" className="hover:text-white transition-colors font-medium cursor-pointer">Privacy</Link>
+                                <Link href="/terms" className="hover:text-white transition-colors font-medium cursor-pointer">Terms</Link>
                             </nav>
                         </div>
 

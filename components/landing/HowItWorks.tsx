@@ -9,7 +9,7 @@ const features = [
         description: "Choose from 50+ industry-standard tasks.",
         href: "#challenges",
         cta: "Start Solving",
-        className: "col-span-3 lg:col-span-1 rounded-3xl z-5 shadow-xl bg-white overflow-hidden min-h-[22rem]",
+        className: "col-span-3 lg:col-span-1 rounded-3xl z-5 shadow-xl bg-card overflow-hidden min-h-[22rem]",
         background: (
             <div className="absolute right-[-30px] top-[-30px] w-80 h-80 pointer-events-none z-0">
                 <Image
@@ -28,7 +28,7 @@ const features = [
         description: "Solve in VS Code. Push to GitHub.",
         href: "#",
         cta: "Read Docs",
-        className: "col-span-3 lg:col-span-2 rounded-3xl z-5 shadow-xl bg-white overflow-hidden min-h-[22rem]",
+        className: "col-span-3 lg:col-span-2 rounded-3xl z-5 shadow-xl bg-card overflow-hidden min-h-[22rem]",
         background: (
             <div className="absolute right-[-40px] top-[-30px] z-0 w-96 h-96 pointer-events-none">
                 <Image
@@ -47,7 +47,7 @@ const features = [
         description: "Our AI Agent reviews your repo instantly for architecture & logic. Top scorers get direct interview invites.",
         href: "#",
         cta: "View Leaderboard",
-        className: "col-span-3 lg:col-span-3 rounded-3xl z-5 shadow-xl bg-white text-black overflow-hidden min-h-[20rem]",
+        className: "col-span-3 lg:col-span-3 rounded-3xl z-5 shadow-xl bg-card text-card-foreground overflow-hidden min-h-[20rem]",
         background: (
             <div className="absolute right-[-60px] md:right-[-10px] top-[-60px] md:top-[-150px] z-0 md:w-[600px] md:h-[600px] w-[400px] h-[400px] pointer-events-none opacity-100">
                 <Image
@@ -64,7 +64,7 @@ const features = [
 
 export function HowItWorks() {
     return (
-        <section id="how-it-works" className="py-24 bg-neutral-100 relative overflow-hidden">
+        <section id="how-it-works" className="py-24 bg-muted/20 relative overflow-hidden">
             {/* Decorative Clay Element */}
             <div className="absolute top-10 left-[-20px] md:left-10 w-40 h-40 md:w-56 md:h-56 z-0 pointer-events-none opacity-80 hidden xl:block">
                 <Image
@@ -87,8 +87,8 @@ export function HowItWorks() {
 
             <div className="container px-4 md:px-8 mx-auto relative z-10">
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-black">From Code to Career in 3 Steps</h2>
-                    <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+                    <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-foreground">From Code to Career in 3 Steps</h2>
+                    <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
                         We've simplified the path from learning to earning. No more endless tutorials.
                     </p>
                 </div>

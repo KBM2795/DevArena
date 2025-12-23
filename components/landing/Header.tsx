@@ -1,51 +1,106 @@
+"use client"
+
+import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
+import { Menu, X } from "lucide-react"
+import { SignedIn, SignedOut } from "@clerk/nextjs"
+import { useRouter } from "next/navigation"
 
 export function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const router = useRouter()
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen)
+  const closeMenu = () => setIsMenuOpen(false)
+
   return (
-    <header className="sticky top-0 z-50 w-full border-none bg-white/80 backdrop-blur-md supports-[backdrop-filter]:bg-white/60 transition-all duration-300">
+    <header className="sticky top-0 z-50 w-full border-none bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60 transition-all duration-300">
       <div className="container flex h-20 max-w-screen-2xl items-center justify-between px-4 md:px-8">
         <div className="flex items-center gap-2">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 cursor-pointer">
-            <div className="relative h-10 w-auto aspect-[3/1]"> {/* Adjust aspect ratio as needed based on the logo image */}
+          <Link href="/" className="flex items-center gap-2 cursor-pointer" onClick={closeMenu}>
+            <div className="relative h-10 w-auto aspect-[3/1]">
               <Image
                 src="/assets/DevArenaFullLogo.png"
                 alt="DevArena Logo"
                 width={130}
                 height={50}
-                className="object-contain h-full w-auto"
+                className="object-contain h-full w-auto dark:invert"
                 priority
               />
             </div>
-            {/* <span className="text-primary text-2xl">D/</span>arena */}
           </Link>
         </div>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
-          <Link href="#challenges" className="hover:text-black transition-colors cursor-pointer">
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
+          <Link href="#challenges" className="hover:text-foreground transition-colors cursor-pointer">
             Challenges
           </Link>
-          <Link href="#leaderboard" className="hover:text-black transition-colors cursor-pointer">
+          <Link href="#leaderboard" className="hover:text-foreground transition-colors cursor-pointer">
             Leaderboard
           </Link>
-          <Link href="#startups" className="hover:text-black transition-colors cursor-pointer">
-            For Startups
+          <Link href="#community" className="hover:text-foreground transition-colors cursor-pointer">
+            Community
           </Link>
-          <Link href="#about" className="hover:text-black transition-colors cursor-pointer">
+          <Link href="#about" className="hover:text-foreground transition-colors cursor-pointer">
             About Us
           </Link>
         </nav>
 
         <div className="flex items-center gap-6">
-          <Link href="/login" className="text-sm font-medium text-gray-600 hover:text-black hidden sm:block cursor-pointer">
-            Log in
-          </Link>
-          <Button className="rounded-full bg-black text-white hover:bg-gray-800 shadow-lg px-6">Get Started</Button>
+          <SignedIn>
+            <Link href="/home" className="text-sm font-medium text-muted-foreground hover:text-foreground hidden sm:block cursor-pointer">
+              Dashboard
+            </Link>
+          </SignedIn>
+          <SignedOut>
+            <Link href="/login" className="text-sm font-medium text-muted-foreground hover:text-foreground hidden sm:block cursor-pointer">
+              Log in
+            </Link>
+          </SignedOut>
+          <Button
+           className="rounded-full bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 shadow-lg px-6 hidden sm:inline-flex"
+           onClick={() => {
+            router.push('/home')
+           }}
+          >
+            Get Started
+          </Button>
+
+          {/* Mobile Menu Toggle */}
+          <button className="md:hidden p-2 text-muted-foreground hover:text-foreground" onClick={toggleMenu}>
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Menu Overlay */}
+      {isMenuOpen && (
+        <div className="md:hidden absolute top-20 left-0 w-full bg-background border-b border-border shadow-xl p-4 flex flex-col gap-4 animate-in slide-in-from-top-5 duration-200">
+          <nav className="flex flex-col gap-4 text-base font-medium text-muted-foreground">
+            <Link href="#challenges" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
+              Challenges
+            </Link>
+            <Link href="#leaderboard" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
+              Leaderboard
+            </Link>
+            <Link href="#community" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
+              Community
+            </Link>
+            <Link href="#about" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
+              About Us
+            </Link>
+          </nav>
+          <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-border">
+            <Link href="/login" className="text-center text-sm font-medium text-muted-foreground hover:text-foreground p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
+              Log in
+            </Link>
+            <Button className="w-full rounded-full bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 shadow-lg" onClick={closeMenu}>Get Started</Button>
+          </div>
+        </div>
+      )}
     </header>
   )
 }

@@ -15,24 +15,24 @@ export function WhyDevArena() {
             </div>
 
             <div className="container mx-auto max-w-7xl relative z-10">
-                <div className="bg-[#F6F6F3] rounded-[48px] p-8 md:p-12 lg:p-20 overflow-hidden relative">
+                <div className="bg-muted/30 dark:bg-muted/10 rounded-[48px] p-8 md:p-12 lg:p-20 overflow-hidden relative">
                     <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
                         {/* Left Column: Text & Features (Narrower) */}
                         <div className="lg:col-span-5 space-y-12">
                             <div className="space-y-6">
-                                <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-[#1A1A1A] leading-[1.1]">
+                                <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground leading-[1.1]">
                                     Why Top Students <br className="hidden md:block" />
-                                    <span className="text-neutral-400">Choose DevArena</span>
+                                    <span className="text-muted-foreground">Choose DevArena</span>
                                 </h2>
-                                <p className="text-lg text-[#666666] leading-relaxed">
+                                <p className="text-lg text-muted-foreground leading-relaxed">
                                     Traditional coding platforms teach you syntax. We teach you how to build software that companies actually pay for.
                                 </p>
                             </div>
 
                             <div className="space-y-4">
                                 {/* Feature 1 */}
-                                <div className="group bg-white p-3 rounded-2xl shadow-sm border border-black/5 flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
-                                    <div className="flex-none w-10 h-10 rounded-xl bg-[#FFF0E6] flex items-center justify-center relative shadow-inner">
+                                <div className="group bg-card text-card-foreground p-3 rounded-2xl shadow-sm border border-border flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
+                                    <div className="flex-none w-10 h-10 rounded-xl bg-[#FFF0E6] dark:bg-orange-900/20 flex items-center justify-center relative shadow-inner">
                                         <div className="w-5 h-5 relative">
                                             <Image
                                                 src="/assets/clay/codingBracket.png"
@@ -42,12 +42,12 @@ export function WhyDevArena() {
                                             />
                                         </div>
                                     </div>
-                                    <h3 className="font-semibold text-[#1A1A1A] text-sm">AI Code Mentor (Real-time Feedback)</h3>
+                                    <h3 className="font-semibold text-foreground text-sm">AI Code Mentor (Real-time Feedback)</h3>
                                 </div>
 
                                 {/* Feature 2 */}
-                                <div className="group bg-white p-3 rounded-2xl shadow-sm border border-black/5 flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
-                                    <div className="flex-none w-10 h-10 rounded-xl bg-[#E6F4FF] flex items-center justify-center relative shadow-inner">
+                                <div className="group bg-card text-card-foreground p-3 rounded-2xl shadow-sm border border-border flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
+                                    <div className="flex-none w-10 h-10 rounded-xl bg-[#E6F4FF] dark:bg-blue-900/20 flex items-center justify-center relative shadow-inner">
                                         <div className="w-5 h-5 relative">
                                             <Image
                                                 src="/assets/clay/aim.png"
@@ -57,12 +57,12 @@ export function WhyDevArena() {
                                             />
                                         </div>
                                     </div>
-                                    <h3 className="font-semibold text-[#1A1A1A] text-sm">Verified Portfolio & Skill Badges</h3>
+                                    <h3 className="font-semibold text-foreground text-sm">Verified Portfolio & Skill Badges</h3>
                                 </div>
 
                                 {/* Feature 3 */}
-                                <div className="group bg-white p-3 rounded-2xl shadow-sm border border-black/5 flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
-                                    <div className="flex-none w-10 h-10 rounded-xl bg-[#F3E8FF] flex items-center justify-center relative shadow-inner">
+                                <div className="group bg-card text-card-foreground p-3 rounded-2xl shadow-sm border border-border flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
+                                    <div className="flex-none w-10 h-10 rounded-xl bg-[#F3E8FF] dark:bg-purple-900/20 flex items-center justify-center relative shadow-inner">
                                         <div className="w-5 h-5 relative">
                                             <Image
                                                 src="/assets/clay/rocket.png"
@@ -72,7 +72,7 @@ export function WhyDevArena() {
                                             />
                                         </div>
                                     </div>
-                                    <h3 className="font-semibold text-[#1A1A1A] text-sm">The 'Dev Day' Advantage (Hiring)</h3>
+                                    <h3 className="font-semibold text-foreground text-sm">The 'Dev Day' Advantage (Hiring)</h3>
                                 </div>
                             </div>
                         </div>
@@ -90,7 +90,7 @@ export function WhyDevArena() {
                             </div>
 
                             {/* Decorative background element behind the image */}
-                            <div className="absolute -inset-4 bg-gradient-to-tr from-blue-50 to-orange-50 rounded-[32px] -z-10 blur-xl opacity-60" />
+                            <div className="absolute -inset-4 bg-gradient-to-tr from-blue-50 to-orange-50 dark:from-blue-900/20 dark:to-orange-900/20 rounded-[32px] -z-10 blur-xl opacity-60" />
                         </div>
                     </div>
                 </div>
