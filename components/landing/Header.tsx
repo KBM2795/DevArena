@@ -7,6 +7,7 @@ import Image from "next/image"
 import { Menu, X } from "lucide-react"
 import { SignedIn, SignedOut } from "@clerk/nextjs"
 import { useRouter } from "next/navigation"
+import { ModeToggle } from "@/components/ui/mode-toggle"
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -50,6 +51,9 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-6">
+          <div className="hidden sm:block">
+            <ModeToggle />
+          </div>
           <SignedIn>
             <Link href="/home" className="text-sm font-medium text-muted-foreground hover:text-foreground hidden sm:block cursor-pointer">
               Dashboard
@@ -60,11 +64,13 @@ export function Header() {
               Log in
             </Link>
           </SignedOut>
+          
+
           <Button
-           className="rounded-full bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 shadow-lg px-6 hidden sm:inline-flex"
-           onClick={() => {
-            router.push('/home')
-           }}
+            className="rounded-full bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 shadow-lg px-6 hidden sm:inline-flex"
+            onClick={() => {
+              router.push('/home')
+            }}
           >
             Get Started
           </Button>
@@ -97,6 +103,9 @@ export function Header() {
             <Link href="/login" className="text-center text-sm font-medium text-muted-foreground hover:text-foreground p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
               Log in
             </Link>
+            <div className="flex justify-center py-2">
+              <ModeToggle />
+            </div>
             <Button className="w-full rounded-full bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 shadow-lg" onClick={closeMenu}>Get Started</Button>
           </div>
         </div>
