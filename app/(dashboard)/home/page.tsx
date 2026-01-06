@@ -40,6 +40,7 @@ const page = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <ChallengeCard
+                id="1"
                 title="React Context API"
                 difficulty="Medium"
                 maxScore={30}
@@ -47,6 +48,7 @@ const page = () => {
                 tags={["React", "State"]}
               />
               <ChallengeCard
+                id="2"
                 title="React Context API"
                 difficulty="Medium"
                 maxScore={30}
@@ -54,6 +56,7 @@ const page = () => {
                 tags={["React", "State"]}
               />
               <ChallengeCard
+                id="3"
                 title="Node.js Streams"
                 difficulty="Hard"
                 maxScore={50}
