@@ -2,7 +2,7 @@ import Image from "next/image"
 
 export function WhyDevArena() {
     return (
-        <section className="py-24 px-4 md:px-8 relative">
+        <section id="why-devarena" className="py-24 px-4 md:px-8 relative">
             {/* Decorative Clay Element */}
             <div className="absolute bottom-10 left-10 w-32 h-32 md:w-48 md:h-48 z-10 pointer-events-none opacity-90 hidden 2xl:block">
                 <Image

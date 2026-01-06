@@ -39,8 +39,8 @@ export function Header() {
           <Link href="#challenges" className="hover:text-foreground transition-colors cursor-pointer">
             Challenges
           </Link>
-          <Link href="#leaderboard" className="hover:text-foreground transition-colors cursor-pointer">
-            Leaderboard
+          <Link href="#why-devarena" className="hover:text-foreground transition-colors cursor-pointer">
+            Why DevArena?
           </Link>
           <Link href="#community" className="hover:text-foreground transition-colors cursor-pointer">
             Community
@@ -89,8 +89,8 @@ export function Header() {
             <Link href="#challenges" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
               Challenges
             </Link>
-            <Link href="#leaderboard" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
-              Leaderboard
+            <Link href="#why-devarena" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
+              Why DevArena?
             </Link>
             <Link href="#community" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
               Community
