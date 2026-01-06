@@ -135,9 +135,9 @@ export function ContributionGraph() {
             <CardContent className="pb-6">
                 {/* Scroll Container */}
                 <div className="w-full overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
-                    <div className="flex gap-1.5 min-w-max">
+                    <div className="flex gap-1.5 min-w-max ">
                         {/* Day Labels (Left Column) */}
-                        <div className="flex flex-col justify-between pt-6 pb-0 pr-2 text-[10px] text-muted-foreground font-medium h-[150px]">
+                        <div className="flex gap-4 flex-col justify-between pt-6 pb-0 pr-2 text-[10px] text-muted-foreground font-medium h-[150px]">
                             {/* Manually aligned to match the grid rows (h-4 + gap-1.5 = 22px height per row approx) */}
                             {/* Row 0: Sun */} <div className="h-4"></div>
                             {/* Row 1: Mon */} <div className="h-4 flex items-center">Mon</div>

@@ -24,16 +24,19 @@ const allChallenges: Challenge[] = [
     { id: "4", title: "Custom Dropdown", difficulty: "Medium", maxScore: 25, successRate: 81, tags: ["HTML", "Accessibility"], type: "frontend" },
     { id: "5", title: "Node.js File Upload", difficulty: "Medium", maxScore: 40, successRate: 68, tags: ["Node.js", "Express"], type: "nodejs" },
     { id: "6", title: "API Rate Limiter", difficulty: "Hard", maxScore: 80, successRate: 42, tags: ["System Design", "Algorithms"], type: "backend" },
-    { id: "7", title: "SQL Complex Join", difficulty: "Medium", maxScore: 35, successRate: 71, tags: ["SQL", "Databases"], type: "backend" },
+    { id: "7", title: "SQL Complex Join", difficulty: "Medium", maxScore: 35, successRate: 71, tags: ["SQL", "Databases"], type: "database" },
     { id: "8", title: "Sentiment Analysis", difficulty: "Easy", maxScore: 20, successRate: 88, tags: ["NLP", "Python"], type: "ai" },
     { id: "9", title: "Image Classification", difficulty: "Hard", maxScore: 100, successRate: 35, tags: ["TensorFlow", "CV"], type: "ai" },
     { id: "10", title: "Debug Login Flow", difficulty: "Medium", maxScore: 45, successRate: 60, tags: ["Debug", "Auth"], type: "debug" },
     { id: "11", title: "Go Concurrency", difficulty: "Hard", maxScore: 90, successRate: 45, tags: ["Golang", "Goroutines"], type: "golang" },
+    { id: "12", title: "Task Manager", difficulty: "Medium", maxScore: 30, successRate: 70, tags: ["Redux", "State"], type: "redux" },
+    { id: "13", title: "Three.js Cube", difficulty: "Hard", maxScore: 50, successRate: 30, tags: ["3D", "Canvas"], type: "threejs" },
+    { id: "14", title: "Next.js Blog", difficulty: "Medium", maxScore: 40, successRate: 85, tags: ["SSG", "SSR"], type: "nextjs" },
 ]
 
 export default function ChallengesPage() {
     const [searchQuery, setSearchQuery] = useState("")
-    const [selectedType, setSelectedType] = useState("all")
+    const [selectedTypes, setSelectedTypes] = useState<string[]>(["all"])
     const [selectedDifficulty, setSelectedDifficulty] = useState("all")
     const [selectedStatus, setSelectedStatus] = useState("all")
     const [viewMode, setViewMode] = useState<"grid" | "list">("grid")
@@ -44,15 +47,15 @@ export default function ChallengesPage() {
             const matchesSearch = challenge.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 challenge.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()))
 
-            // Filter by Type
-            const matchesType = selectedType === "all" ||
-                (selectedType === "react" && challenge.type === "react") ||
-                (selectedType === "nodejs" && challenge.type === "nodejs") ||
-                (selectedType === "golang" && challenge.type === "golang") ||
-                (selectedType === "ai" && challenge.type === "ai") ||
-                (selectedType === "debug" && challenge.type === "debug") ||
-                // Fallback for general categories mapping if needed, simplified for now
-                (challenge.type === selectedType)
+            // Filter by Type (Multi-select)
+            const matchesType = selectedTypes.includes("all") || selectedTypes.includes(challenge.type) || (
+                // Handle parent categories including children (simplified logic)
+                selectedTypes.includes("frontend") && ["react", "redux", "angular", "threejs", "nextjs", "frontend"].includes(challenge.type)
+            ) || (
+                    selectedTypes.includes("backend") && ["nodejs", "golang", "database", "springboot", "express", "django", "fastapi", "backend"].includes(challenge.type)
+                ) || (
+                    selectedTypes.includes("ai") && ["ai", "langchain", "llamaindex", "tensorflow"].includes(challenge.type)
+                )
 
             // Filter by Difficulty
             const matchesDifficulty = selectedDifficulty === "all" || challenge.difficulty.toLowerCase() === selectedDifficulty
@@ -64,7 +67,20 @@ export default function ChallengesPage() {
 
             return matchesSearch && matchesType && matchesDifficulty && matchesStatus
         })
-    }, [searchQuery, selectedType, selectedDifficulty, selectedStatus])
+    }, [searchQuery, selectedTypes, selectedDifficulty, selectedStatus])
+
+    // Calculate Counts for each type
+    const challengeCounts = useMemo(() => {
+        const counts: Record<string, number> = {}
+        allChallenges.forEach(c => {
+            counts[c.type] = (counts[c.type] || 0) + 1
+            // Increment parent categories too for better UX
+            if (["react", "redux", "angular", "threejs", "nextjs"].includes(c.type)) counts["frontend"] = (counts["frontend"] || 0) + 1
+            if (["nodejs", "golang", "database", "springboot", "express", "django", "fastapi"].includes(c.type)) counts["backend"] = (counts["backend"] || 0) + 1
+            if (["ai", "langchain", "llamaindex", "tensorflow"].includes(c.type)) counts["ai"] = (counts["ai"] || 0) + 1
+        })
+        return counts
+    }, [])
 
     return (
         <div className="container max-w-screen-2xl mx-auto px-4 md:px-8 py-8 space-y-8 min-h-screen">
@@ -82,8 +98,7 @@ export default function ChallengesPage() {
 
                 {/* Quick Stats optional */}
                 <div className="flex gap-4 text-sm text-muted-foreground hidden md:flex">
-                    <div className="flex items-center gap-1"><Trophy className="h-4 w-4" /> <span>Rank #42</span></div>
-                    <div className="flex items-center gap-1"><Zap className="h-4 w-4" /> <span>12 Day Streak</span></div>
+                    <div className="flex items-center gap-1"><Zap className="h-4 w-4" /> <span>5 Solved</span></div>
                 </div>
             </div>
 
@@ -91,14 +106,15 @@ export default function ChallengesPage() {
             <ChallengeFilters
                 searchQuery={searchQuery}
                 setSearchQuery={setSearchQuery}
-                selectedType={selectedType}
-                setSelectedType={setSelectedType}
+                selectedType={selectedTypes}
+                setSelectedType={setSelectedTypes}
                 selectedDifficulty={selectedDifficulty}
                 setSelectedDifficulty={setSelectedDifficulty}
                 selectedStatus={selectedStatus}
                 setSelectedStatus={setSelectedStatus}
                 viewMode={viewMode}
                 setViewMode={setViewMode}
+                counts={challengeCounts}
             />
 
             {/* Content Grid */}

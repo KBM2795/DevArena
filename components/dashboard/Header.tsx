@@ -130,7 +130,7 @@ export function DashboardHeader() {
 
                     <div className="h-6 w-px bg-border/50 hidden sm:block" />
                     <ModeToggle />
-                    <UserButton afterSignOutUrl="/" />
+                    <UserButton afterSignOutUrl="/"  />
                 </div>
             </div>
         </header>
