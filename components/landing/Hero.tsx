@@ -1,8 +1,12 @@
+"use client"
+
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 
 export function Hero() {
+    const router = useRouter()
     return (
         <section className="relative w-full bg-background overflow-hidden min-h-[80vh] md:min-h-[140vh] flex flex-col items-center pt-24 md:pt-32 pb-20">
             {/* Background Image */}
@@ -32,11 +36,11 @@ export function Hero() {
 
                 {/* CTAs */}
                 <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto items-center justify-center mt-6">
-                    <Button size="lg" className="w-full sm:w-auto bg-black hover:bg-black/90 text-white dark:bg-white dark:text-black dark:hover:bg-white/90 rounded-full text-lg px-8 py-6 font-semibold shadow-xl transition-all hover:scale-105">
+                    <Button onClick={() => { router.push('/home') }} size="lg" className="w-full sm:w-auto bg-black hover:bg-black/90 text-white dark:bg-white dark:text-black dark:hover:bg-white/90 rounded-full text-lg px-8 py-6 font-semibold shadow-xl transition-all hover:scale-105">
                         Start building for free &rarr;
                     </Button>
                     <Button variant="outline" size="lg" className="w-full sm:w-auto border-2 border-primary/10 bg-white/50 dark:bg-black/50 backdrop-blur-sm text-foreground hover:bg-white/80 dark:hover:bg-black/80 rounded-full text-lg px-8 py-6 font-semibold shadow-lg transition-all hover:scale-105">
-                        For Startups: Hire Talent &rarr;
+                        For Startups: Hire Talent (soon)
                     </Button>
                 </div>
             </div>
