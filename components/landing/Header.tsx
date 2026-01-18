@@ -69,7 +69,7 @@ export function Header() {
           <Button
             className="rounded-full bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 shadow-lg px-6 hidden sm:inline-flex"
             onClick={() => {
-              router.push('/home')
+              router.push('/sign-up')
             }}
           >
             Get Started

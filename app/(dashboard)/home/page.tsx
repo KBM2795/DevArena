@@ -7,8 +7,14 @@ import { ContributionGraph } from '@/components/dashboard/ContributionGraph'
 import { LeaderboardPreview } from '@/components/dashboard/LeaderboardPreview'
 import { PrepKitBanner } from '@/components/dashboard/PrepKitBanner'
 import { ChallengeCard } from '@/components/challenges/ChallengeCard'
+import { useEffect } from 'react'
+import { useAuth } from "@clerk/nextjs"
+
 
 const page = () => {
+  
+const { getToken } = useAuth()
+
   return (
     <div className="relative isolate min-h-[calc(100vh-theme(spacing.20))]">
       {/* Background Gradients/Accents */}
