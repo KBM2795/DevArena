@@ -1,25 +1,81 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { TopThree } from "@/components/leaderboard/TopThree"
 import { LeaderboardTable } from "@/components/leaderboard/LeaderboardTable"
-import { useUser } from "@clerk/nextjs"
+import { useUser, useAuth } from "@clerk/nextjs"
+import { Loader2 } from "lucide-react"
 
-// Mock Data
-const leaderboardData = [
-    { name: "Koshik", rank: 1, score: "12,650", about: "Sies eng", avatar: "/assets/avatar-1.png", skills: ["React", "Next.js"] },
-    { name: "Harsh", rank: 2, score: "11,400", about: "SVNIT", avatar: "/assets/avatar-2.png", skills: ["Python", "AI"] },
-    { name: "Vedant", rank: 3, score: "10,220", about: "MakeMyTrip", avatar: "/assets/avatar-3.png", skills: ["Backend", "Go"] },
-    { name: "Rohan", rank: 4, score: "9,850", about: "IIT Bombay", avatar: "/assets/avatar-4.png" },
-    { name: "Ananya", rank: 5, score: "9,200", about: "BITS Pilani", avatar: "/assets/avatar-5.png" },
-    { name: "Vikram", rank: 6, score: "8,950", about: "Google", avatar: "/assets/avatar-1.png" },
-    { name: "Priya", rank: 7, score: "8,400", about: "Microsoft", avatar: "/assets/avatar-2.png" },
-    { name: "Rahul", rank: 8, score: "7,800", about: "Amazon", avatar: "/assets/avatar-3.png" },
-    { name: "Sneha", rank: 9, score: "7,550", about: "Flipkart", avatar: "/assets/avatar-4.png" },
-    { name: "Amit", rank: 10, score: "7,200", about: "Uber", avatar: "/assets/avatar-5.png" },
-]
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"
+
+export interface LeaderboardEntry {
+    rank: number
+    user_id: string
+    display_name: string
+    username: string
+    avatar_url: string
+    total_score: number
+    challenges_completed: number
+    current_streak: number
+}
 
 export default function LeaderboardPage() {
     const { user } = useUser()
+    const { getToken } = useAuth()
+    const [leaders, setLeaders] = useState<LeaderboardEntry[]>([])
+    const [loading, setLoading] = useState(true)
+    const [myRank, setMyRank] = useState<{ rank: number; score: number } | null>(null)
+
+    useEffect(() => {
+        async function fetchData() {
+            try {
+                // Fetch leaderboard (public endpoint)
+                const response = await fetch(`${API_BASE_URL}/api/v1/leaderboard?limit=50`)
+                if (response.ok) {
+                    const data = await response.json()
+                    setLeaders(data.data || [])
+                }
+
+                // Fetch user's own rank if logged in
+                const token = await getToken()
+                if (token) {
+                    const profileRes = await fetch(`${API_BASE_URL}/api/v1/profile`, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    })
+                    if (profileRes.ok) {
+                        const profile = await profileRes.json()
+                        setMyRank({
+                            rank: profile.rank || 0,
+                            score: profile.total_score || 0
+                        })
+                    }
+                }
+            } catch (err) {
+                console.error("Failed to fetch leaderboard:", err)
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        fetchData()
+    }, [getToken])
+
+    // Format score for display
+    const formatScore = (score: number): string => {
+        return score.toLocaleString()
+    }
+
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            </div>
+        )
+    }
+
+    const topThree = leaders.slice(0, 3)
+    const rest = leaders.slice(3)
+
     return (
         <div className="min-h-screen pb-12 relative isolate">
             {/* Background elements */}
@@ -37,45 +93,54 @@ export default function LeaderboardPage() {
                 </div>
 
                 {/* Top 3 Podium */}
-                <div className="mt-12">
-                    <TopThree users={leaderboardData.slice(0, 3)} />
-                </div>
+                {topThree.length >= 3 && (
+                    <div className="mt-12">
+                        <TopThree users={topThree} />
+                    </div>
+                )}
 
                 {/* Full List */}
                 <div className="space-y-4 pb-12">
                     <h2 className="text-2xl font-bold px-2">All Rankings</h2>
-                    <LeaderboardTable users={leaderboardData.slice(3)} />
+                    {rest.length > 0 ? (
+                        <LeaderboardTable users={rest} />
+                    ) : (
+                        <div className="text-center py-12 text-muted-foreground">
+                            No more rankings to display
+                        </div>
+                    )}
 
                     {/* My Rank Card - Static at bottom */}
-                    <div className="w-full">
-                        <div className="bg-primary/10 backdrop-blur-xl border border-primary/20 rounded-2xl p-4 flex items-center gap-4 group hover:bg-primary/15 transition-all">
-                            {/* Rank */}
-                            <div className="flex flex-col items-center justify-center w-12 md:w-16">
-                                <span className="text-sm font-medium text-primary/80 uppercase tracking-wider">Rank</span>
-                                <span className="text-2xl md:text-3xl font-black text-primary">#42</span>
-                            </div>
-
-                            {/* Avatar */}
-                            <div className="shrink-0 h-10 w-10 md:h-12 md:w-12 rounded-lg bg-muted border border-primary/20 overflow-hidden">
-                                <img src={user?.imageUrl} alt="You" className="h-full w-full object-cover" />
-                            </div>
-
-                            {/* Info */}
-                            <div className="flex-1 min-w-0">
-                                <div className="flex items-center gap-2">
-                                    <h3 className="font-bold text-lg text-foreground">You</h3>
-                                    <span className="text-xs px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/10">Top 5%</span>
+                    {user && myRank && myRank.rank > 0 && (
+                        <div className="w-full">
+                            <div className="bg-primary/10 backdrop-blur-xl border border-primary/20 rounded-2xl p-4 flex items-center gap-4 group hover:bg-primary/15 transition-all">
+                                {/* Rank */}
+                                <div className="flex flex-col items-center justify-center w-12 md:w-16">
+                                    <span className="text-sm font-medium text-primary/80 uppercase tracking-wider">Rank</span>
+                                    <span className="text-2xl md:text-3xl font-black text-primary">#{myRank.rank}</span>
                                 </div>
-                                <p className="text-xs text-muted-foreground truncate">Keep pushing! 150 pts to next rank.</p>
-                            </div>
 
-                            {/* Score */}
-                            <div className="text-right">
-                                <div className="text-xl font-black text-foreground">2,450</div>
-                                <div className="text-[10px] text-muted-foreground">Points</div>
+                                {/* Avatar */}
+                                <div className="shrink-0 h-10 w-10 md:h-12 md:w-12 rounded-lg bg-muted border border-primary/20 overflow-hidden">
+                                    <img src={user?.imageUrl} alt="You" className="h-full w-full object-cover" />
+                                </div>
+
+                                {/* Info */}
+                                <div className="flex-1 min-w-0">
+                                    <div className="flex items-center gap-2">
+                                        <h3 className="font-bold text-lg text-foreground">You</h3>
+                                    </div>
+                                    <p className="text-xs text-muted-foreground truncate">Keep pushing to climb the ranks!</p>
+                                </div>
+
+                                {/* Score */}
+                                <div className="text-right">
+                                    <div className="text-xl font-black text-foreground">{formatScore(myRank.score)}</div>
+                                    <div className="text-[10px] text-muted-foreground">Points</div>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    )}
                 </div>
             </div>
         </div>

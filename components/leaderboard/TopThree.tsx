@@ -1,19 +1,27 @@
 "use client"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Card } from "@/components/ui/card"
 import { Crown } from "lucide-react"
 
-interface LeaderboardUser {
+interface LeaderboardEntry {
     rank: number
-    name: string
-    score: string
-    avatar: string
-    about: string
+    display_name: string
+    username: string
+    avatar_url: string
+    total_score: number
 }
 
-export function TopThree({ users }: { users: LeaderboardUser[] }) {
+// Format score for display
+const formatScore = (score: number): string => {
+    return score.toLocaleString()
+}
+
+export function TopThree({ users }: { users: LeaderboardEntry[] }) {
     const [first, second, third] = users
+
+    if (!first || !second || !third) {
+        return null
+    }
 
     return (
         <div className="flex justify-center items-end gap-4 md:gap-8 pb-8 mt-12">
@@ -25,8 +33,8 @@ export function TopThree({ users }: { users: LeaderboardUser[] }) {
                     </div>
                     <div className="h-24 w-24 rounded-full border-4 border-gray-400 p-1 bg-background relative overflow-hidden">
                         <Avatar className="h-full w-full">
-                            <AvatarImage src={second.avatar} className="object-cover" />
-                            <AvatarFallback>{second.name[0]}</AvatarFallback>
+                            <AvatarImage src={second.avatar_url} className="object-cover" />
+                            <AvatarFallback>{second.display_name?.[0] || "?"}</AvatarFallback>
                         </Avatar>
                     </div>
                     <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-gray-400 text-black font-bold h-6 w-6 rounded-full flex items-center justify-center text-sm shadow-lg">
@@ -34,8 +42,8 @@ export function TopThree({ users }: { users: LeaderboardUser[] }) {
                     </div>
                 </div>
                 <div className="text-center">
-                    <h3 className="font-bold text-lg truncate max-w-[120px]">{second.name}</h3>
-                    <p className="text-sm text-primary font-semibold">{second.score}</p>
+                    <h3 className="font-bold text-lg truncate max-w-[120px]">{second.display_name || second.username}</h3>
+                    <p className="text-sm text-primary font-semibold">{formatScore(second.total_score)}</p>
                 </div>
                 {/* Podium Step */}
                 <div className="w-24 md:w-32 h-24 bg-gradient-to-t from-gray-900 to-gray-800/50 rounded-t-lg mt-4 border-t-4 border-gray-400" />
@@ -49,8 +57,8 @@ export function TopThree({ users }: { users: LeaderboardUser[] }) {
                     </div>
                     <div className="h-32 w-32 rounded-full border-4 border-yellow-500 p-1 bg-background relative overflow-hidden shadow-[0_0_20px_rgba(234,179,8,0.3)]">
                         <Avatar className="h-full w-full">
-                            <AvatarImage src={first.avatar} className="object-cover" />
-                            <AvatarFallback>{first.name[0]}</AvatarFallback>
+                            <AvatarImage src={first.avatar_url} className="object-cover" />
+                            <AvatarFallback>{first.display_name?.[0] || "?"}</AvatarFallback>
                         </Avatar>
                     </div>
                     <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-yellow-500 text-black font-bold h-8 w-8 rounded-full flex items-center justify-center text-lg shadow-xl ring-4 ring-background">
@@ -58,8 +66,8 @@ export function TopThree({ users }: { users: LeaderboardUser[] }) {
                     </div>
                 </div>
                 <div className="text-center mb-2">
-                    <h3 className="font-bold text-xl truncate max-w-[150px]">{first.name}</h3>
-                    <p className="text-base text-primary font-bold">{first.score}</p>
+                    <h3 className="font-bold text-xl truncate max-w-[150px]">{first.display_name || first.username}</h3>
+                    <p className="text-base text-primary font-bold">{formatScore(first.total_score)}</p>
                 </div>
                 {/* Podium Step */}
                 <div className="w-28 md:w-40 h-32 bg-gradient-to-t from-yellow-900/40 to-yellow-600/20 rounded-t-lg mt-2 border-t-4 border-yellow-500/50 backdrop-blur-sm relative overflow-hidden">
@@ -75,8 +83,8 @@ export function TopThree({ users }: { users: LeaderboardUser[] }) {
                     </div>
                     <div className="h-24 w-24 rounded-full border-4 border-orange-700 p-1 bg-background relative overflow-hidden">
                         <Avatar className="h-full w-full">
-                            <AvatarImage src={third.avatar} className="object-cover" />
-                            <AvatarFallback>{third.name[0]}</AvatarFallback>
+                            <AvatarImage src={third.avatar_url} className="object-cover" />
+                            <AvatarFallback>{third.display_name?.[0] || "?"}</AvatarFallback>
                         </Avatar>
                     </div>
                     <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-orange-700 text-white font-bold h-6 w-6 rounded-full flex items-center justify-center text-sm shadow-lg">
@@ -84,8 +92,8 @@ export function TopThree({ users }: { users: LeaderboardUser[] }) {
                     </div>
                 </div>
                 <div className="text-center">
-                    <h3 className="font-bold text-lg truncate max-w-[120px]">{third.name}</h3>
-                    <p className="text-sm text-primary font-semibold">{third.score}</p>
+                    <h3 className="font-bold text-lg truncate max-w-[120px]">{third.display_name || third.username}</h3>
+                    <p className="text-sm text-primary font-semibold">{formatScore(third.total_score)}</p>
                 </div>
                 {/* Podium Step */}
                 <div className="w-24 md:w-32 h-20 bg-gradient-to-t from-orange-950 to-orange-900/50 rounded-t-lg mt-4 border-t-4 border-orange-900" />

@@ -14,7 +14,8 @@ interface FileNode {
     isOpen?: boolean
 }
 
-const initialStructure: FileNode[] = [
+// Default structure shown when no specific template is available
+const defaultStructure: FileNode[] = [
     {
         name: "src",
         type: "folder",
@@ -25,52 +26,61 @@ const initialStructure: FileNode[] = [
                 type: "folder",
                 isOpen: true,
                 children: [
-                    { name: "Column.tsx", type: "file" },
-                    { name: "TaskCard.tsx", type: "file" },
-                    { name: "Board.tsx", type: "file" },
+                    { name: "App.tsx", type: "file" },
                 ]
             },
-            {
-                name: "hooks",
-                type: "folder",
-                children: [
-                    { name: "useDragDrop.ts", type: "file" }
-                ]
-            },
-            { name: "App.tsx", type: "file" },
-            { name: "main.tsx", type: "file" },
-            { name: "types.ts", type: "file" },
+            { name: "index.tsx", type: "file" },
+            { name: "styles.css", type: "file" },
         ]
     },
     { name: "package.json", type: "file" },
-    { name: "tsconfig.json", type: "file" },
     { name: "README.md", type: "file" },
 ]
 
-export function ProjectStructure() {
+interface ProjectStructureProps {
+    templateUrl?: string
+}
+
+export function ProjectStructure({ templateUrl }: ProjectStructureProps) {
+    const hasTemplate = templateUrl && templateUrl.length > 0
+
     return (
-        <Card className="bg-[#1e1e1e] border-0 rounded-3xl overflow-hidden h-full flex flex-col">
-            <CardHeader className="py-4 px-6 border-b border-white/5 flex flex-row items-center justify-between space-y-0 gap-4">
-                <CardTitle className="text-sm font-bold text-white flex items-center gap-2 shrink-0">
+        <Card className="bg-card border-border/50 rounded-3xl overflow-hidden h-full flex flex-col">
+            <CardHeader className="py-4 px-6 border-b border-border/50 flex flex-row items-center justify-between space-y-0 gap-4">
+                <CardTitle className="text-sm font-bold text-foreground flex items-center gap-2 shrink-0">
                     <Folder className="h-4 w-4 text-blue-400" />
                     Template Structure
                 </CardTitle>
                 <div className="flex items-center gap-1">
-                    <Link href="https://github.com" target="_blank">
-                        <Button variant="ghost" size="sm" className="h-8 text-xs text-white/50 hover:text-white hover:bg-white/10 px-2" title="View Repository">
-                            <Github className="h-3.5 w-3.5" />
-                        </Button>
-                    </Link>
-                    <Button variant="ghost" size="sm" className="h-8 text-xs text-white/50 hover:text-white hover:bg-white/10 px-2">
-                        <Download className="h-3.5 w-3.5 mr-1.5" />
-                        Download Template
-                    </Button>
+                    {hasTemplate && (
+                        <>
+                            <Link href={templateUrl} target="_blank">
+                                <Button variant="ghost" size="sm" className="h-8 text-xs text-muted-foreground hover:text-foreground hover:bg-muted px-2" title="View Repository">
+                                    <Github className="h-3.5 w-3.5" />
+                                </Button>
+                            </Link>
+                            <Link href={`${templateUrl}/archive/refs/heads/main.zip`} target="_blank">
+                                <Button variant="ghost" size="sm" className="h-8 text-xs text-muted-foreground hover:text-foreground hover:bg-muted px-2">
+                                    <Download className="h-3.5 w-3.5 mr-1.5" />
+                                    Download
+                                </Button>
+                            </Link>
+                        </>
+                    )}
+                    {!hasTemplate && (
+                        <span className="text-xs text-muted-foreground">No template provided</span>
+                    )}
                 </div>
             </CardHeader>
             <CardContent className="p-4 flex-1 overflow-auto custom-scrollbar">
                 <div className="text-sm font-mono text-muted-foreground">
-                    <FileTree nodes={initialStructure} level={0} />
+                    <FileTree nodes={defaultStructure} level={0} />
                 </div>
+                {!hasTemplate && (
+                    <p className="text-xs text-muted-foreground mt-4 italic">
+                        Create your own project structure following best practices.
+                    </p>
+                )}
             </CardContent>
         </Card>
     )
@@ -95,7 +105,7 @@ function FileTreeNode({ node, level }: { node: FileNode, level: number }) {
         <div>
             <div
                 className={cn(
-                    "flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 cursor-pointer select-none transition-colors",
+                    "flex items-center gap-2 px-2 py-1 rounded hover:bg-muted/50 cursor-pointer select-none transition-colors",
                     level > 0 && "ml-4"
                 )}
                 onClick={() => node.type === "folder" && setIsOpen(!isOpen)}
@@ -111,7 +121,7 @@ function FileTreeNode({ node, level }: { node: FileNode, level: number }) {
                 </span>
             </div>
             {node.type === "folder" && isOpen && node.children && (
-                <div className="border-l border-white/5 ml-[1.15rem] pl-1">
+                <div className="border-l border-border/50 ml-[1.15rem] pl-1">
                     <FileTree nodes={node.children} level={level + 1} />
                 </div>
             )}

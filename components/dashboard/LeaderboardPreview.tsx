@@ -1,19 +1,88 @@
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { useEffect, useState } from "react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Trophy, Flame } from "lucide-react"
+import { Trophy, Flame, Loader2 } from "lucide-react"
 import Link from "next/link"
 
-const topUsers = [
-    { name: "Koshik", rank: 1, score: "12.6K", about: "Sies eng", avatar: "/assets/avatar-1.png" },
-    { name: "harsh", rank: 2, score: "5.4K", about: "SVNIT", avatar: "/assets/avatar-2.png" },
-    { name: "vedant", rank: 3, score: "2.2K", about: "make my trip", avatar: "/assets/avatar-3.png" },
-    { name: "harsh", rank: 4, score: "5.4K", about: "SVNIT", avatar: "/assets/avatar-2.png" },
-    { name: "vedant", rank: 5, score: "2.2K", about: "make my trip", avatar: "/assets/avatar-3.png" },
-]
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"
+
+interface LeaderboardEntry {
+    rank: number
+    user_id: string
+    display_name: string
+    username: string
+    avatar_url: string
+    total_score: number
+    challenges_completed: number
+    current_streak: number
+}
 
 export function LeaderboardPreview() {
+    const [leaders, setLeaders] = useState<LeaderboardEntry[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
+
+    useEffect(() => {
+        async function fetchLeaderboard() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/v1/leaderboard?limit=5`)
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`)
+                }
+                const data = await response.json()
+                setLeaders(data.data || [])
+            } catch (err) {
+                console.error("Failed to fetch leaderboard:", err)
+                setError("Failed to load leaderboard")
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        fetchLeaderboard()
+    }, [])
+
+    // Format score for display (e.g., 12600 -> "12.6K")
+    const formatScore = (score: number): string => {
+        if (score >= 1000) {
+            return `${(score / 1000).toFixed(1)}K`
+        }
+        return score.toString()
+    }
+
+    if (loading) {
+        return (
+            <div className="h-full flex flex-col space-y-4">
+                <div className="flex items-center justify-between px-2">
+                    <h2 className="text-xl font-bold flex items-center gap-2">
+                        <Trophy className="h-5 w-5 text-primary" />
+                        Top Ranked
+                    </h2>
+                </div>
+                <div className="flex-1 flex items-center justify-center">
+                    <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                </div>
+            </div>
+        )
+    }
+
+    if (error || leaders.length === 0) {
+        return (
+            <div className="h-full flex flex-col space-y-4">
+                <div className="flex items-center justify-between px-2">
+                    <h2 className="text-xl font-bold flex items-center gap-2">
+                        <Trophy className="h-5 w-5 text-primary" />
+                        Top Ranked
+                    </h2>
+                </div>
+                <div className="flex-1 flex items-center justify-center text-muted-foreground text-sm">
+                    {error || "No rankings yet. Be the first!"}
+                </div>
+            </div>
+        )
+    }
+
     return (
         <div className="h-full flex flex-col space-y-4">
             <div className="flex items-center justify-between px-2">
@@ -27,9 +96,9 @@ export function LeaderboardPreview() {
             </div>
 
             <div className="flex-1 space-y-3 overflow-y-auto pr-1 custom-scrollbar">
-                {topUsers.map((user) => (
+                {leaders.map((user) => (
                     <div
-                        key={user.rank}
+                        key={user.user_id}
                         className="group relative flex items-center gap-4 bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl p-4 overflow-hidden hover:border-primary/50 transition-all duration-300"
                     >
                         {/* Large Rank Number */}
@@ -42,25 +111,27 @@ export function LeaderboardPreview() {
                             </span>
                         </div>
 
-                        {/* Avatar / Poster Image */}
+                        {/* Avatar */}
                         <div className="shrink-0 relative h-16 w-12 rounded-lg overflow-hidden shadow-md group-hover:scale-105 transition-transform">
                             <Avatar className="h-full w-full rounded-none">
-                                <AvatarImage src={user.avatar} className="object-cover" />
-                                <AvatarFallback className="rounded-none bg-muted">{user.name[0]}</AvatarFallback>
+                                <AvatarImage src={user.avatar_url} className="object-cover" />
+                                <AvatarFallback className="rounded-none bg-muted text-lg">
+                                    {user.display_name?.[0]?.toUpperCase() || "?"}
+                                </AvatarFallback>
                             </Avatar>
                         </div>
 
                         {/* Content */}
                         <div className="flex-1 min-w-0 flex flex-col justify-center">
                             <h3 className="font-bold text-lg truncate group-hover:text-primary transition-colors">
-                                {user.name}
+                                {user.display_name || user.username || "Anonymous"}
                             </h3>
                             <p className="text-xs text-muted-foreground truncate mb-1">
-                                {user.about}
+                                {user.challenges_completed} challenges completed
                             </p>
                             <div className="flex items-center gap-1.5 text-primary font-bold text-sm">
                                 <Flame className="h-3.5 w-3.5 fill-current" />
-                                <span>{user.score} Score</span>
+                                <span>{formatScore(user.total_score)} Score</span>
                             </div>
                         </div>
                     </div>
