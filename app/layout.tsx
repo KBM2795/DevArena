@@ -51,11 +51,9 @@ export const metadata: Metadata = {
   },
 };
 
-import { ThemeProvider } from "@/components/theme-provider"
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "@/components/ui/sonner"
-
-// ... imports
+import { ThemeProvider } from "@/components/theme-provider"
 
 export default function RootLayout({
   children,
