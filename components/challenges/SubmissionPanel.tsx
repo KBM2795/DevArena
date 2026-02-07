@@ -50,7 +50,7 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                 if (response.ok) {
                     const data = await response.json()
                     const existingSubmission = (data.data || []).find(
-                        (s: any) => s.challenge_id === challengeId
+                        (s: { challenge_id: string }) => s.challenge_id === challengeId
                     )
 
                     if (existingSubmission) {

@@ -40,7 +40,7 @@ export default function OnboardingPage() {
     });
 
     const { getToken } = useAuth()
-    
+
     const progress = (currentStep / STEPS.length) * 100;
     const currentStepInfo = STEPS[currentStep - 1];
 
@@ -68,7 +68,7 @@ export default function OnboardingPage() {
                 setIsSubmitting(false);
                 return;
             }
-            
+
             const result = await completeOnboarding(data, token);
 
             if (result.error) {
@@ -80,7 +80,7 @@ export default function OnboardingPage() {
             // Force token refresh to update session claims
             await user?.reload();
             router.push("/home");
-        } catch (err) {
+        } catch {
             setError("An unexpected error occurred. Please try again.");
             setIsSubmitting(false);
         }

@@ -15,7 +15,7 @@ export default function PrivacyPage() {
                         <div className="relative z-10 prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground prose-a:text-indigo-600 hover:prose-a:text-indigo-500">
                             <h1 className="text-4xl md:text-5xl mb-8 text-foreground">Privacy Policy</h1>
                             <p className="lead text-xl text-muted-foreground mb-12">
-                                Your privacy is important to us. It is DevArena's policy to respect your privacy regarding any information we may collect from you.
+                                Your privacy is important to us. It is DevArena&apos;s policy to respect your privacy regarding any information we may collect from you.
                             </p>
 
                             <h3 className="text-foreground">1. Information We Collect</h3>
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
 
                             <h3 className="text-foreground">3. Log Files</h3>
                             <p>
-                                DevArena follows a standard procedure of using log files. These files log visitors when they visit websites. All hosting companies do this and a part of hosting services' analytics.
+                                DevArena follows a standard procedure of using log files. These files log visitors when they visit websites. All hosting companies do this and a part of hosting services&apos; analytics.
                             </p>
 
                             <h3 className="text-foreground">4. Security</h3>

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, Suspense } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { ChallengeFilters } from "@/components/challenges/ChallengeFilters"
@@ -51,7 +51,7 @@ interface ChallengesResponse {
     pagination: PaginationMeta
 }
 
-export default function ChallengesPage() {
+function ChallengesPageInner() {
     const router = useRouter()
     const searchParams = useSearchParams()
     const { getToken } = useAuth()
@@ -122,11 +122,11 @@ export default function ChallengesPage() {
             const data: ChallengesResponse = await challengesRes.json()
 
             // Get solved challenge IDs
-            let solvedChallengeIds: Set<string> = new Set()
+            const solvedChallengeIds: Set<string> = new Set()
             if (submissionsRes?.ok) {
                 const subsData = await submissionsRes.json()
                 const submissions = subsData.data || []
-                submissions.forEach((s: any) => {
+                submissions.forEach((s: { status: string; score: number; max_score: number; challenge_id: string }) => {
                     if (s.status === "reviewed" && s.score >= s.max_score * 0.7) {
                         solvedChallengeIds.add(s.challenge_id)
                     }
@@ -180,11 +180,11 @@ export default function ChallengesPage() {
             const data = await starterRes.json()
 
             // Get solved challenge IDs
-            let solvedChallengeIds: Set<string> = new Set()
+            const solvedChallengeIds: Set<string> = new Set()
             if (submissionsRes?.ok) {
                 const subsData = await submissionsRes.json()
                 const submissions = subsData.data || []
-                submissions.forEach((s: any) => {
+                submissions.forEach((s: { status: string; score: number; max_score: number; challenge_id: string }) => {
                     if (s.status === "reviewed" && s.score >= s.max_score * 0.7) {
                         solvedChallengeIds.add(s.challenge_id)
                     }
@@ -268,6 +268,7 @@ export default function ChallengesPage() {
         }, 400)
 
         return () => clearTimeout(timer)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedDifficulty, selectedTypes, searchQuery])
 
     // Handle page change
@@ -541,10 +542,22 @@ function ChallengeList({ challenges, viewMode }: { challenges: Challenge[], view
                     </div>
                     <h3 className="text-lg font-semibold">No challenges found</h3>
                     <p className="text-muted-foreground max-w-sm mt-2">
-                        Try adjusting your filters or search query to find what you're looking for.
+                        Try adjusting your filters or search query to find what you&apos;re looking for.
                     </p>
                 </div>
             )}
         </div>
+    )
+}
+
+export default function ChallengesPage() {
+    return (
+        <Suspense fallback={
+            <div className="flex items-center justify-center min-h-[400px]">
+                <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+            </div>
+        }>
+            <ChallengesPageInner />
+        </Suspense>
     )
 }

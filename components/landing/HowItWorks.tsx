@@ -89,7 +89,7 @@ export function HowItWorks() {
                 <div className="text-center mb-16">
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-foreground">From Code to Career in 3 Steps</h2>
                     <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                        We've simplified the path from learning to earning. No more endless tutorials.
+                        We&apos;ve simplified the path from learning to earning. No more endless tutorials.
                     </p>
                 </div>
 

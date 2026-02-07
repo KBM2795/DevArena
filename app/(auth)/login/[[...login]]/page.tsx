@@ -51,9 +51,10 @@ export default function LoginPage() {
       setSuccessfulCreation(true)
       setError('')
       setMessage('Reset code sent to your email')
-    } catch (err: any) {
-      console.error('error', err.errors[0].longMessage)
-      setError(err.errors[0].longMessage)
+    } catch (err: unknown) {
+      const error = err as { errors?: { longMessage?: string }[] }
+      console.error('error', error.errors?.[0]?.longMessage)
+      setError(error.errors?.[0]?.longMessage || 'An error occurred')
     }
   }
 
@@ -82,9 +83,10 @@ export default function LoginPage() {
         console.log(result)
         setError('Failed to reset password. Please try again.')
       }
-    } catch (err: any) {
-      console.error('error', err.errors[0].longMessage)
-      setError(err.errors[0].longMessage)
+    } catch (err: unknown) {
+      const error = err as { errors?: { longMessage?: string }[] }
+      console.error('error', error.errors?.[0]?.longMessage)
+      setError(error.errors?.[0]?.longMessage || 'An error occurred')
     }
   }
 
@@ -124,9 +126,10 @@ export default function LoginPage() {
         console.error(JSON.stringify(signInAttempt, null, 2))
         setError('Something went wrong during sign in.')
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const error = err as { errors?: { message?: string; longMessage?: string }[] }
       console.error(JSON.stringify(err, null, 2))
-      setError(err.errors?.[0]?.message || err.errors?.[0]?.longMessage || 'An error occurred during sign in')
+      setError(error.errors?.[0]?.message || error.errors?.[0]?.longMessage || 'An error occurred during sign in')
     }
   }
 
@@ -154,9 +157,10 @@ export default function LoginPage() {
         console.error(JSON.stringify(signInAttempt, null, 2))
         setError('Verification failed. Please try again.')
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const error = err as { errors?: { message?: string; longMessage?: string }[] }
       console.error(JSON.stringify(err, null, 2))
-      setError(err.errors?.[0]?.message || err.errors?.[0]?.longMessage || 'An error occurred during verification')
+      setError(error.errors?.[0]?.message || error.errors?.[0]?.longMessage || 'An error occurred during verification')
     }
   }
 
@@ -324,7 +328,7 @@ export default function LoginPage() {
                   />
                 </div>
                 <div>
-                  <p>Didn't receive a code?</p>
+                  <p>Didn&apos;t receive a code?</p>
                   <Button
                     onClick={() => {
                       handleResend()

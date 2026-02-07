@@ -88,9 +88,10 @@ export default function SignupPage() {
       // Set 'verifying' true to display second form
       // and capture the code
       setVerifying(true)
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const error = err as { errors?: { message?: string; longMessage?: string }[] }
       console.error(JSON.stringify(err, null, 2))
-      setError(err.errors?.[0]?.message || err.errors?.[0]?.longMessage || 'An error occurred during sign up')
+      setError(error.errors?.[0]?.message || error.errors?.[0]?.longMessage || 'An error occurred during sign up')
     }
   }
 
@@ -122,9 +123,10 @@ export default function SignupPage() {
         console.error('Sign-up attempt status:', signUpAttempt.status)
         setError('Verification failed. Please try again.')
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const error = err as { errors?: { message?: string; longMessage?: string }[] }
       console.error(JSON.stringify(err, null, 2))
-      setError(err.errors?.[0]?.message || err.errors?.[0]?.longMessage || 'An error occurred during verification')
+      setError(error.errors?.[0]?.message || error.errors?.[0]?.longMessage || 'An error occurred during verification')
     }
   }
 
@@ -220,15 +222,15 @@ export default function SignupPage() {
                 </div>
 
                 <div>
-                  <p>Didn't receive a code?</p>
-                  <Button 
-                  onClick={() => {
-                    handleResend()
-                  }}
-                  type="button" variant="link" className="h-auto p-0 font-normal">
+                  <p>Didn&apos;t receive a code?</p>
+                  <Button
+                    onClick={() => {
+                      handleResend()
+                    }}
+                    type="button" variant="link" className="h-auto p-0 font-normal">
                     Resend Code
                   </Button>
-                 {message && <p className="text-sm text-muted-foreground">{message}</p>}
+                  {message && <p className="text-sm text-muted-foreground">{message}</p>}
                 </div>
 
                 <Button type="submit" className="w-full h-12 text-base font-semibold bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 rounded-lg shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5">

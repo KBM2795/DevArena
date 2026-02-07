@@ -72,7 +72,7 @@ export function WhyDevArena() {
                                             />
                                         </div>
                                     </div>
-                                    <h3 className="font-semibold text-foreground text-sm">The 'Dev Day' Advantage (Hiring)</h3>
+                                    <h3 className="font-semibold text-foreground text-sm">The &apos;Dev Day&apos; Advantage (Hiring)</h3>
                                 </div>
                             </div>
                         </div>

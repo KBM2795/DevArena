@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { ArrowLeft, CheckCircle2, AlertTriangle, Github, Calendar, Loader2, ExternalLink, Lightbulb, BarChart3 } from "lucide-react"
 import Link from "next/link"
-import { notFound } from "next/navigation"
 import { useAuth } from "@clerk/nextjs"
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"
@@ -87,7 +86,7 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
         return (
             <div className="min-h-screen flex flex-col items-center justify-center gap-4">
                 <h2 className="text-xl font-bold">No Submission Found</h2>
-                <p className="text-muted-foreground">You haven't submitted a solution for this challenge yet.</p>
+                <p className="text-muted-foreground">You haven&apos;t submitted a solution for this challenge yet.</p>
                 <Link href={`/challenges/${resolvedParams.challengeId}`}>
                     <Button>Go to Challenge</Button>
                 </Link>

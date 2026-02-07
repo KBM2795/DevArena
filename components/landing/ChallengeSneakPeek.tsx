@@ -66,7 +66,7 @@ export function ChallengeSneakPeek() {
                                 What Will You Build Today?
                             </h2>
                             <p className="text-white/60 text-lg md:text-xl leading-relaxed">
-                                Real-world scenarios. No "invert a binary tree" here. We focus on shipping products.
+                                Real-world scenarios. No &quot;invert a binary tree&quot; here. We focus on shipping products.
                             </p>
                         </div>
                         <Button

@@ -1,16 +1,15 @@
 "use client";
 
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform, MotionValue } from "framer-motion";
 import React, { useRef } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { Terminal, Database, Wind, Workflow, Code, Server, Github, Layers } from "lucide-react";
 
 type CharacterProps = {
     char: string;
     index: number;
     centerIndex: number;
-    scrollYProgress: any;
+    scrollYProgress: MotionValue<number>;
 };
 
 const CharacterV1 = ({
