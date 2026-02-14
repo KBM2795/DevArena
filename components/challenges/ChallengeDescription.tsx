@@ -2,19 +2,23 @@
 
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
-import { Clock, Trophy, Target, AlertCircle, FileText, CheckCircle } from "lucide-react"
+import { Clock, Trophy, Target, CheckCircle } from "lucide-react"
+import ReactMarkdown from "react-markdown"
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
+import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism"
 
 interface Challenge {
     id: string
     title: string
     description: string
+    description_md?: string
     difficulty: "Easy" | "Medium" | "Hard"
     type: string
     max_score: number
     requirements: string[]
     tech_stack: string[]
     estimated_hours: number
+    rubric?: Record<string, number>
     success_rate: number
     tags: string[]
     is_solved?: boolean
@@ -60,9 +64,6 @@ export function ChallengeDescription({ challenge }: { challenge: Challenge }) {
                     <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 text-foreground leading-tight">
                         {challenge.title}
                     </h1>
-                    <p className="text-muted-foreground text-lg leading-relaxed">
-                        {challenge.description}
-                    </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -89,75 +90,138 @@ export function ChallengeDescription({ challenge }: { challenge: Challenge }) {
                     </Card>
                 </div>
 
-                <div className="space-y-6">
-                    {challenge.requirements && challenge.requirements.length > 0 && (
-                        <div>
-                            <h3 className="text-2xl font-bold mb-4 text-foreground">Challenge Requirements</h3>
-                            <ul className="space-y-3 list-disc list-inside text-muted-foreground text-base leading-relaxed">
-                                {challenge.requirements.map((req, idx) => (
-                                    <li key={idx}>{req}</li>
+                {/* Scoring Criteria (Rubric) */}
+                {challenge.rubric && Object.keys(challenge.rubric).length > 0 && (
+                    <Card className="bg-muted/50 border-border/50">
+                        <CardContent className="p-4">
+                            <h3 className="text-xs text-muted-foreground uppercase font-bold tracking-wider mb-3 flex items-center gap-2">
+                                <Target className="h-4 w-4" />
+                                Scoring Criteria
+                            </h3>
+                            <div className="space-y-2">
+                                {Object.entries(challenge.rubric).map(([key, value]) => (
+                                    <div key={key} className="flex items-center justify-between text-sm">
+                                        <span className="text-foreground/80 capitalize">
+                                            {key.replace(/_/g, " ")}
+                                        </span>
+                                        <span className="font-mono font-bold text-primary">
+                                            {value} pts
+                                        </span>
+                                    </div>
                                 ))}
-                            </ul>
-                        </div>
-                    )}
+                                <div className="flex items-center justify-between text-sm pt-2 border-t border-border/50 font-bold">
+                                    <span className="text-foreground">Total</span>
+                                    <span className="font-mono text-primary">
+                                        {Object.values(challenge.rubric).reduce((a, b) => a + b, 0)} pts
+                                    </span>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+                )}
 
-                    <Separator className="bg-border/50" />
-
-                    <div className="space-y-4">
-                        <h3 className="text-2xl font-bold mb-2 text-foreground">Technical Constraints</h3>
-
-                        <div className="bg-destructive/10 border border-destructive/20 rounded-2xl p-6">
-                            <div className="flex items-start gap-4">
-                                <AlertCircle className="h-6 w-6 text-destructive mt-0.5 shrink-0" />
-                                <div className="space-y-2">
-                                    <h4 className="text-base font-bold text-destructive">Template Usage is Mandatory</h4>
-                                    <p className="text-sm text-destructive/80 leading-relaxed">
-                                        You <strong>must</strong> build upon the provided download template. Submissions that do not follow the folder structure or use unauthorized 3rd-party libraries will be automatically rejected by the AI grader.
+                {/* Markdown Content */}
+                {challenge.description_md ? (
+                    <div className="prose prose-invert prose-lg max-w-none">
+                        <ReactMarkdown
+                            components={{
+                                h2: ({ children }) => (
+                                    <h2 className="text-2xl font-bold mt-8 mb-4 text-foreground border-b border-border/50 pb-2">
+                                        {children}
+                                    </h2>
+                                ),
+                                h3: ({ children }) => (
+                                    <h3 className="text-xl font-semibold mt-6 mb-3 text-foreground">
+                                        {children}
+                                    </h3>
+                                ),
+                                p: ({ children }) => (
+                                    <p className="text-muted-foreground text-base leading-relaxed mb-4">
+                                        {children}
                                     </p>
-                                </div>
-                            </div>
-                        </div>
+                                ),
+                                ul: ({ children }) => (
+                                    <ul className="space-y-2 list-disc list-inside text-muted-foreground mb-4 ml-2">
+                                        {children}
+                                    </ul>
+                                ),
+                                ol: ({ children }) => (
+                                    <ol className="space-y-2 list-decimal list-inside text-muted-foreground mb-4 ml-2">
+                                        {children}
+                                    </ol>
+                                ),
+                                li: ({ children }) => (
+                                    <li className="text-muted-foreground text-base leading-relaxed">
+                                        {children}
+                                    </li>
+                                ),
+                                strong: ({ children }) => (
+                                    <strong className="text-foreground font-semibold">
+                                        {children}
+                                    </strong>
+                                ),
+                                blockquote: ({ children }) => (
+                                    <blockquote className="border-l-4 border-yellow-500/50 bg-yellow-500/10 pl-4 py-3 my-4 rounded-r-lg">
+                                        <div className="text-yellow-200/80">{children}</div>
+                                    </blockquote>
+                                ),
+                                code: ({ className, children, ...props }) => {
+                                    const match = /language-(\w+)/.exec(className || "")
+                                    const isInline = !match
 
-                        <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-2xl p-6">
-                            <div className="flex items-start gap-4">
-                                <AlertCircle className="h-6 w-6 text-yellow-500 mt-0.5 shrink-0" />
-                                <p className="text-base text-yellow-200/80 leading-relaxed">
-                                    Follow the tech stack requirements: {challenge.tech_stack?.join(", ") || "No specific requirements"}
-                                </p>
-                            </div>
-                        </div>
+                                    if (isInline) {
+                                        return (
+                                            <code className="bg-muted/80 text-primary px-1.5 py-0.5 rounded text-sm font-mono" {...props}>
+                                                {children}
+                                            </code>
+                                        )
+                                    }
+
+                                    return (
+                                        <SyntaxHighlighter
+                                            style={oneDark}
+                                            language={match[1]}
+                                            PreTag="div"
+                                            className="rounded-xl !bg-muted/50 !my-4"
+                                            customStyle={{
+                                                padding: "1.25rem",
+                                                fontSize: "0.875rem",
+                                                borderRadius: "0.75rem",
+                                            }}
+                                        >
+                                            {String(children).replace(/\n$/, "")}
+                                        </SyntaxHighlighter>
+                                    )
+                                },
+                                pre: ({ children }) => <>{children}</>,
+                            }}
+                        >
+                            {challenge.description_md}
+                        </ReactMarkdown>
                     </div>
+                ) : (
+                    /* Fallback: Original rendering for challenges without Markdown */
+                    <div className="space-y-6">
+                        <p className="text-muted-foreground text-lg leading-relaxed">
+                            {challenge.description}
+                        </p>
 
-                    <Separator className="bg-border/50" />
-
-                    <div>
-                        <h3 className="text-2xl font-bold mb-4 text-foreground">Resources</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <a href="#" className="flex items-center gap-3 p-4 rounded-xl bg-muted/50 border border-border/50 hover:bg-muted transition-colors group">
-                                <div className="h-10 w-10 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 group-hover:text-blue-300 transition-colors">
-                                    <FileText className="h-5 w-5" />
-                                </div>
-                                <div>
-                                    <div className="font-semibold text-foreground">Documentation</div>
-                                    <div className="text-xs text-muted-foreground">Official Docs</div>
-                                </div>
-                            </a>
-                            <a href="#" className="flex items-center gap-3 p-4 rounded-xl bg-muted/50 border border-border/50 hover:bg-muted transition-colors group">
-                                <div className="h-10 w-10 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400 group-hover:text-orange-300 transition-colors">
-                                    <FileText className="h-5 w-5" />
-                                </div>
-                                <div>
-                                    <div className="font-semibold text-foreground">MDN Web Docs</div>
-                                    <div className="text-xs text-muted-foreground">Reference Guide</div>
-                                </div>
-                            </a>
-                        </div>
+                        {challenge.requirements && challenge.requirements.length > 0 && (
+                            <div>
+                                <h3 className="text-2xl font-bold mb-4 text-foreground">Challenge Requirements</h3>
+                                <ul className="space-y-3 list-disc list-inside text-muted-foreground text-base leading-relaxed">
+                                    {challenge.requirements.map((req, idx) => (
+                                        <li key={idx}>{req}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
                     </div>
+                )}
 
-                    <p className="text-muted-foreground italic text-sm pt-4">
-                        Your solution will be evaluated based on functionality, code quality, and adherence to the requirements. Good luck!
-                    </p>
-                </div>
+                <p className="text-muted-foreground italic text-sm pt-4 border-t border-border/50">
+                    Your solution will be evaluated based on functionality, code quality, and adherence to the requirements. Good luck!
+                </p>
             </div>
         </Card>
     )

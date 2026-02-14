@@ -16,6 +16,8 @@ import {
 import {
     Dialog,
     DialogContent,
+    DialogTitle,
+    DialogDescription,
 } from "@/components/ui/dialog"
 import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from "@/lib/utils"
@@ -214,6 +216,10 @@ export function ChallengeFilters({
                             )}
                         </Button>
                         <DialogContent className="max-w-3xl p-0 overflow-hidden gap-0 sm:rounded-2xl border-border/80 shadow-2xl">
+                            <DialogTitle className="sr-only">Filter Challenges</DialogTitle>
+                            <DialogDescription className="sr-only">
+                                Select categories and tags to filter challenges
+                            </DialogDescription>
                             {isLoading ? (
                                 <div className="flex items-center justify-center h-[400px]">
                                     <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />

@@ -136,7 +136,7 @@ export default function LeaderboardPage() {
                                 {/* Score */}
                                 <div className="text-right">
                                     <div className="text-xl font-black text-foreground">{formatScore(myRank.score)}</div>
-                                    <div className="text-[10px] text-muted-foreground">Points</div>
+                                    <div className="text-[10px] text-muted-foreground">Score</div>
                                 </div>
                             </div>
                         </div>

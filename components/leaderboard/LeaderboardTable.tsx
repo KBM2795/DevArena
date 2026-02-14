@@ -75,7 +75,7 @@ export function LeaderboardTable({ users }: { users: LeaderboardEntry[] }) {
                                     <span>{formatScore(user.total_score)}</span>
                                 </div>
                                 <span className="text-xs text-muted-foreground font-medium hidden md:inline-block">
-                                    Arena Rank Points
+                                    Total Score
                                 </span>
                             </div>
                         </div>

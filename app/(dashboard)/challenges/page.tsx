@@ -93,6 +93,7 @@ function ChallengesPageInner() {
             const params = new URLSearchParams()
             params.set("page", currentPage.toString())
             params.set("limit", "10")
+            params.set("sort", "oldest") // Force ascending order (Challenge 1, 2, 3...)
 
             if (urlDifficulty && urlDifficulty !== "all") {
                 params.set("difficulty", urlDifficulty)
@@ -104,7 +105,6 @@ function ChallengesPageInner() {
                 params.set("search", urlSearch)
             }
 
-            console.log("[DEBUG] Fetching challenges:", `${API_BASE_URL}/api/v1/challenges?${params}`)
 
             // Fetch challenges and user submissions in parallel
             const token = await getToken()
@@ -126,8 +126,8 @@ function ChallengesPageInner() {
             if (submissionsRes?.ok) {
                 const subsData = await submissionsRes.json()
                 const submissions = subsData.data || []
-                submissions.forEach((s: { status: string; score: number; max_score: number; challenge_id: string }) => {
-                    if (s.status === "reviewed" && s.score >= s.max_score * 0.7) {
+                submissions.forEach((s: { evaluation_status: string; final_score: number; max_score: number; challenge_id: string }) => {
+                    if (s.evaluation_status === "completed" && s.final_score >= s.max_score * 0.7) {
                         solvedChallengeIds.add(s.challenge_id)
                     }
                 })
@@ -139,7 +139,6 @@ function ChallengesPageInner() {
                 is_solved: solvedChallengeIds.has(c.id)
             }))
 
-            console.log("[DEBUG] API Response:", data)
             setChallenges(challengesWithSolved)
             setPagination(data.pagination)
         } catch (error) {
@@ -184,8 +183,8 @@ function ChallengesPageInner() {
             if (submissionsRes?.ok) {
                 const subsData = await submissionsRes.json()
                 const submissions = subsData.data || []
-                submissions.forEach((s: { status: string; score: number; max_score: number; challenge_id: string }) => {
-                    if (s.status === "reviewed" && s.score >= s.max_score * 0.7) {
+                submissions.forEach((s: { evaluation_status: string; final_score: number; max_score: number; challenge_id: string }) => {
+                    if (s.evaluation_status === "completed" && s.final_score >= s.max_score * 0.7) {
                         solvedChallengeIds.add(s.challenge_id)
                     }
                 })

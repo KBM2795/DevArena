@@ -130,7 +130,7 @@ export function ProfileCard({ className }: ProfileCardProps) {
                         <div className="flex flex-col items-center p-3 bg-secondary/50 rounded-xl">
                             <Star className="h-5 w-5 text-primary mb-1" />
                             <span className="text-lg font-bold">{totalScore.toLocaleString()}</span>
-                            <span className="text-xs text-muted-foreground">Points</span>
+                            <span className="text-xs text-muted-foreground">Score</span>
                         </div>
                     </div>
                 )}

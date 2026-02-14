@@ -15,6 +15,7 @@ export interface Challenge {
     id: string
     title: string
     description: string
+    description_md: string
     difficulty: "Easy" | "Medium" | "Hard"
     type: string
     max_score: number
@@ -22,15 +23,36 @@ export interface Challenge {
     requirements: string[]
     tech_stack: string[]
     estimated_hours: number
+    rubric?: Record<string, number>
     success_rate: number
     submission_count: number
     tags: string[]
     is_solved?: boolean
 }
 
+export interface FileNode {
+    name: string
+    type: "file" | "folder"
+    editable?: boolean
+    isOpen?: boolean
+    children?: FileNode[]
+}
+
+export interface ChallengeTemplate {
+    id: string
+    challenge_id: string
+    repo_template_url: string
+    entry_file: string
+    allowed_edit_paths: string[]
+    readonly_paths: string[]
+    forbidden_packages: string[]
+    template_tree: FileNode[]
+}
+
 export default function ChallengeDetailPage({ params }: { params: Promise<{ challengeId: string }> }) {
     const resolvedParams = use(params)
     const [challenge, setChallenge] = useState<Challenge | null>(null)
+    const [template, setTemplate] = useState<ChallengeTemplate | null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
 
@@ -46,7 +68,15 @@ export default function ChallengeDetailPage({ params }: { params: Promise<{ chal
                     throw new Error(`HTTP ${response.status}`)
                 }
                 const data = await response.json()
-                setChallenge(data)
+                // Handle both old format (direct challenge) and new format ({ challenge, template })
+                if (data.challenge) {
+                    setChallenge(data.challenge)
+                    setTemplate(data.template || null)
+                } else {
+                    // Old API format - challenge returned directly
+                    setChallenge(data)
+                    setTemplate(null)
+                }
             } catch (err) {
                 console.error("Failed to fetch challenge:", err)
                 setError("Failed to load challenge")
@@ -102,7 +132,10 @@ export default function ChallengeDetailPage({ params }: { params: Promise<{ chal
                     <div className="lg:col-span-5 flex flex-col gap-6 sticky top-24 h-fit">
                         {/* Folder Structure UI */}
                         <div className="min-h-[300px]">
-                            <ProjectStructure templateUrl={challenge.repo_template_url} />
+                            <ProjectStructure
+                                template={template}
+                                templateUrl={template?.repo_template_url || challenge.repo_template_url}
+                            />
                         </div>
 
                         {/* Submission Panel */}

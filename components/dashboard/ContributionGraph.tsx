@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { CalendarDays, Loader2 } from "lucide-react"
@@ -32,7 +32,10 @@ const formatDate = (date: Date) => {
 }
 
 const formatDateKey = (date: Date) => {
-    return date.toISOString().split('T')[0]
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    return `${year}-${month}-${day}`
 }
 
 interface DayData {
@@ -93,29 +96,34 @@ export function ContributionGraph() {
         fetchActivity()
     }, [selectedYear, getToken])
 
-    // Map activity data to day grid
-    const data: DayData[] = allDays.map(date => {
-        if (date > today) {
-            return { date, level: 0, count: 0 }
+    // Map activity data to day grid (memoized to avoid recomputing 365+ items on every render)
+    const { data, weeks } = useMemo(() => {
+        const dayData: DayData[] = allDays.map(date => {
+            if (date > today) {
+                return { date, level: 0, count: 0 }
+            }
+
+            const dateKey = formatDateKey(date)
+            const count = activityData[dateKey] || 0
+
+            let level = 0
+            if (count >= 10) level = 4
+            else if (count >= 6) level = 3
+            else if (count >= 3) level = 2
+            else if (count >= 1) level = 1
+
+            return { date, level, count }
+        })
+
+        // Group into weeks
+        const weekGroups: DayData[][] = []
+        for (let i = 0; i < dayData.length; i += 7) {
+            weekGroups.push(dayData.slice(i, i + 7))
         }
 
-        const dateKey = formatDateKey(date)
-        const count = activityData[dateKey] || 0
+        return { data: dayData, weeks: weekGroups }
+    }, [allDays, activityData, today])
 
-        let level = 0
-        if (count >= 10) level = 4
-        else if (count >= 6) level = 3
-        else if (count >= 3) level = 2
-        else if (count >= 1) level = 1
-
-        return { date, level, count }
-    })
-
-    // Group into weeks
-    const weeks: DayData[][] = []
-    for (let i = 0; i < data.length; i += 7) {
-        weeks.push(data.slice(i, i + 7))
-    }
 
     const getColor = (level: number) => {
         switch (level) {

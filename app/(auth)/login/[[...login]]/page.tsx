@@ -80,7 +80,6 @@ export default function LoginPage() {
           },
         })
       } else {
-        console.log(result)
         setError('Failed to reset password. Please try again.')
       }
     } catch (err: unknown) {

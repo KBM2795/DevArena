@@ -25,9 +25,9 @@ interface RecentSubmission {
     challenge_id: string
     title: string
     difficulty: "Easy" | "Medium" | "Hard"
-    score: number
+    final_score: number
     max_score: number
-    status: string
+    evaluation_status: string
     tech_stack: string[]
     submitted_at: string
 }
@@ -206,9 +206,9 @@ export default function StatsPage() {
                                             title={sub.title}
                                             difficulty={sub.difficulty}
                                             maxScore={sub.max_score}
-                                            successRate={Math.round((sub.score / sub.max_score) * 100)}
+                                            successRate={Math.round((sub.final_score / sub.max_score) * 100)}
                                             tags={sub.tech_stack || []}
-                                            isSolved={sub.status === "reviewed" && sub.score >= sub.max_score * 0.7}
+                                            isSolved={sub.evaluation_status === "completed" && sub.final_score >= sub.max_score * 0.7}
                                             viewMode="list"
                                         />
                                     ))}

@@ -8,6 +8,7 @@ import { UserButton } from "@clerk/nextjs"
 import { ModeToggle } from "@/components/ui/mode-toggle"
 import Image from "next/image"
 import { AIChatSidebar } from "@/components/dashboard/AIChatSidebar"
+import { NotificationsPopover } from "@/components/dashboard/NotificationsPopover"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import {
@@ -124,13 +125,11 @@ export function DashboardHeader() {
                         </Button>
                     </AIChatSidebar>
 
-                    <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground transition-colors">
-                        <Bell className="h-5 w-5" />
-                    </Button>
+                    <NotificationsPopover />
 
                     <div className="h-6 w-px bg-border/50 hidden sm:block" />
                     <ModeToggle />
-                    <UserButton afterSignOutUrl="/"  />
+                    <UserButton afterSignOutUrl="/" />
                 </div>
             </div>
         </header>
