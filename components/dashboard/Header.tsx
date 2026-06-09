@@ -7,7 +7,6 @@ import { Bell, MessageSquare, Menu } from "lucide-react"
 import { UserButton } from "@clerk/nextjs"
 import { ModeToggle } from "@/components/ui/mode-toggle"
 import Image from "next/image"
-import { AIChatSidebar } from "@/components/dashboard/AIChatSidebar"
 import { NotificationsPopover } from "@/components/dashboard/NotificationsPopover"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -26,8 +25,9 @@ export function DashboardHeader() {
     const navItems = [
         { name: "Home", href: "/home" },
         { name: "Challenges", href: "/challenges" },
+        { name: "Showcase", href: "/showcase" },
         { name: "Leaderboard", href: "/leaderboard" },
-        { name: "My Stats", href: "/stats" },
+        { name: "Profile", href: "/stats" },
     ]
 
     return (
@@ -117,13 +117,6 @@ export function DashboardHeader() {
 
                 {/* Actions */}
                 <div className="flex items-center gap-3">
-
-                    <AIChatSidebar>
-                        <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary transition-colors relative">
-                            <MessageSquare className="h-5 w-5" />
-                            <span className="absolute top-2 right-2 h-2 w-2 bg-primary rounded-full animate-pulse shadow-[0_0_8px_var(--primary)]" />
-                        </Button>
-                    </AIChatSidebar>
 
                     <NotificationsPopover />
 

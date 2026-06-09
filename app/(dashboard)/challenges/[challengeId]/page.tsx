@@ -4,8 +4,11 @@ import { useEffect, useState, use } from "react"
 import { ChallengeDescription } from "@/components/challenges/ChallengeDescription"
 import { ProjectStructure } from "@/components/challenges/ProjectStructure"
 import { SubmissionPanel } from "@/components/challenges/SubmissionPanel"
+import { ShowcaseGrid } from "@/components/showcase/ShowcaseGrid"
+import { ChatSection } from "@/components/showcase/ChatSection"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, Loader2 } from "lucide-react"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { ArrowLeft, Loader2, BookOpen, Users, MessageSquare } from "lucide-react"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
@@ -68,12 +71,10 @@ export default function ChallengeDetailPage({ params }: { params: Promise<{ chal
                     throw new Error(`HTTP ${response.status}`)
                 }
                 const data = await response.json()
-                // Handle both old format (direct challenge) and new format ({ challenge, template })
                 if (data.challenge) {
                     setChallenge(data.challenge)
                     setTemplate(data.template || null)
                 } else {
-                    // Old API format - challenge returned directly
                     setChallenge(data)
                     setTemplate(null)
                 }
@@ -123,9 +124,43 @@ export default function ChallengeDetailPage({ params }: { params: Promise<{ chal
                 </Link>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 h-full">
-                    {/* Left Column: Challenge Details */}
-                    <div className="lg:col-span-7 space-y-8">
-                        <ChallengeDescription challenge={challenge} />
+                    {/* Left Column: Tabbed Content */}
+                    <div className="lg:col-span-7 space-y-6">
+                        <Tabs defaultValue="overview" className="w-full">
+                            <TabsList className="grid w-full grid-cols-3 bg-muted/40 p-1.5 rounded-2xl border border-border/30">
+                                <TabsTrigger value="overview" className="rounded-xl flex items-center gap-2 text-xs sm:text-sm font-semibold">
+                                    <BookOpen className="h-4 w-4" />
+                                    Overview
+                                </TabsTrigger>
+                                <TabsTrigger value="showcase" className="rounded-xl flex items-center gap-2 text-xs sm:text-sm font-semibold">
+                                    <Users className="h-4 w-4" />
+                                    Showcase ({challenge.submission_count || 0})
+                                </TabsTrigger>
+                                <TabsTrigger value="chat" className="rounded-xl flex items-center gap-2 text-xs sm:text-sm font-semibold">
+                                    <MessageSquare className="h-4 w-4" />
+                                    Chat/Discussion
+                                </TabsTrigger>
+                            </TabsList>
+
+                            {/* Tab 1: Overview Description */}
+                            <TabsContent value="overview" className="mt-6 space-y-8 outline-none">
+                                <ChallengeDescription challenge={challenge} />
+                            </TabsContent>
+
+                            {/* Tab 2: Submissions Showcase Grid */}
+                            <TabsContent value="showcase" className="mt-6 outline-none">
+                                <ShowcaseGrid challengeId={challenge.id} />
+                            </TabsContent>
+
+                            {/* Tab 3: Challenge General Chat */}
+                            <TabsContent value="chat" className="mt-6 outline-none">
+                                <ChatSection
+                                    challengeId={challenge.id}
+                                    title="Challenge Discussion"
+                                    description={`Ask questions, share tips, and chat about ${challenge.title}.`}
+                                />
+                            </TabsContent>
+                        </Tabs>
                     </div>
 
                     {/* Right Column: Structure & Submission */}

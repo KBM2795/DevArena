@@ -1,32 +1,30 @@
 "use client"
 
-import { useState, useEffect, useCallback, useRef } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
-import { Github, Loader2, RefreshCcw, CheckCircle2, AlertTriangle, FileText, ArrowRight, Info, RotateCcw, Eye, XCircle, FlaskConical, Brain, FileCheck, ChevronLeft, ChevronRight } from "lucide-react"
-import { useAuth } from "@clerk/nextjs"
-import Link from "next/link"
+import { Github, Loader2, Edit3, ExternalLink, Video, CheckCircle2, AlertTriangle, Info, PlayCircle, UploadCloud, Trash2 } from "lucide-react"
+import { useAuth, useUser } from "@clerk/nextjs"
+import { toast } from "sonner"
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"
-const MAX_SUBMISSIONS = 2
 
-interface SubmissionSummary {
+interface SubmissionDetail {
     id: string
-    evaluation_status: string
-    final_score: number
-    error_message?: string
+    user_id: string
+    clerk_user_id: string
+    username: string
+    display_name: string
+    avatar_url: string
+    challenge_id?: string
+    title: string
+    repo_url: string
+    video_url: string
+    project_description: string
     created_at: string
-    attempt: number
-}
-
-interface SubmissionStatus {
-    id: string
-    evaluation_status: string
-    error_message?: string
-    final_score: number
-    max_score: number
+    updated_at: string
 }
 
 interface SubmissionPanelProps {
@@ -35,590 +33,419 @@ interface SubmissionPanelProps {
     isSolved?: boolean
 }
 
-// Pipeline steps for the UI
-const PIPELINE_STEPS = [
-    { key: "pending", label: "Queued", icon: Loader2, description: "Waiting in queue..." },
-    { key: "testing", label: "Running Tests", icon: FlaskConical, description: "Cloning repo & running test suite..." },
-    { key: "reviewing", label: "AI Code Review", icon: Brain, description: "Analyzing code quality & patterns..." },
-    { key: "generating", label: "Generating Report", icon: FileCheck, description: "Creating detailed feedback report..." },
-]
-
-function getStepIndex(status: string): number {
-    const idx = PIPELINE_STEPS.findIndex(s => s.key === status)
-    if (status === "completed") return PIPELINE_STEPS.length
-    if (status === "failed") return -1
-    return idx >= 0 ? idx : 0
-}
-
 export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionPanelProps) {
-    const { getToken } = useAuth()
-    const [status, setStatus] = useState<"loading" | "idle" | "submitting" | "evaluating" | "completed" | "failed" | "has_submissions">("loading")
+    const { getToken, isSignedIn } = useAuth()
+    const { user } = useUser()
+    const [loading, setLoading] = useState(true)
+    const [submitting, setSubmitting] = useState(false)
+    const [editMode, setEditMode] = useState(false)
+    const [submission, setSubmission] = useState<SubmissionDetail | null>(null)
+
+    // Form states
+    const [title, setTitle] = useState("")
     const [repoUrl, setRepoUrl] = useState("")
-    const [branch, setBranch] = useState("main")
-    const [submissions, setSubmissions] = useState<SubmissionSummary[]>([])
-    const [activeAttempt, setActiveAttempt] = useState(0) // index into submissions array
-    const [canResubmit, setCanResubmit] = useState(true)
-    const [showSubmitForm, setShowSubmitForm] = useState(false)
-    const [submissionId, setSubmissionId] = useState<string | null>(null)
-    const [pipelineStatus, setPipelineStatus] = useState<string>("pending")
-    const [errorMessage, setErrorMessage] = useState<string>("")
-    const [finalScore, setFinalScore] = useState(0)
-    const pollRef = useRef<NodeJS.Timeout | null>(null)
+    const [videoUrl, setVideoUrl] = useState("")
+    const [description, setDescription] = useState("")
+    const [errorMsg, setErrorMsg] = useState("")
+    const [uploadMode, setUploadMode] = useState<"link" | "file">("link")
+    const [videoFile, setVideoFile] = useState<File | null>(null)
 
-    // Cleanup polling on unmount
-    useEffect(() => {
-        return () => {
-            if (pollRef.current) clearInterval(pollRef.current)
-        }
-    }, [])
-
-    // Check for existing submissions on mount
-    useEffect(() => {
-        async function fetchSubmissions() {
-            try {
-                const token = await getToken()
-                if (!token) {
-                    setStatus("idle")
-                    return
-                }
-
-                const response = await fetch(`${API_BASE_URL}/api/v1/me/challenges/${challengeId}/submissions`, {
-                    headers: { Authorization: `Bearer ${token}` }
-                })
-
-                if (response.ok) {
-                    const data = await response.json()
-                    const subs: SubmissionSummary[] = data.submissions || []
-
-                    if (subs.length > 0) {
-                        setSubmissions(subs)
-                        setCanResubmit(data.can_resubmit)
-
-                        // Check if any submission is still being evaluated
-                        const activeEval = subs.find(s =>
-                            ["pending", "testing", "reviewing", "generating"].includes(s.evaluation_status)
-                        )
-
-                        if (activeEval) {
-                            setSubmissionId(activeEval.id)
-                            setPipelineStatus(activeEval.evaluation_status)
-                            setActiveAttempt(subs.indexOf(activeEval))
-                            setStatus("evaluating")
-                            startPolling(activeEval.id)
-                            return
-                        }
-
-                        // Show the most recent submission
-                        setActiveAttempt(subs.length - 1)
-                        setStatus("has_submissions")
-                        return
-                    }
-                }
-            } catch (error) {
-                console.error("Failed to check submissions:", error)
+    const fetchSubmission = useCallback(async () => {
+        setLoading(true)
+        try {
+            const token = await getToken()
+            if (!token || !user) {
+                setLoading(false)
+                return
             }
-            setStatus("idle")
-        }
 
-        fetchSubmissions()
+            const response = await fetch(`${API_BASE_URL}/api/v1/me/challenges/${challengeId}/submissions`, {
+                headers: { Authorization: `Bearer ${token}` }
+            })
+
+            if (response.ok) {
+                const data = await response.json()
+                const subs = data.submissions || []
+                // Find the submission belonging to this logged in user
+                const mySub = subs.find((s: SubmissionDetail) => s.clerk_user_id === user?.id)
+                
+                if (mySub) {
+                    setSubmission(mySub)
+                    // Prepopulate form values
+                    setTitle(mySub.title || "")
+                    setRepoUrl(mySub.repo_url || "")
+                    setVideoUrl(mySub.video_url || "")
+                    setDescription(mySub.project_description || "")
+                } else {
+                    setSubmission(null)
+                }
+            }
+        } catch (error) {
+            console.error("Failed to load submissions:", error)
+        } finally {
+            setLoading(false)
+        }
     }, [challengeId, getToken])
 
-    // Poll for submission status
-    const startPolling = useCallback((subId: string) => {
-        if (pollRef.current) clearInterval(pollRef.current)
+    useEffect(() => {
+        if (isSignedIn && user) {
+            fetchSubmission()
+        } else if (!isSignedIn) {
+            setLoading(false)
+        }
+    }, [isSignedIn, user, fetchSubmission])
 
-        pollRef.current = setInterval(async () => {
-            try {
-                const token = await getToken()
-                if (!token) return
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault()
+        if (!title.trim() || !repoUrl.trim()) {
+            setErrorMsg("Title and Repository URL are required.")
+            return
+        }
 
-                const response = await fetch(`${API_BASE_URL}/api/v1/me/submissions/${subId}`, {
-                    headers: { Authorization: `Bearer ${token}` }
-                })
+        if (!repoUrl.startsWith("https://github.com/")) {
+            setErrorMsg("Only GitHub repository URLs are supported.")
+            return
+        }
 
-                if (response.ok) {
-                    const data: SubmissionStatus = await response.json()
-                    setPipelineStatus(data.evaluation_status)
+        let finalVideoUrl = videoUrl.trim()
 
-                    if (data.evaluation_status === "completed") {
-                        clearInterval(pollRef.current!)
-                        pollRef.current = null
-                        setFinalScore(data.final_score)
-                        setStatus("completed")
-                    } else if (data.evaluation_status === "failed") {
-                        clearInterval(pollRef.current!)
-                        pollRef.current = null
-                        setErrorMessage(data.error_message || "Evaluation failed")
-                        setStatus("failed")
-                    }
-                }
-            } catch (error) {
-                console.error("Polling error:", error)
-            }
-        }, 3000)
-    }, [getToken])
-
-    // Submit repo URL
-    const handleSubmit = async () => {
-        if (!repoUrl) return
-
-        setStatus("submitting")
-        setErrorMessage("")
+        setErrorMsg("")
+        setSubmitting(true)
 
         try {
             const token = await getToken()
             if (!token) {
-                setErrorMessage("Please sign in to submit")
-                setStatus("idle")
+                setErrorMsg("You must be logged in to submit projects.")
+                setSubmitting(false)
                 return
+            }
+
+            // 1. Upload video to Supabase Storage via backend proxy if file is provided
+            if (uploadMode === "file" && videoFile) {
+                const formData = new FormData()
+                formData.append("video", videoFile)
+
+                const uploadResponse = await fetch(`${API_BASE_URL}/api/v1/me/submissions/upload-video`, {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: formData
+                })
+
+                if (!uploadResponse.ok) {
+                    const uploadData = await uploadResponse.json()
+                    setErrorMsg(uploadData.error || "Failed to upload video demo.")
+                    setSubmitting(false)
+                    return
+                }
+
+                const uploadData = await uploadResponse.json()
+                finalVideoUrl = uploadData.video_url
             }
 
             const response = await fetch(`${API_BASE_URL}/api/v1/me/submissions`, {
                 method: "POST",
                 headers: {
                     Authorization: `Bearer ${token}`,
-                    "Content-Type": "application/json",
+                    "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
                     challenge_id: challengeId,
-                    repo_url: repoUrl,
-                    branch: branch,
-                }),
+                    title: title.trim(),
+                    repo_url: repoUrl.trim(),
+                    video_url: finalVideoUrl,
+                    description: description.trim()
+                })
             })
 
-            if (!response.ok) {
-                const err = await response.json()
-                setErrorMessage(err.error || "Failed to submit")
-                if (submissions.length > 0) {
-                    setShowSubmitForm(false)
-                    setStatus("has_submissions")
-                } else {
-                    setStatus("idle")
-                }
-                return
+            if (response.ok) {
+                toast.success(editMode ? "Submission updated successfully!" : "Showcase project submitted!")
+                setEditMode(false)
+                await fetchSubmission()
+            } else {
+                const data = await response.json()
+                setErrorMsg(data.error || "Failed to submit project showcase.")
             }
-
-            const data = await response.json()
-            setSubmissionId(data.submission_id)
-            setPipelineStatus("pending")
-            setShowSubmitForm(false)
-            setStatus("evaluating")
-            startPolling(data.submission_id)
         } catch (error) {
-            setErrorMessage("Network error — check your connection")
-            setStatus("idle")
+            console.error("Submit error:", error)
+            setErrorMsg("Connection error. Please try again.")
+        } finally {
+            setSubmitting(false)
         }
     }
 
-    const handleRetry = () => {
-        if (pollRef.current) clearInterval(pollRef.current)
-        setStatus("idle")
-        setRepoUrl("")
-        setBranch("main")
-        setShowSubmitForm(false)
-        setSubmissionId(null)
-        setPipelineStatus("pending")
-        setErrorMessage("")
-        setFinalScore(0)
-    }
-
-    // ─── Loading State ─────────────────────────────────────
-    if (status === "loading") {
+    if (!isSignedIn) {
         return (
-            <Card className="bg-card border-border/50 rounded-3xl h-full flex flex-col items-center justify-center py-12">
-                <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+            <Card className="bg-card border-border/50 rounded-3xl h-full flex flex-col justify-center items-center p-8 text-center">
+                <Info className="h-10 w-10 text-muted-foreground/40 mb-3" />
+                <h3 className="text-lg font-bold text-foreground">Join DevArena</h3>
+                <p className="text-muted-foreground text-sm max-w-xs mt-1 mb-4">
+                    Sign in to submit your project solution and earn showcase contributions.
+                </p>
             </Card>
         )
     }
 
-    // ─── Has Submissions — Show with Toggle ────────────────
-    if (status === "has_submissions" && submissions.length > 0 && !showSubmitForm) {
-        const currentSub = submissions[activeAttempt]
-        const scorePercent = maxScore > 0 ? Math.round((currentSub.final_score / maxScore) * 100) : 0
-        const grade = scorePercent >= 90 ? "A" : scorePercent >= 80 ? "B" : scorePercent >= 70 ? "C" : scorePercent >= 60 ? "D" : "F"
-        const gradeColor = scorePercent >= 70
-            ? "text-green-400 border-green-500 bg-green-500/10"
-            : scorePercent >= 50
-                ? "text-yellow-400 border-yellow-500 bg-yellow-500/10"
-                : "text-red-400 border-red-500 bg-red-500/10"
-        const isCompleted = currentSub.evaluation_status === "completed"
-        const isFailed = currentSub.evaluation_status === "failed"
+    if (loading) {
+        return (
+            <Card className="bg-card border-border/50 rounded-3xl h-full flex flex-col items-center justify-center py-16">
+                <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                <span className="text-xs text-muted-foreground mt-2">Checking your submissions...</span>
+            </Card>
+        )
+    }
 
+    // Showcase view mode: when submission exists and editMode is false
+    if (submission && !editMode) {
         return (
             <Card className="bg-card border-border/50 rounded-3xl h-full flex flex-col relative overflow-hidden">
                 <div className="absolute inset-0 bg-primary/5 pointer-events-none" />
                 <CardHeader className="pb-3">
-                    <CardTitle className="flex items-center gap-2 text-primary">
-                        <CheckCircle2 className="h-5 w-5" />
-                        Submission History
-                    </CardTitle>
-
-                    {/* Attempt Toggle */}
-                    {submissions.length > 1 && (
-                        <div className="flex items-center gap-2 mt-2">
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                className="h-7 w-7 rounded-lg"
-                                onClick={() => setActiveAttempt(0)}
-                                disabled={activeAttempt === 0}
-                            >
-                                <ChevronLeft className="h-4 w-4" />
-                            </Button>
-                            <div className="flex gap-1.5">
-                                {submissions.map((sub, idx) => (
-                                    <button
-                                        key={sub.id}
-                                        onClick={() => setActiveAttempt(idx)}
-                                        className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${idx === activeAttempt
-                                            ? "bg-primary text-primary-foreground"
-                                            : "bg-muted/60 text-muted-foreground hover:bg-muted"
-                                            }`}
-                                    >
-                                        Attempt {sub.attempt}
-                                    </button>
-                                ))}
-                            </div>
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                className="h-7 w-7 rounded-lg"
-                                onClick={() => setActiveAttempt(submissions.length - 1)}
-                                disabled={activeAttempt === submissions.length - 1}
-                            >
-                                <ChevronRight className="h-4 w-4" />
-                            </Button>
-                        </div>
-                    )}
-                </CardHeader>
-                <CardContent className="flex-1 space-y-4">
-                    {isCompleted && (
-                        <div className="flex items-center justify-between p-4 bg-muted/50 rounded-2xl border border-border/50">
-                            <div className="space-y-1">
-                                <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Score</span>
-                                <div className="text-4xl font-black text-foreground">
-                                    {currentSub.final_score}
-                                    <span className="text-xl text-muted-foreground font-medium">/{maxScore}</span>
-                                </div>
-                            </div>
-                            <div className={`h-14 w-14 rounded-full border-4 flex items-center justify-center ${gradeColor}`}>
-                                <span className="text-xl font-bold">{grade}</span>
-                            </div>
-                        </div>
-                    )}
-
-                    {isFailed && (
-                        <div className="rounded-xl bg-red-500/10 border border-red-500/20 p-4 text-sm text-red-200/80">
-                            <p className="font-medium mb-1 flex items-center gap-2">
-                                <XCircle className="h-4 w-4" /> Evaluation Failed
-                            </p>
-                            <p className="text-xs">{currentSub.error_message || "An error occurred during evaluation."}</p>
-                        </div>
-                    )}
-
-                    <div className="space-y-2 text-sm text-muted-foreground">
-                        <div className="flex items-center justify-between">
-                            <span>Status:</span>
-                            <span className={`capitalize font-medium ${isCompleted ? "text-green-400" : isFailed ? "text-red-400" : "text-foreground"
-                                }`}>
-                                {currentSub.evaluation_status}
-                            </span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                            <span>Submitted:</span>
-                            <span className="text-foreground text-xs">
-                                {new Date(currentSub.created_at).toLocaleDateString("en-IN", {
-                                    day: "numeric", month: "short", year: "numeric",
-                                    hour: "2-digit", minute: "2-digit"
-                                })}
-                            </span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                            <span>Attempts used:</span>
-                            <span className="text-foreground font-medium">
-                                {submissions.length}/{MAX_SUBMISSIONS}
-                            </span>
-                        </div>
-                    </div>
-                </CardContent>
-                <CardFooter className="flex gap-3 pt-2">
-                    {isCompleted && (
-                        <Link href={`/challenges/${challengeId}/review`} className="flex-1">
-                            <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl font-bold h-10" variant="default">
-                                <Eye className="h-4 w-4 mr-2" />
-                                View Review
-                            </Button>
-                        </Link>
-                    )}
-                    {canResubmit && (
-                        <Button
-                            className="bg-muted text-foreground hover:bg-muted/80 border-0 rounded-xl px-4"
-                            variant="outline"
-                            onClick={() => { setShowSubmitForm(true); setStatus("idle") }}
-                        >
-                            <RotateCcw className="h-4 w-4 mr-2" />
-                            Resubmit ({MAX_SUBMISSIONS - submissions.length} left)
-                        </Button>
-                    )}
-                </CardFooter>
-            </Card>
-        )
-    }
-
-    // ─── Evaluating — Live Pipeline Status ─────────────────
-    if (status === "evaluating") {
-        const currentStepIdx = getStepIndex(pipelineStatus)
-
-        return (
-            <Card className="bg-card border-border/50 rounded-3xl h-full flex flex-col relative overflow-hidden">
-                <div className="absolute inset-0 bg-blue-500/5 pointer-events-none" />
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-blue-400">
-                        <Loader2 className="h-5 w-5 animate-spin" />
-                        Evaluating Your Submission
-                    </CardTitle>
-                    <CardDescription className="text-muted-foreground">
-                        Your code is being evaluated. This may take a few minutes.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="flex-1 space-y-4">
-                    {PIPELINE_STEPS.map((step, idx) => {
-                        const StepIcon = step.icon
-                        const isActive = idx === currentStepIdx
-                        const isDone = idx < currentStepIdx
-                        const isPending = idx > currentStepIdx
-
-                        return (
-                            <div
-                                key={step.key}
-                                className={`flex items-center gap-4 p-3 rounded-xl transition-all duration-300 ${isActive
-                                    ? "bg-blue-500/10 border border-blue-500/30"
-                                    : isDone
-                                        ? "bg-green-500/5 border border-green-500/20"
-                                        : "bg-muted/30 border border-transparent"
-                                    }`}
-                            >
-                                <div className={`h-9 w-9 rounded-full flex items-center justify-center shrink-0 ${isActive
-                                    ? "bg-blue-500/20"
-                                    : isDone
-                                        ? "bg-green-500/20"
-                                        : "bg-muted/50"
-                                    }`}>
-                                    {isDone ? (
-                                        <CheckCircle2 className="h-5 w-5 text-green-400" />
-                                    ) : isActive ? (
-                                        <StepIcon className="h-5 w-5 text-blue-400 animate-pulse" />
-                                    ) : (
-                                        <StepIcon className="h-5 w-5 text-muted-foreground/40" />
-                                    )}
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                    <div className={`text-sm font-semibold ${isActive ? "text-blue-300" : isDone ? "text-green-300" : "text-muted-foreground/50"
-                                        }`}>
-                                        {step.label}
-                                    </div>
-                                    {isActive && (
-                                        <div className="text-xs text-muted-foreground mt-0.5 animate-pulse">
-                                            {step.description}
-                                        </div>
-                                    )}
-                                </div>
-                                {isDone && (
-                                    <span className="text-xs text-green-400 font-medium">Done</span>
-                                )}
-                            </div>
-                        )
-                    })}
-                </CardContent>
-            </Card>
-        )
-    }
-
-    // ─── Failed State ──────────────────────────────────────
-    if (status === "failed") {
-        return (
-            <Card className="bg-card border-border/50 rounded-3xl h-full flex flex-col relative overflow-hidden">
-                <div className="absolute inset-0 bg-red-500/5 pointer-events-none" />
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-red-400">
-                        <XCircle className="h-5 w-5" />
-                        Evaluation Failed
-                    </CardTitle>
-                    <CardDescription className="text-muted-foreground">
-                        Something went wrong during evaluation.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="flex-1 space-y-4">
-                    <div className="rounded-xl bg-red-500/10 border border-red-500/20 p-4 text-sm text-red-200/80">
-                        <p className="font-medium mb-1">Error:</p>
-                        <p className="text-xs">{errorMessage}</p>
-                    </div>
-                    <div className="rounded-xl bg-muted/50 border border-border/50 p-4 text-xs text-muted-foreground space-y-1">
-                        <p>Common causes:</p>
-                        <ul className="list-disc list-inside space-y-1 ml-1">
-                            <li>Repository is private or doesn&apos;t exist</li>
-                            <li>Missing package.json or test configuration</li>
-                            <li>Build errors in the code</li>
-                        </ul>
-                    </div>
-                </CardContent>
-                <CardFooter>
-                    <Button
-                        className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl font-bold h-12"
-                        onClick={handleRetry}
-                    >
-                        <RefreshCcw className="h-4 w-4 mr-2" />
-                        Try Again
-                    </Button>
-                </CardFooter>
-            </Card>
-        )
-    }
-
-    // ─── Completed (just finished evaluating) ──────────────
-    if (status === "completed") {
-        const scorePercent = maxScore > 0 ? Math.round((finalScore / maxScore) * 100) : 0
-        const grade = scorePercent >= 90 ? "A" : scorePercent >= 80 ? "B" : scorePercent >= 70 ? "C" : scorePercent >= 60 ? "D" : "F"
-        const gradeColor = scorePercent >= 70
-            ? "text-green-400 border-green-500 bg-green-500/10"
-            : scorePercent >= 50
-                ? "text-yellow-400 border-yellow-500 bg-yellow-500/10"
-                : "text-red-400 border-red-500 bg-red-500/10"
-
-        return (
-            <Card className="bg-card border-border/50 rounded-3xl h-full flex flex-col relative overflow-hidden">
-                <div className="absolute inset-0 bg-green-500/5 pointer-events-none" />
-                <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-green-400">
                         <CheckCircle2 className="h-5 w-5" />
-                        Evaluation Complete
+                        Project Showcase Submitted
                     </CardTitle>
-                    <CardDescription className="text-muted-foreground">
-                        Your code has been evaluated successfully.
+                    <CardDescription className="text-muted-foreground text-xs">
+                        Your solution is published to the project showcase directory.
                     </CardDescription>
                 </CardHeader>
-                <CardContent className="flex-1 space-y-6">
-                    <div className="flex items-center justify-between p-4 bg-muted/50 rounded-2xl border border-border/50">
-                        <div className="space-y-1">
-                            <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Your Score</span>
-                            <div className="text-4xl font-black text-foreground">
-                                {finalScore}<span className="text-xl text-muted-foreground font-medium">/{maxScore}</span>
-                            </div>
+
+                <CardContent className="flex-1 space-y-4">
+                    <div className="bg-muted/30 border border-border/20 p-4 rounded-2xl space-y-2">
+                        <div className="flex justify-between items-start">
+                            <h3 className="font-bold text-foreground text-base">{submission.title}</h3>
+                            <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => setEditMode(true)}
+                                className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-primary hover:bg-primary/5 gap-1.5"
+                            >
+                                <Edit3 className="h-3.5 w-3.5" />
+                                Edit
+                            </Button>
                         </div>
-                        <div className={`h-14 w-14 rounded-full border-4 flex items-center justify-center ${gradeColor}`}>
-                            <span className="text-xl font-bold">{grade}</span>
-                        </div>
+                        {submission.project_description && (
+                            <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed whitespace-pre-wrap">
+                                {submission.project_description}
+                            </p>
+                        )}
+                    </div>
+
+                    <div className="flex gap-2 w-full">
+                        <Button variant="outline" size="sm" className="flex-1 rounded-xl h-10 border-border/50 hover:bg-muted" asChild>
+                            <a href={submission.repo_url} target="_blank" rel="noopener noreferrer" className="gap-2">
+                                <Github className="h-4 w-4" />
+                                Repository
+                                <ExternalLink className="h-3 w-3" />
+                            </a>
+                        </Button>
+                        {submission.video_url && (
+                            <Button variant="outline" size="sm" className="flex-1 rounded-xl h-10 border-border/50 hover:bg-muted" asChild>
+                                <a href={submission.video_url} target="_blank" rel="noopener noreferrer" className="gap-2">
+                                    <Video className="h-4 w-4 text-red-500" />
+                                    Demo Video
+                                    <ExternalLink className="h-3 w-3" />
+                                </a>
+                            </Button>
+                        )}
                     </div>
                 </CardContent>
-                <CardFooter className="flex gap-3 pt-2">
-                    <Link href={`/challenges/${challengeId}/review`} className="flex-1">
-                        <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl font-bold h-10" variant="default">
-                            <FileText className="h-4 w-4 mr-2" />
-                            View Full Report
-                        </Button>
-                    </Link>
-                    <Button className="bg-muted text-foreground hover:bg-muted/80 border-0 rounded-xl" variant="outline" size="icon" onClick={handleRetry} title="Submit different URL">
-                        <RefreshCcw className="h-4 w-4" />
-                    </Button>
+
+                <CardFooter className="pt-2 pb-4 text-xs text-muted-foreground justify-between border-t border-border/20 bg-muted/5">
+                    <span>Submitted: {new Date(submission.created_at).toLocaleDateString()}</span>
+                    <span>Updated: {new Date(submission.updated_at).toLocaleDateString()}</span>
                 </CardFooter>
             </Card>
         )
     }
 
-    // ─── Idle / Submit Form ────────────────────────────────
+    // Submit / Edit form view
     return (
         <Card className="bg-card border-border/50 rounded-3xl h-full flex flex-col">
-            <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-foreground">
-                    <Github className="h-5 w-5" />
-                    {showSubmitForm ? "Resubmit Solution" : "Submit Solution"}
-                    {isSolved && !showSubmitForm && (
-                        <span className="ml-auto text-xs bg-green-500/20 text-green-500 px-2 py-0.5 rounded-full">
-                            Already Solved
-                        </span>
-                    )}
+            <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-foreground font-bold">
+                    <Github className="h-5 w-5 text-primary" />
+                    {editMode ? "Edit Project Details" : "Showcase Project Solution"}
                 </CardTitle>
-                <CardDescription className="text-muted-foreground">
-                    Paste your GitHub repository URL for instant AI review.
+                <CardDescription className="text-muted-foreground text-xs">
+                    {editMode ? "Modify details of your project submission." : "Submit your repository URL and project info to publish to showcase."}
                 </CardDescription>
             </CardHeader>
-            <CardContent className="flex-1 flex flex-col justify-center space-y-6">
-                <div className="space-y-4">
-                    <div className="space-y-2">
-                        <Label htmlFor="repo-url" className="text-foreground/80">Repository URL</Label>
-                        <div className="relative">
-                            <Github className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                            <Input
-                                id="repo-url"
-                                placeholder="https://github.com/username/project-repo"
-                                className="pl-9 bg-muted/50 border-border/50 text-foreground placeholder:text-muted-foreground h-10 rounded-xl focus-visible:ring-primary/50"
-                                value={repoUrl}
-                                onChange={(e) => setRepoUrl(e.target.value)}
-                                disabled={status === "submitting"}
-                            />
-                        </div>
-                    </div>
-                    <div className="space-y-2">
-                        <Label htmlFor="branch" className="text-foreground/80">Branch</Label>
+
+            <form onSubmit={handleSubmit} className="flex-1 flex flex-col">
+                <CardContent className="space-y-4 flex-1">
+                    {/* Project Title */}
+                    <div className="space-y-1.5">
+                        <Label htmlFor="title" className="text-foreground/80 text-xs font-semibold">Project Title</Label>
                         <Input
-                            id="branch"
-                            placeholder="main"
-                            className="bg-muted/50 border-border/50 text-foreground placeholder:text-muted-foreground h-10 rounded-xl focus-visible:ring-primary/50"
-                            value={branch}
-                            onChange={(e) => setBranch(e.target.value)}
-                            disabled={status === "submitting"}
+                            id="title"
+                            placeholder="e.g. My Custom E-commerce App"
+                            className="bg-muted/30 border-border/50 text-foreground placeholder:text-muted-foreground h-10 rounded-xl focus-visible:ring-primary/50 text-sm"
+                            value={title}
+                            onChange={(e) => setTitle(e.target.value)}
+                            disabled={submitting}
+                            required
                         />
                     </div>
 
-                    {errorMessage && (
+                    {/* Repository URL */}
+                    <div className="space-y-1.5">
+                        <Label htmlFor="repoUrl" className="text-foreground/80 text-xs font-semibold">Repository URL</Label>
+                        <div className="relative">
+                            <Github className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Input
+                                id="repoUrl"
+                                placeholder="https://github.com/username/repo-name"
+                                className="pl-10 bg-muted/30 border-border/50 text-foreground placeholder:text-muted-foreground h-10 rounded-xl focus-visible:ring-primary/50 text-sm"
+                                value={repoUrl}
+                                onChange={(e) => setRepoUrl(e.target.value)}
+                                disabled={submitting}
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    {/* Video Demo (Optional) */}
+                    <div className="space-y-1.5">
+                        <div className="flex justify-between items-center">
+                            <Label className="text-foreground/80 text-xs font-semibold">
+                                Video Demo <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                            </Label>
+                            <div className="flex gap-1.5 bg-muted/40 p-0.5 rounded-lg border border-border/40">
+                                <button
+                                    type="button"
+                                    onClick={() => setUploadMode("link")}
+                                    className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                        uploadMode === "link"
+                                            ? "bg-primary text-primary-foreground shadow-sm"
+                                            : "text-muted-foreground hover:text-foreground"
+                                    }`}
+                                >
+                                    Link
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setUploadMode("file")}
+                                    className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                        uploadMode === "file"
+                                            ? "bg-primary text-primary-foreground shadow-sm"
+                                            : "text-muted-foreground hover:text-foreground"
+                                    }`}
+                                >
+                                    Upload
+                                </button>
+                            </div>
+                        </div>
+
+                        {uploadMode === "link" ? (
+                            <div className="relative">
+                                <PlayCircle className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                <Input
+                                    id="videoUrl"
+                                    placeholder="e.g. YouTube or Loom link"
+                                    className="pl-10 bg-muted/30 border-border/50 text-foreground placeholder:text-muted-foreground h-10 rounded-xl focus-visible:ring-primary/50 text-sm"
+                                    value={videoUrl}
+                                    onChange={(e) => setVideoUrl(e.target.value)}
+                                    disabled={submitting}
+                                />
+                            </div>
+                        ) : (
+                            <div className="space-y-2">
+                                {videoFile ? (
+                                    <div className="flex items-center justify-between p-3.5 bg-muted/20 border border-border/50 rounded-2xl">
+                                        <div className="flex items-center gap-2 min-w-0">
+                                            <Video className="h-4 w-4 text-primary shrink-0" />
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-bold text-foreground truncate">{videoFile.name}</p>
+                                                <p className="text-[10px] text-muted-foreground">
+                                                    {(videoFile.size / (1024 * 1024)).toFixed(2)} MB
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <Button
+                                            type="button"
+                                            variant="ghost"
+                                            size="icon"
+                                            className="h-8 w-8 rounded-full text-muted-foreground hover:text-red-500 hover:bg-red-500/5"
+                                            onClick={() => setVideoFile(null)}
+                                        >
+                                            <Trash2 className="h-4 w-4" />
+                                        </Button>
+                                    </div>
+                                ) : (
+                                    <div className="relative border border-dashed border-border/50 hover:border-primary/30 transition-all rounded-2xl p-6 flex flex-col items-center justify-center text-center bg-muted/5 group">
+                                        <input
+                                            type="file"
+                                            accept="video/*"
+                                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                                            onChange={(e) => {
+                                                const file = e.target.files?.[0]
+                                                if (file) setVideoFile(file)
+                                            }}
+                                        />
+                                        <UploadCloud className="h-7 w-7 text-muted-foreground group-hover:text-primary transition-colors mb-1" />
+                                        <p className="text-xs font-semibold text-foreground">Choose video demo file</p>
+                                        <p className="text-[10px] text-muted-foreground mt-0.5">MP4, WebM or MOV (Max 100MB)</p>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Description (Optional) */}
+                    <div className="space-y-1.5">
+                        <Label htmlFor="description" className="text-foreground/80 text-xs font-semibold flex items-center gap-1">
+                            Description <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                        </Label>
+                        <textarea
+                            id="description"
+                            placeholder="Explain the features, architecture, or lessons learned..."
+                            className="w-full bg-muted/30 border border-border/50 text-foreground placeholder:text-muted-foreground rounded-xl min-h-[80px] p-3 focus-visible:ring-primary/50 text-sm outline-none focus:border-primary/50"
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                            disabled={submitting}
+                        />
+                    </div>
+
+                    {errorMsg && (
                         <div className="rounded-xl bg-red-500/10 border border-red-500/20 p-3 text-xs text-red-300 flex gap-2 items-start">
                             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
-                            <p>{errorMessage}</p>
+                            <p>{errorMsg}</p>
                         </div>
                     )}
+                </CardContent>
 
-                    <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 p-4 text-xs text-blue-200/80 flex gap-3">
-                        <Info className="h-4 w-4 shrink-0 mt-0.5" />
-                        <p>Make sure your repository is public and follows the recommended folder structure. You have {MAX_SUBMISSIONS - submissions.length} submission{MAX_SUBMISSIONS - submissions.length !== 1 ? "s" : ""} remaining.</p>
-                    </div>
-                </div>
-            </CardContent>
-            <CardFooter className="flex gap-3">
-                {(status === "idle" || status === "submitting") && (
-                    <>
-                        <Button
-                            className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl font-bold h-12 text-sm"
-                            onClick={handleSubmit}
-                            disabled={!repoUrl || status === "submitting"}
-                        >
-                            {status === "submitting" ? (
-                                <>
-                                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                                    Submitting...
-                                </>
-                            ) : (
-                                <>
-                                    {showSubmitForm ? "Resubmit for Review" : "Submit for Review"}
-                                    <ArrowRight className="h-4 w-4 ml-2" />
-                                </>
-                            )}
-                        </Button>
-                        {showSubmitForm && (
-                            <Button
-                                variant="outline"
-                                className="bg-muted border-0 rounded-xl"
-                                onClick={() => {
-                                    setShowSubmitForm(false)
-                                    setStatus("has_submissions")
-                                    setErrorMessage("")
-                                }}
-                            >
-                                Cancel
-                            </Button>
+                <CardFooter className="flex gap-2 pb-5 pt-2">
+                    <Button
+                        type="submit"
+                        disabled={submitting}
+                        className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl font-bold h-11 text-sm"
+                    >
+                        {submitting ? (
+                            <>
+                                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                                Submitting...
+                            </>
+                        ) : editMode ? (
+                            "Update Details"
+                        ) : (
+                            "Publish to Showcase"
                         )}
-                    </>
-                )}
-            </CardFooter>
+                    </Button>
+                    {editMode && (
+                        <Button
+                            type="button"
+                            variant="outline"
+                            className="bg-muted border-0 hover:bg-muted/80 rounded-xl h-11"
+                            onClick={() => setEditMode(false)}
+                            disabled={submitting}
+                        >
+                            Cancel
+                        </Button>
+                    )}
+                </CardFooter>
+            </form>
         </Card>
     )
 }

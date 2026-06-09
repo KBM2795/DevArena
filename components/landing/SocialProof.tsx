@@ -139,16 +139,6 @@ export function SocialProof() {
 
     return (
         <div className="w-full bg-muted/20 overflow-hidden relative">
-            {/* Decorative Clay Element */}
-            <div className="absolute top-20 right-10 md:right-32 w-28 h-28 md:w-44 md:h-44 z-0 pointer-events-none opacity-80 hidden md:block">
-                <Image
-                    src="/assets/claytoys/4.png"
-                    alt="Clay Toy Shape"
-                    width={500}
-                    height={500}
-                    className="object-contain w-full h-full drop-shadow-lg rotate-6"
-                />
-            </div>
 
             <div className="pt-20 pb-4 relative z-10 grid content-start justify-items-center gap-6 text-center text-foreground">
                 <span className="relative max-w-[12ch] text-xs uppercase leading-tight opacity-40 after:absolute after:left-1/2 after:top-full after:h-16 after:w-px after:bg-gradient-to-b after:from-background after:to-foreground after:content-['']">

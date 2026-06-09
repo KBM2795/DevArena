@@ -17,7 +17,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-none bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60 transition-all duration-300">
-      <div className="container flex h-20 max-w-screen-2xl items-center justify-between px-4 md:px-8">
+      <div className="container flex h-20 min-w-full items-center justify-between px-4 md:px-8">
         <div className="flex items-center gap-2">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 cursor-pointer" onClick={closeMenu}>
@@ -64,7 +64,7 @@ export function Header() {
               Log in
             </Link>
           </SignedOut>
-          
+
 
           <Button
             className="rounded-full bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 shadow-lg px-6 hidden sm:inline-flex"

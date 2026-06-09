@@ -9,7 +9,7 @@ import { Footer } from "@/components/landing/Footer"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background text-foreground selection:bg-primary/20">
+    <main className="min-h-screen bg-background text-foreground selection:bg-primary/20 w-full">
       <Header />
       <Hero />
       <HowItWorks />

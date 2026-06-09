@@ -3,16 +3,7 @@ import Image from "next/image"
 export function WhyDevArena() {
     return (
         <section id="why-devarena" className="py-24 px-4 md:px-8 relative">
-            {/* Decorative Clay Element */}
-            <div className="absolute bottom-10 left-10 w-32 h-32 md:w-48 md:h-48 z-10 pointer-events-none opacity-90 hidden 2xl:block">
-                <Image
-                    src="/assets/claytoys/2.png"
-                    alt="Clay Toy Shape"
-                    width={500}
-                    height={500}
-                    className="object-contain w-full h-full drop-shadow-xl -rotate-12"
-                />
-            </div>
+            
 
             <div className="container mx-auto max-w-7xl relative z-10">
                 <div className="bg-muted/30 dark:bg-muted/10 rounded-[48px] p-8 md:p-12 lg:p-20 overflow-hidden relative">
@@ -89,9 +80,7 @@ export function WhyDevArena() {
                                 />
                             </div>
 
-                            {/* Decorative background element behind the image */}
-                            <div className="absolute -inset-4 bg-gradient-to-tr from-blue-50 to-orange-50 dark:from-blue-900/20 dark:to-orange-900/20 rounded-[32px] -z-10 blur-xl opacity-60" />
-                        </div>
+                            </div>
                     </div>
                 </div>
             </div>
