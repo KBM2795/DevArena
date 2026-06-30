@@ -1,36 +1,132 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚔️ DevArena 2.0
 
-## Getting Started
+> **An open-source platform where developers build, showcase, discover, and discuss real-world software projects.**
 
-First, run the development server:
+DevArena is designed to help developers learn by building, receive valuable community feedback, and create a portfolio that reflects real development skills—not just coding challenge scores.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 🚀 Project Showcase
+Share your work with the community by adding:
+- Repository link
+- Live demo
+- Video demo
+- Screenshots
+- Tech stack
+- Project description
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 💬 Community Discussions
+Every project has its own discussion section where developers can:
+- Ask questions
+- Suggest improvements
+- Report issues
+- Share ideas and feedback
 
-## Learn More
+### ❤️ Discover Projects
+Browse projects from other developers using categories, tags, and search to find inspiration and learn from real implementations.
 
-To learn more about Next.js, take a look at the following resources:
+### 🏆 Development Challenges
+Work on practical challenges focused on:
+- Frontend
+- Backend
+- Full Stack
+- AI & LLMs
+- APIs
+- Databases
+- DevOps
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 👤 Developer Profiles
+Create a public profile showcasing:
+- Projects
+- Skills
+- Activity
+- Contributions
+- Social links
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 📊 Personal Dashboard
+Manage everything in one place:
+- Your projects
+- Saved projects
+- Challenge progress
+- Notifications
 
-## Deploy on Vercel
+### 🔍 Search & Filters
+Quickly find projects based on:
+- Technology
+- Category
+- Difficulty
+- Tags
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🛠 Tech Stack
+
+### Frontend
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- shadcn/ui
+- Framer Motion
+- Lucide React
+
+### Backend
+- Next.js Server Actions
+- API Routes
+
+### Database & Storage
+- Supabase
+- PostgreSQL
+- Supabase Storage
+
+### Authentication
+- Clerk
+
+### Developer Experience
+- ESLint
+- Prettier
+- GitHub
+- npm
+
+---
+
+
+## 🤝 Contributing
+
+Contributions are always welcome!
+
+If you'd like to improve DevArena, feel free to:
+- Fork the repository
+- Create a feature branch
+- Submit a Pull Request
+- Report bugs or suggest new features
+
+---
+
+## 📌 Roadmap
+
+- Project Showcase
+- Community Discussions
+- Development Challenges
+- AI-powered project insights
+- GitHub Integration
+- Team Projects
+- Open Source Organizations
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+<div align="center">
+
+**Built for developers, by developers.**
+
+⭐ Star the repository if you find it useful!
+
+</div>
