@@ -531,6 +531,7 @@ function ChallengeList({ challenges, viewMode }: { challenges: Challenge[], view
                             tags={challenge.tags || challenge.tech_stack || []}
                             isSolved={challenge.is_solved}
                             viewMode={viewMode}
+                            challengeType={challenge.type}
                         />
                     ))}
                 </div>

@@ -18,15 +18,27 @@ export const completeOnboarding = async (data: OnboardingData, token: string) =>
     }
 
     const client = await clerkClient()
+    const clerkUser = await client.users.getUser(userId)
+
+    const displayName = `${clerkUser.firstName || ''} ${clerkUser.lastName || ''}`.trim() || clerkUser.username || 'Developer'
+    const username = clerkUser.username || ''
+    const avatarUrl = clerkUser.imageUrl || ''
 
     try {
         const backend_url = process.env.BACKEND_URL || 'http://localhost:8080'
-        const response = await axios.post(`${backend_url}/api/v1/onboarding`, JSON.stringify(data), {
+        const payload = {
+            ...data,
+            username,
+            display_name: displayName,
+            avatar_url: avatarUrl
+        }
+
+        const response = await axios.post(`${backend_url}/api/v1/onboarding`, JSON.stringify(payload), {
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
             },
-        })  
+        })
 
         if (response.status !== 200) {
             throw new Error('Failed to complete onboarding')

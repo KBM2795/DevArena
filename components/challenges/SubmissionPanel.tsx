@@ -175,6 +175,49 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
         }
     }
 
+    const handleDelete = async () => {
+        if (!submission) return
+        if (!window.confirm("Are you sure you want to delete this project submission? This action cannot be undone.")) {
+            return
+        }
+
+        setSubmitting(true)
+        try {
+            const token = await getToken()
+            if (!token) {
+                toast.error("Authentication token is required.")
+                setSubmitting(false)
+                return
+            }
+
+            const response = await fetch(`${API_BASE_URL}/api/v1/me/submissions/${submission.id}`, {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            })
+
+            if (response.ok) {
+                toast.success("Submission deleted successfully!")
+                setSubmission(null)
+                // Reset form values
+                setTitle("")
+                setRepoUrl("")
+                setVideoUrl("")
+                setDescription("")
+                setEditMode(false)
+            } else {
+                const data = await response.json()
+                toast.error(data.error || "Failed to delete submission.")
+            }
+        } catch (error) {
+            console.error("Delete error:", error)
+            toast.error("Connection error. Please try again.")
+        } finally {
+            setSubmitting(false)
+        }
+    }
+
     if (!isSignedIn) {
         return (
             <Card className="bg-card border-border/50 rounded-3xl h-full flex flex-col justify-center items-center p-8 text-center">
@@ -215,15 +258,26 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                     <div className="bg-muted/30 border border-border/20 p-4 rounded-2xl space-y-2">
                         <div className="flex justify-between items-start">
                             <h3 className="font-bold text-foreground text-base">{submission.title}</h3>
-                            <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => setEditMode(true)}
-                                className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-primary hover:bg-primary/5 gap-1.5"
-                            >
-                                <Edit3 className="h-3.5 w-3.5" />
-                                Edit
-                            </Button>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => setEditMode(true)}
+                                    className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-primary hover:bg-primary/5 gap-1.5"
+                                >
+                                    <Edit3 className="h-3.5 w-3.5" />
+                                    Edit
+                                </Button>
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={handleDelete}
+                                    className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-red-500 hover:bg-red-500/5 gap-1.5"
+                                >
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                    Delete
+                                </Button>
+                            </div>
                         </div>
                         {submission.project_description && (
                             <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed whitespace-pre-wrap">

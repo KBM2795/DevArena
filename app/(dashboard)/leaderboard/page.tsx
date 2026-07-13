@@ -73,8 +73,9 @@ export default function LeaderboardPage() {
         )
     }
 
-    const topThree = leaders.slice(0, 3)
-    const rest = leaders.slice(3)
+    const showPodium = leaders.length >= 3
+    const topThree = showPodium ? leaders.slice(0, 3) : []
+    const rest = showPodium ? leaders.slice(3) : leaders
 
     return (
         <div className="min-h-screen pb-12 relative isolate">

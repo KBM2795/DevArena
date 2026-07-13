@@ -3,7 +3,7 @@
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { CheckCircle2, Layout, Server, Database, Cpu, Code2 } from "lucide-react"
+import { CheckCircle2, Layout, Server, Database, Cpu, Code2, Lightbulb, Wrench } from "lucide-react"
 import Link from "next/link"
 
 interface ChallengeCardProps {
@@ -15,6 +15,7 @@ interface ChallengeCardProps {
     tags: string[]
     isSolved?: boolean
     viewMode?: "grid" | "list"
+    challengeType?: string
 }
 
 export function ChallengeCard({
@@ -23,8 +24,10 @@ export function ChallengeCard({
     difficulty,
     tags,
     isSolved = false,
-    viewMode = "grid"
+    viewMode = "grid",
+    challengeType = "project"
 }: ChallengeCardProps) {
+    const isTopicOnly = challengeType === "topic"
 
     // Map difficulty to specific label styles if needed
     const difficultyLabel = {
@@ -94,7 +97,7 @@ export function ChallengeCard({
 
                 <Link href={`/challenges/${id}`} className="w-full sm:w-auto">
                     <Button className="shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl font-bold h-10 px-6 text-sm w-full sm:w-auto">
-                        {isSolved ? "Solve Again" : "Start"}
+                        {isSolved ? "Solve Again" : isTopicOnly ? "Explore" : "Start"}
                     </Button>
                 </Link>
             </Card>
@@ -124,6 +127,17 @@ export function ChallengeCard({
                     <Badge variant="outline" className="rounded-full px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground border-border bg-muted/50">
                         {difficultyLabel[difficulty]}
                     </Badge>
+                    {isTopicOnly ? (
+                        <Badge variant="outline" className="rounded-full px-2.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400 border-amber-500/30 bg-amber-500/10 gap-1">
+                            <Lightbulb className="h-2.5 w-2.5" />
+                            Topic
+                        </Badge>
+                    ) : (
+                        <Badge variant="outline" className="rounded-full px-2.5 py-0.5 text-[10px] font-medium text-blue-600 dark:text-blue-400 border-blue-500/30 bg-blue-500/10 gap-1">
+                            <Wrench className="h-2.5 w-2.5" />
+                            Project
+                        </Badge>
+                    )}
                 </div>
                 <h3 className="text-xl font-bold text-foreground mb-2 leading-tight group-hover:text-primary transition-colors">
                     {title}
@@ -143,7 +157,7 @@ export function ChallengeCard({
             <div className="mt-auto">
                 <Link href={`/challenges/${id}`} className="block w-full">
                     <Button className="w-full bg-muted hover:bg-primary hover:text-primary-foreground text-foreground border border-border rounded-xl h-12 font-bold transition-all group-hover:shadow-lg">
-                        {isSolved ? "Solve Again" : "Start Challenge"}
+                        {isSolved ? "Solve Again" : isTopicOnly ? "Explore Topic" : "Start Challenge"}
                     </Button>
                 </Link>
             </div>

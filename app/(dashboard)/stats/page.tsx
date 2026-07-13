@@ -221,6 +221,39 @@ export default function ProfileStatsPage() {
         }
     }
 
+    const handleDeleteProject = async (id: string) => {
+        if (!window.confirm("Are you sure you want to delete this project showcase? This action cannot be undone.")) {
+            return
+        }
+
+        try {
+            const token = await getToken()
+            if (!token) {
+                toast.error("Authentication token is required.")
+                return
+            }
+
+            const response = await fetch(`${API_BASE_URL}/api/v1/me/submissions/${id}`, {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            })
+
+            if (response.ok) {
+                toast.success("Project showcase deleted successfully!")
+                // Reload profile data to display the updated description and values
+                fetchProfileData()
+            } else {
+                const data = await response.json()
+                toast.error(data.error || "Failed to delete project.")
+            }
+        } catch (error) {
+            console.error("Delete submission error:", error)
+            toast.error("Connection error. Please try again.")
+        }
+    }
+
     return (
         <div className="min-h-screen pb-12 relative isolate">
             <div className="container mx-auto px-4 pt-8 md:pt-12 space-y-8 max-w-screen-2xl">
@@ -339,15 +372,26 @@ export default function ProfileStatsPage() {
                                                         </h3>
                                                     </div>
 
-                                                    <Button
-                                                        variant="ghost"
-                                                        size="sm"
-                                                        onClick={() => openEditDialog(sub)}
-                                                        className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-primary hover:bg-primary/5 gap-1.5 shrink-0"
-                                                    >
-                                                        <Edit3 className="h-3.5 w-3.5" />
-                                                        Edit Project
-                                                    </Button>
+                                                    <div className="flex items-center gap-1.5 shrink-0">
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="sm"
+                                                            onClick={() => openEditDialog(sub)}
+                                                            className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-primary hover:bg-primary/5 gap-1.5"
+                                                        >
+                                                            <Edit3 className="h-3.5 w-3.5" />
+                                                            Edit
+                                                        </Button>
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="sm"
+                                                            onClick={() => handleDeleteProject(sub.id)}
+                                                            className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-red-500 hover:bg-red-500/5 gap-1.5"
+                                                        >
+                                                            <Trash2 className="h-3.5 w-3.5" />
+                                                            Delete
+                                                        </Button>
+                                                    </div>
                                                 </div>
 
                                                 {sub.project_description && (

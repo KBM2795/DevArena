@@ -112,6 +112,8 @@ export default function ChallengeDetailPage({ params }: { params: Promise<{ chal
         )
     }
 
+    const hasTemplate = !!(template?.repo_template_url || challenge.repo_template_url)
+
     return (
         <div className="min-h-screen pb-12 relative isolate">
             <div className="container mx-auto w-full space-y-8">
@@ -124,8 +126,8 @@ export default function ChallengeDetailPage({ params }: { params: Promise<{ chal
                 </Link>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 h-full">
-                    {/* Left Column: Tabbed Content */}
-                    <div className="lg:col-span-7 space-y-6">
+                    {/* Left Column: Tabbed Content — expands to full width when no template */}
+                    <div className={`${hasTemplate ? "lg:col-span-7" : "lg:col-span-8"} space-y-6`}>
                         <Tabs defaultValue="overview" className="w-full">
                             <TabsList className="grid w-full grid-cols-3 bg-muted/40 p-1.5 rounded-2xl border border-border/30">
                                 <TabsTrigger value="overview" className="rounded-xl flex items-center gap-2 text-xs sm:text-sm font-semibold">
@@ -164,14 +166,16 @@ export default function ChallengeDetailPage({ params }: { params: Promise<{ chal
                     </div>
 
                     {/* Right Column: Structure & Submission */}
-                    <div className="lg:col-span-5 flex flex-col gap-6 sticky top-24 h-fit">
-                        {/* Folder Structure UI */}
-                        <div className="min-h-[300px]">
-                            <ProjectStructure
-                                template={template}
-                                templateUrl={template?.repo_template_url || challenge.repo_template_url}
-                            />
-                        </div>
+                    <div className={`${hasTemplate ? "lg:col-span-5" : "lg:col-span-4"} flex flex-col gap-6 sticky top-24 h-fit`}>
+                        {/* Folder Structure UI — only shown when a template repo exists */}
+                        {hasTemplate && (
+                            <div className="min-h-[300px]">
+                                <ProjectStructure
+                                    template={template}
+                                    templateUrl={template?.repo_template_url || challenge.repo_template_url}
+                                />
+                            </div>
+                        )}
 
                         {/* Submission Panel */}
                         <div className="min-h-[250px]">

@@ -509,6 +509,8 @@ export function ShowcaseGrid({ challengeId }: ShowcaseGridProps) {
                 const res = await fetch(url, { headers })
                 if (res.ok) {
                     const data = await res.json()
+                    console.log(data.submissions);
+
                     const all: SubmissionDetail[] = data.submissions || []
                     const filtered = search
                         ? all.filter(s =>
