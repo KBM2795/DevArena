@@ -25,7 +25,7 @@ export const completeOnboarding = async (data: OnboardingData, token: string) =>
     const avatarUrl = clerkUser.imageUrl || ''
 
     try {
-        const backend_url = process.env.BACKEND_URL || 'http://localhost:8080'
+        const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'
         const payload = {
             ...data,
             username,
@@ -33,7 +33,7 @@ export const completeOnboarding = async (data: OnboardingData, token: string) =>
             avatar_url: avatarUrl
         }
 
-        const response = await axios.post(`${backend_url}/api/v1/onboarding`, JSON.stringify(payload), {
+        const response = await axios.post(`${NEXT_PUBLIC_API_URL}/api/v1/onboarding`, JSON.stringify(payload), {
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
