@@ -32,20 +32,20 @@ export function CTA() {
                         <h2 className="text-3xl md:text-6xl font-bold tracking-tight text-foreground leading-tight">
                             Ready to build your <br />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-600">
-                                engineering career?
+                                verified portfolio?
                             </span>
                         </h2>
 
                         <p className="text-sm md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                            Stop watching tutorials. Start shipping code. Join thousands of developers building real-world projects on DevArena.
+                            Stop endless tutorial loops. Build real software, get automated AI reviews, showcase your work, and discuss with the developer community on DevArena 2.0.
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
                             <Button size="lg" className="h-12 px-8 rounded-full bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 font-semibold text-lg transition-all hover:scale-105">
-                                Start Coding Now
+                                Start Building Now
                             </Button>
                             <Button variant="outline" size="lg" className="h-12 px-8 rounded-full border-border bg-background text-foreground hover:bg-muted font-semibold text-lg transition-all hover:scale-105">
-                                View Challenges <ArrowRight className="ml-2 h-5 w-5" />
+                                Explore Showcase <ArrowRight className="ml-2 h-5 w-5" />
                             </Button>
                         </div>
                     </div>

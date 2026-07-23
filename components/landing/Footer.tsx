@@ -26,15 +26,15 @@ export function Footer() {
                         <div className="flex flex-col md:flex-row justify-between items-start gap-12">
                             <div className="space-y-6 max-w-sm">
                                 <p className="text-white/80 leading-relaxed text-lg">
-                                    The playground for future engineering leaders. Build, ship, and get hired.
+                                    The open-source platform where developers build, showcase, discover, and discuss real-world software projects.
                                 </p>
                             </div>
 
                             <nav className="grid grid-cols-2 gap-x-12 gap-y-4 text-white/90">
+                                <Link href="#showcase" className="hover:text-white transition-colors font-medium cursor-pointer">Showcase</Link>
                                 <Link href="#challenges" className="hover:text-white transition-colors font-medium cursor-pointer">Challenges</Link>
-                                <Link href="#why-devarena" className="hover:text-white transition-colors font-medium cursor-pointer">Why DevArena?</Link>
-                                <Link href="#community" className="hover:text-white transition-colors font-medium cursor-pointer">Community</Link>
-                                <Link href="#about-us" className="hover:text-white transition-colors font-medium cursor-pointer">About Us</Link>
+                                <Link href="#why-devarena" className="hover:text-white transition-colors font-medium cursor-pointer">Why DevArena 2.0</Link>
+                                <Link href="#how-it-works" className="hover:text-white transition-colors font-medium cursor-pointer">How It Works</Link>
                                 <Link href="/privacy" className="hover:text-white transition-colors font-medium cursor-pointer">Privacy</Link>
                                 <Link href="/terms" className="hover:text-white transition-colors font-medium cursor-pointer">Terms</Link>
                             </nav>
@@ -43,7 +43,7 @@ export function Footer() {
                         {/* Bottom Section */}
                         <div className="flex flex-col md:flex-row justify-between items-center gap-8 mt-36 md:mt-36">
                             <div className="text-white/60 text-sm font-medium">
-                                © 2025 DevArena. All rights reserved.
+                                © 2026 DevArena 2.0. All rights reserved.
                             </div>
 
                             <div className="flex gap-4">

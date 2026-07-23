@@ -12,58 +12,58 @@ export function WhyDevArena() {
                         <div className="lg:col-span-5 space-y-12">
                             <div className="space-y-6">
                                 <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground leading-[1.1]">
-                                    Why Top Students <br className="hidden md:block" />
-                                    <span className="text-muted-foreground">Choose DevArena</span>
+                                    Why Developers <br className="hidden md:block" />
+                                    <span className="text-muted-foreground">Choose DevArena 2.0</span>
                                 </h2>
                                 <p className="text-lg text-muted-foreground leading-relaxed">
-                                    Traditional coding platforms teach you syntax. We teach you how to build software that companies actually pay for.
+                                    Traditional coding platforms focus on abstract LeetCode algorithms. DevArena 2.0 is built for shipping real-world projects, community feedback, and verified developer portfolios.
                                 </p>
                             </div>
 
                             <div className="space-y-4">
                                 {/* Feature 1 */}
-                                <div className="group bg-card text-card-foreground p-3 rounded-2xl shadow-sm border border-border flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
+                                <div className="group bg-card text-card-foreground p-3.5 rounded-2xl shadow-sm border border-border flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
                                     <div className="flex-none w-10 h-10 rounded-xl bg-[#FFF0E6] dark:bg-orange-900/20 flex items-center justify-center relative shadow-inner">
                                         <div className="w-5 h-5 relative">
                                             <Image
                                                 src="/assets/clay/codingBracket.png"
-                                                alt="AI Code Mentor"
+                                                alt="AI Code Review"
                                                 fill
                                                 className="object-contain"
                                             />
                                         </div>
                                     </div>
-                                    <h3 className="font-semibold text-foreground text-sm">AI Code Mentor (Real-time Feedback)</h3>
+                                    <h3 className="font-semibold text-foreground text-sm">Automated Test Runner & Gemini AI Code Review</h3>
                                 </div>
 
                                 {/* Feature 2 */}
-                                <div className="group bg-card text-card-foreground p-3 rounded-2xl shadow-sm border border-border flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
+                                <div className="group bg-card text-card-foreground p-3.5 rounded-2xl shadow-sm border border-border flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
                                     <div className="flex-none w-10 h-10 rounded-xl bg-[#E6F4FF] dark:bg-blue-900/20 flex items-center justify-center relative shadow-inner">
                                         <div className="w-5 h-5 relative">
                                             <Image
                                                 src="/assets/clay/aim.png"
+                                                alt="Project Showcase"
+                                                fill
+                                                className="object-contain"
+                                            />
+                                        </div>
+                                    </div>
+                                    <h3 className="font-semibold text-foreground text-sm">Project Showcase & Interactive Community Discussions</h3>
+                                </div>
+
+                                {/* Feature 3 */}
+                                <div className="group bg-card text-card-foreground p-3.5 rounded-2xl shadow-sm border border-border flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
+                                    <div className="flex-none w-10 h-10 rounded-xl bg-[#F3E8FF] dark:bg-purple-900/20 flex items-center justify-center relative shadow-inner">
+                                        <div className="w-5 h-5 relative">
+                                            <Image
+                                                src="/assets/clay/rocket.png"
                                                 alt="Verified Portfolio"
                                                 fill
                                                 className="object-contain"
                                             />
                                         </div>
                                     </div>
-                                    <h3 className="font-semibold text-foreground text-sm">Verified Portfolio & Skill Badges</h3>
-                                </div>
-
-                                {/* Feature 3 */}
-                                <div className="group bg-card text-card-foreground p-3 rounded-2xl shadow-sm border border-border flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
-                                    <div className="flex-none w-10 h-10 rounded-xl bg-[#F3E8FF] dark:bg-purple-900/20 flex items-center justify-center relative shadow-inner">
-                                        <div className="w-5 h-5 relative">
-                                            <Image
-                                                src="/assets/clay/rocket.png"
-                                                alt="Dev Day Advantage"
-                                                fill
-                                                className="object-contain"
-                                            />
-                                        </div>
-                                    </div>
-                                    <h3 className="font-semibold text-foreground text-sm">The &apos;Dev Day&apos; Advantage (Hiring)</h3>
+                                    <h3 className="font-semibold text-foreground text-sm">Verified Developer Profile & Proof-of-Work Portfolio</h3>
                                 </div>
                             </div>
                         </div>

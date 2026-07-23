@@ -122,7 +122,7 @@ export function SocialProof() {
         restDelta: 0.001
     });
 
-    const text = "At DevArena";
+    const text = "DevArena 2.0";
     const characters = text.split("");
     const centerIndex = Math.floor(characters.length / 2);
 

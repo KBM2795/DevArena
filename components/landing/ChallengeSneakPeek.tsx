@@ -6,34 +6,34 @@ import { ArrowRight, Database, Layout, Layers } from "lucide-react"
 export function ChallengeSneakPeek() {
     const challenges = [
         {
-            title: "Build a Scalable Authentication System",
-            tech: "Node.js",
-            type: "Backend",
-            icon: <Database className="h-6 w-6 text-[#4F46E5]" />, // Indigo
-            bgColor: "bg-[#EEF2FF]",
+            title: "AI-Powered Code Reviewer & Agent",
+            tech: "Next.js + Gemini API",
+            type: "Fullstack / AI",
+            icon: <Layers className="h-6 w-6 text-[#8B5CF6]" />,
+            bgColor: "bg-[#F3E8FF]",
             difficulty: "Intermediate"
         },
         {
-            title: "Create a Responsive E-commerce Grid",
-            tech: "React",
-            type: "Frontend",
-            icon: <Layout className="h-6 w-6 text-[#EA580C]" />, // Orange
-            bgColor: "bg-[#FFF7ED]",
-            difficulty: "Beginner"
+            title: "Scalable Auth & Submission Worker",
+            tech: "Go + Supabase",
+            type: "Backend",
+            icon: <Database className="h-6 w-6 text-[#4F46E5]" />,
+            bgColor: "bg-[#EEF2FF]",
+            difficulty: "Advanced"
         },
         {
-            title: "Integrate a Payment Gateway API",
-            tech: "MERN",
-            type: "Fullstack",
-            icon: <Layers className="h-6 w-6 text-[#059669]" />, // Emerald
-            bgColor: "bg-[#ECFDF5]",
-            difficulty: "Advanced"
+            title: "Real-time Developer Dashboard & Analytics",
+            tech: "React + Tailwind",
+            type: "Frontend",
+            icon: <Layout className="h-6 w-6 text-[#EA580C]" />,
+            bgColor: "bg-[#FFF7ED]",
+            difficulty: "Intermediate"
         }
     ]
 
     return (
         <section id="challenges" className="py-32 px-4 md:px-8">
-            <div className="container mx-auto max-w-7xl relative">
+            <div id="showcase" className="container mx-auto max-w-7xl relative">
                 {/* Decorative Clay Element - Moved outside to overlap */}
                 <div className="absolute top-[-154px] right-[-1px] md:top-[-198px] lg:top-[-297px] lg:right-[-20px] z-50 w-50 h-50 md:w-64 md:h-64 lg:w-96 lg:h-96 pointer-events-none opacity-100 block">
                     <Image
@@ -63,10 +63,10 @@ export function ChallengeSneakPeek() {
                     <div className="relative z-10 flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
                         <div className="max-w-2xl">
                             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 leading-[1.1]">
-                                What Will You Build Today?
+                                Explore Projects & Challenges
                             </h2>
                             <p className="text-white/60 text-lg md:text-xl leading-relaxed">
-                                Real-world scenarios. No &quot;invert a binary tree&quot; here. We focus on shipping products.
+                                Discover open-source community showcases and tackle practical development challenges with automated evaluation.
                             </p>
                         </div>
                         <Button

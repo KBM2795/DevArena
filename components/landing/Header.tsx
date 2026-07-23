@@ -36,17 +36,17 @@ export function Header() {
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
+          <Link href="#showcase" className="hover:text-foreground transition-colors cursor-pointer">
+            Showcase
+          </Link>
           <Link href="#challenges" className="hover:text-foreground transition-colors cursor-pointer">
             Challenges
           </Link>
           <Link href="#why-devarena" className="hover:text-foreground transition-colors cursor-pointer">
             Why DevArena?
           </Link>
-          <Link href="#community" className="hover:text-foreground transition-colors cursor-pointer">
-            Community
-          </Link>
-          <Link href="#about" className="hover:text-foreground transition-colors cursor-pointer">
-            About Us
+          <Link href="#how-it-works" className="hover:text-foreground transition-colors cursor-pointer">
+            How It Works
           </Link>
         </nav>
 
@@ -86,17 +86,17 @@ export function Header() {
       {isMenuOpen && (
         <div className="md:hidden absolute top-20 left-0 w-full bg-background border-b border-border shadow-xl p-4 flex flex-col gap-4 animate-in slide-in-from-top-5 duration-200">
           <nav className="flex flex-col gap-4 text-base font-medium text-muted-foreground">
+            <Link href="#showcase" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
+              Showcase
+            </Link>
             <Link href="#challenges" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
               Challenges
             </Link>
             <Link href="#why-devarena" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
               Why DevArena?
             </Link>
-            <Link href="#community" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
-              Community
-            </Link>
-            <Link href="#about" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
-              About Us
+            <Link href="#how-it-works" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
+              How It Works
             </Link>
           </nav>
           <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-border">

@@ -1,14 +1,14 @@
-import { Target, Code2, Rocket } from "lucide-react"
+import { Target, Code2, Rocket, Share2, Bot, Trophy } from "lucide-react"
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid"
 import Image from "next/image"
 
 const features = [
     {
-        Icon: Target,
-        name: "Pick a Real Challenge",
-        description: "Choose from 50+ industry-standard tasks.",
-        href: "#challenges",
-        cta: "Start Solving",
+        Icon: Share2,
+        name: "1. Build & Showcase",
+        description: "Share real-world software projects with repos, live demos, videos, & tech stacks.",
+        href: "/home",
+        cta: "Explore Showcase",
         className: "col-span-3 lg:col-span-1 rounded-3xl z-5 shadow-xl bg-card overflow-hidden min-h-[22rem]",
         background: (
             <div className="absolute right-[-30px] top-[-30px] w-80 h-80 pointer-events-none z-0">
@@ -24,10 +24,10 @@ const features = [
     },
     {
         Icon: Code2,
-        name: "Code & Push to GitHub",
-        description: "Solve in VS Code. Push to GitHub.",
-        href: "#",
-        cta: "Read Docs",
+        name: "2. Practical Challenges & Git Integration",
+        description: "Solve real-world full-stack, backend, AI, and API challenges. Push code directly via GitHub.",
+        href: "#challenges",
+        cta: "Try Challenges",
         className: "col-span-3 lg:col-span-2 rounded-3xl z-5 shadow-xl bg-card overflow-hidden min-h-[22rem]",
         background: (
             <div className="absolute right-[-40px] top-[-30px] z-0 w-96 h-96 pointer-events-none">
@@ -42,11 +42,11 @@ const features = [
         ),
     },
     {
-        Icon: Rocket,
-        name: "Get AI Feedback & Hired",
-        description: "Our AI Agent reviews your repo instantly for architecture & logic. Top scorers get direct interview invites.",
-        href: "#",
-        cta: "View Leaderboard",
+        Icon: Bot,
+        name: "3. Automated Gemini AI Reviews & Verified Portfolio",
+        description: "Our worker pipeline clones your repo, runs test suites, and sends code to Gemini AI for deep architectural feedback, building a verified skill profile.",
+        href: "/sign-up",
+        cta: "Get Started",
         className: "col-span-3 lg:col-span-3 rounded-3xl z-5 shadow-xl bg-card text-card-foreground overflow-hidden min-h-[20rem]",
         background: (
             <div className="absolute right-[-60px] md:right-[-10px] top-[-60px] md:top-[-150px] z-0 md:w-[600px] md:h-[600px] w-[400px] h-[400px] pointer-events-none opacity-100">
@@ -87,9 +87,9 @@ export function HowItWorks() {
 
             <div className="container px-4 md:px-8 mx-auto relative z-10">
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-foreground">From Code to Career in 3 Steps</h2>
+                    <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-foreground">How DevArena 2.0 Works</h2>
                     <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                        We&apos;ve simplified the path from learning to earning. No more endless tutorials.
+                        Build real software, get automated test evaluation & Gemini AI code reviews, discuss with the community, and create proof-of-work.
                     </p>
                 </div>
 
