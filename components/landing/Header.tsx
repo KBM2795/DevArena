@@ -31,6 +31,9 @@ export function Header() {
                 priority
               />
             </div>
+            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary ring-1 ring-primary/20">
+              Beta
+            </span>
           </Link>
         </div>
 
