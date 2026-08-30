@@ -97,7 +97,7 @@ export function DashboardHeader() {
                     </Link>
 
                     {/* Desktop Navigation Tabs */}
-                    <nav className="hidden md:flex items-center gap-1 p-1 bg-muted/30 rounded-full border border-border/50">
+                    <nav className="hidden md:flex items-center gap-1 p-1 bg-secondary/50 rounded-full border border-border">
                         {navItems.map((item) => {
                             const isActive = pathname.startsWith(item.href)
                             return (
@@ -108,7 +108,7 @@ export function DashboardHeader() {
                                         "px-4 py-1.5 rounded-full text-sm font-medium transition-all",
                                         isActive
                                             ? "bg-primary/10 text-primary shadow-sm ring-1 ring-primary/20"
-                                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                                            : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
                                     )}
                                 >
                                     {item.name}

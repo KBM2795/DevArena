@@ -1,14 +1,16 @@
 "use client"
 
-import { useEffect, useState, useCallback } from "react"
+import { useEffect, useState, useCallback, useRef } from "react"
 import { ProfileCard } from "@/components/dashboard/ProfileCard"
 import { ContributionGraph } from "@/components/dashboard/ContributionGraph"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Badge } from "@/components/ui/badge"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog"
-import { Activity, Zap, CheckCircle2, Trophy, Code, Loader2, Edit3, Heart, ExternalLink, Video, Award, AlertTriangle, PlayCircle, Github, UploadCloud, Trash2 } from "lucide-react"
+import { Activity, Zap, CheckCircle2, Trophy, Code, Loader2, Edit3, Heart, ExternalLink, Video, Award, AlertTriangle, PlayCircle, Github, UploadCloud, Trash2, Play, Terminal, Sparkles, Plus, ArrowRight, Upload } from "lucide-react"
+import Link from "next/link"
 import { useAuth } from "@clerk/nextjs"
 import { toast } from "sonner"
 
@@ -58,12 +60,154 @@ const techColors = [
     "bg-cyan-500",
 ]
 
+// ─── Video & Date utilities ────────────────────────────────────────────────
+
+function extractYouTubeId(url: string): string | null {
+    const m = url?.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s?#]+)/)
+    return m ? m[1] : null
+}
+
+function getThumbnailUrl(url: string): string | null {
+    if (!url) return null
+    const yt = extractYouTubeId(url)
+    if (yt) return `https://img.youtube.com/vi/${yt}/hqdefault.jpg`
+    return null
+}
+
+function isDirectVideo(url: string): boolean {
+    return /\.(mp4|webm|mov|avi)(\?|$)/i.test(url || "")
+}
+
+function isRecent(dateStr: string): boolean {
+    const diff = Date.now() - new Date(dateStr).getTime()
+    return diff < 7 * 24 * 60 * 60 * 1000
+}
+
+function timeAgo(dateStr: string): string {
+    const diff = Date.now() - new Date(dateStr).getTime()
+    const mins = Math.floor(diff / 60000)
+    if (mins < 1) return "just now"
+    if (mins < 60) return `${mins}m ago`
+    const hrs = Math.floor(mins / 60)
+    if (hrs < 24) return `${hrs}h ago`
+    const days = Math.floor(hrs / 24)
+    if (days < 30) return `${days}d ago`
+    const months = Math.floor(days / 30)
+    if (months < 12) return `${months}mo ago`
+    return `${Math.floor(months / 12)}y ago`
+}
+
+function ProfileProjectThumbnail({ videoUrl, title, isNew }: { videoUrl: string; title: string; isNew?: boolean }) {
+    const thumb = getThumbnailUrl(videoUrl)
+    const hasVideo = !!videoUrl
+    const [imgErr, setImgErr] = useState(false)
+    const [hovered, setHovered] = useState(false)
+    const videoRef = useRef<HTMLVideoElement>(null)
+
+    useEffect(() => {
+        if (!videoRef.current) return
+        if (hovered) {
+            videoRef.current.play().catch(() => {})
+        } else {
+            videoRef.current.pause()
+            videoRef.current.currentTime = 0
+        }
+    }, [hovered])
+
+    const showImg = thumb && !imgErr
+
+    return (
+        <div
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            className="relative w-full h-full bg-secondary rounded-2xl overflow-hidden cursor-pointer group/thumb border border-border/50"
+        >
+            {showImg ? (
+                <img
+                    src={thumb}
+                    alt={title}
+                    className="absolute inset-0 w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300"
+                    onError={() => setImgErr(true)}
+                />
+            ) : isDirectVideo(videoUrl) ? (
+                <video
+                    ref={videoRef}
+                    src={videoUrl}
+                    preload="metadata"
+                    muted
+                    playsInline
+                    loop
+                    className="absolute inset-0 w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300"
+                />
+            ) : (
+                <div className="absolute inset-0 flex flex-col justify-between p-3.5 bg-gradient-to-br from-slate-900 via-zinc-900 to-black text-white group-hover/thumb:scale-105 transition-transform duration-300">
+                    <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-1 bg-black/40 backdrop-blur-md px-2 py-0.5 rounded border border-white/10 text-[10px] font-mono text-primary">
+                            <Terminal className="h-3 w-3" />
+                            <span>dev-arena</span>
+                        </div>
+                        <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    </div>
+
+                    <div className="text-center py-1">
+                        <p className="text-xs font-semibold line-clamp-2 px-1 text-foreground/90">{title}</p>
+                    </div>
+
+                    <div className="flex justify-between items-center text-[9px] text-muted-foreground font-mono">
+                        <span>showcase</span>
+                        <span>v2.0</span>
+                    </div>
+                </div>
+            )}
+
+            {hasVideo && (
+                <div className="absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-200 backdrop-blur-[2px]">
+                    <div className="h-11 w-11 rounded-full bg-white/95 text-black flex items-center justify-center shadow-xl transform group-hover/thumb:scale-110 transition-transform duration-200">
+                        <Play className="h-5 w-5 fill-current ml-0.5 text-black" />
+                    </div>
+                </div>
+            )}
+
+            {isNew && (
+                <div className="absolute top-2 left-2 bg-red-600 text-white text-[9px] font-black tracking-wider px-1.5 py-0.5 rounded shadow uppercase">
+                    New
+                </div>
+            )}
+
+            <div className="absolute bottom-2 right-2 bg-black/85 backdrop-blur-md text-white text-[10px] font-semibold px-1.5 py-0.5 rounded flex items-center gap-1 border border-white/10">
+                {hasVideo ? (
+                    <>
+                        <Video className="h-2.5 w-2.5 text-red-400" />
+                        <span>Demo</span>
+                    </>
+                ) : (
+                    <>
+                        <Code className="h-2.5 w-2.5 text-primary" />
+                        <span>Code</span>
+                    </>
+                )}
+            </div>
+        </div>
+    )
+}
+
 export default function ProfileStatsPage() {
     const { getToken, isSignedIn } = useAuth()
     const [stats, setStats] = useState<UserStats | null>(null)
     const [showcases, setShowcases] = useState<UserShowcaseItem[]>([])
     const [techFocus, setTechFocus] = useState<TechFocus[]>([])
     const [loading, setLoading] = useState(true)
+
+    // Upload Modal states
+    const [uploadOpen, setUploadOpen] = useState(false)
+    const [uploadTitle, setUploadTitle] = useState("")
+    const [uploadRepoUrl, setUploadRepoUrl] = useState("")
+    const [uploadVideoUrl, setUploadVideoUrl] = useState("")
+    const [uploadDesc, setUploadDesc] = useState("")
+    const [uploadSubmitting, setUploadSubmitting] = useState(false)
+    const [uploadError, setUploadError] = useState("")
+    const [uploadUploadMode, setUploadUploadMode] = useState<"link" | "file">("link")
+    const [uploadVideoFile, setUploadVideoFile] = useState<File | null>(null)
 
     // Edit Modal states
     const [editingProject, setEditingProject] = useState<UserShowcaseItem | null>(null)
@@ -126,6 +270,88 @@ export default function ProfileStatsPage() {
 
     // Calculate total likes user has received across all their submissions
     const totalLikesReceived = showcases.reduce((acc, curr) => acc + (curr.like_count || 0), 0)
+
+    const handleUploadSubmit = async (e: React.FormEvent) => {
+        e.preventDefault()
+
+        if (!uploadTitle.trim() || !uploadRepoUrl.trim()) {
+            setUploadError("Title and Repository URL are required.")
+            return
+        }
+
+        if (!uploadRepoUrl.startsWith("https://github.com/")) {
+            setUploadError("Only GitHub repository URLs are supported.")
+            return
+        }
+
+        let finalVideoUrl = uploadVideoUrl.trim()
+        setUploadError("")
+        setUploadSubmitting(true)
+
+        try {
+            const token = await getToken()
+            if (!token) {
+                setUploadError("Please sign in to upload showcase.")
+                setUploadSubmitting(false)
+                return
+            }
+
+            if (uploadUploadMode === "file" && uploadVideoFile) {
+                const formData = new FormData()
+                formData.append("video", uploadVideoFile)
+
+                const uploadResponse = await fetch(`${API_BASE_URL}/api/v1/me/submissions/upload-video`, {
+                    method: "POST",
+                    headers: { Authorization: `Bearer ${token}` },
+                    body: formData
+                })
+
+                if (!uploadResponse.ok) {
+                    const uploadData = await uploadResponse.json()
+                    setUploadError(uploadData.error || "Failed to upload video demo.")
+                    setUploadSubmitting(false)
+                    return
+                }
+
+                const uploadData = await uploadResponse.json()
+                finalVideoUrl = uploadData.video_url
+            }
+
+            const response = await fetch(`${API_BASE_URL}/api/v1/me/submissions`, {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    challenge_id: null,
+                    title: uploadTitle.trim(),
+                    repo_url: uploadRepoUrl.trim(),
+                    video_url: finalVideoUrl,
+                    description: uploadDesc.trim()
+                })
+            })
+
+            if (response.ok) {
+                toast.success("Showcase project uploaded successfully!")
+                setUploadOpen(false)
+                setUploadTitle("")
+                setUploadRepoUrl("")
+                setUploadVideoUrl("")
+                setUploadDesc("")
+                setUploadVideoFile(null)
+                fetchProfileData()
+            } else {
+                const data = await response.json()
+                setUploadError(data.error || "Failed to upload showcase project.")
+            }
+        } catch (error) {
+            console.error("Upload error:", error)
+            setUploadError("Connection error. Please try again.")
+        } finally {
+            setUploadSubmitting(false)
+        }
+    }
 
     const openEditDialog = (project: UserShowcaseItem) => {
         setEditingProject(project)
@@ -269,43 +495,37 @@ export default function ProfileStatsPage() {
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    {/* Left Column: Profile Card */}
-                    <div className="lg:col-span-4">
-                        <div className="sticky top-24">
-                            <ProfileCard className="h-auto" />
-                        </div>
-                    </div>
+                    {/* Left Column: Profile Card + Key Metrics Stats + Technology Focus */}
+                    <div className="lg:col-span-4 space-y-6">
+                        <ProfileCard className="h-auto" />
 
-                    {/* Right Column: Detailed Stats and Showcases */}
-                    <div className="lg:col-span-8 space-y-8">
-
-                        {/* Key Metrics Grid */}
+                        {/* Key Metrics Grid (Moved to Left below Profile Card) */}
                         {loading ? (
-                            <div className="flex items-center justify-center py-12">
+                            <div className="flex items-center justify-center py-6 bg-card border border-border rounded-3xl">
                                 <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
                             </div>
                         ) : (
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div className="grid grid-cols-2 gap-3">
                                 <StatCard
-                                    icon={<Zap className="h-5 w-5 text-yellow-500" />}
+                                    icon={<Zap className="h-4 w-4 text-yellow-500" />}
                                     label="Current Streak"
-                                    value={`${stats?.current_streak || 0} Days`}
-                                    subtext={stats?.current_streak === stats?.longest_streak ? "Personal best!" : `Best: ${stats?.longest_streak || 0}`}
+                                    value={`${stats?.current_streak || 0}d`}
+                                    subtext={stats?.current_streak === stats?.longest_streak ? "Personal best!" : `Best: ${stats?.longest_streak || 0}d`}
                                 />
                                 <StatCard
-                                    icon={<CheckCircle2 className="h-5 w-5 text-green-500" />}
-                                    label="Projects Submitted"
+                                    icon={<CheckCircle2 className="h-4 w-4 text-green-500" />}
+                                    label="Projects"
                                     value={`${showcases.length}`}
-                                    subtext={`${showcases.filter(s => s.challenge_id).length} Challenges solved`}
+                                    subtext={`${showcases.filter(s => s.challenge_id).length} Solved`}
                                 />
                                 <StatCard
-                                    icon={<Heart className="h-5 w-5 text-red-500 fill-red-500/20" />}
+                                    icon={<Heart className="h-4 w-4 text-red-500 fill-red-500/20" />}
                                     label="Likes Received"
                                     value={`${totalLikesReceived}`}
-                                    subtext="From public showcases"
+                                    subtext="From showcase"
                                 />
                                 <StatCard
-                                    icon={<Trophy className="h-5 w-5 text-purple-500" />}
+                                    icon={<Trophy className="h-4 w-4 text-purple-500" />}
                                     label="Total Score"
                                     value={`${stats?.total_score || 0}`}
                                     subtext={stats?.rank ? `Rank #${stats.rank}` : "Unranked"}
@@ -313,21 +533,16 @@ export default function ProfileStatsPage() {
                             </div>
                         )}
 
-                        {/* Contribution Graph */}
-                        <div className="h-fit">
-                            <ContributionGraph />
-                        </div>
-
-                        {/* Technology Focus */}
-                        <Card className="bg-card/30 backdrop-blur-sm border-border/50 rounded-3xl">
-                            <CardContent className="p-6 space-y-6">
-                                <h3 className="font-bold text-lg flex items-center gap-2">
-                                    <Code className="h-5 w-5 text-primary" />
+                        {/* Technology Focus Matrix */}
+                        <Card className="bg-card border-border rounded-3xl shadow-sm">
+                            <CardContent className="p-5 space-y-5">
+                                <h3 className="font-bold text-base flex items-center gap-2">
+                                    <Code className="h-4 w-4 text-primary" />
                                     Technology Focus
                                 </h3>
 
                                 {techFocus.length > 0 ? (
-                                    <div className="space-y-4">
+                                    <div className="space-y-3.5">
                                         {techFocus.map((tech, index) => (
                                             <SkillBar
                                                 key={tech.name}
@@ -339,99 +554,190 @@ export default function ProfileStatsPage() {
                                         ))}
                                     </div>
                                 ) : (
-                                    <p className="text-sm text-muted-foreground italic">
+                                    <p className="text-xs text-muted-foreground italic">
                                         Complete challenge solutions to build your technology focus matrix.
                                     </p>
                                 )}
                             </CardContent>
                         </Card>
+                    </div>
 
-                        {/* My Showcases & Submissions */}
-                        <div className="space-y-6">
-                            <div className="flex items-center justify-between">
-                                <h2 className="text-xl font-bold">My Project Showcases</h2>
-                                <div className="h-px flex-1 bg-border/50 ml-4" />
+                    {/* Right Column: Contribution Graph + 4 Latest Showcases */}
+                    <div className="lg:col-span-8 space-y-8">
+                        {/* Contribution Graph */}
+                        <div className="h-fit">
+                            <ContributionGraph />
+                        </div>
+
+                        {/* My Showcases & Submissions (Shows only 4 latest videos + Show All button) */}
+                        <div className="space-y-5">
+                            <div className="flex items-center justify-between flex-wrap gap-3">
+                                <div className="flex items-center gap-2.5">
+                                    <h2 className="text-xl font-bold">Latest Project Showcases</h2>
+                                    <Badge variant="secondary" className="bg-secondary text-xs px-2.5 py-0.5 border border-border font-semibold">
+                                        {showcases.length}
+                                    </Badge>
+                                </div>
+                                <div className="h-px flex-1 bg-border/50 ml-4 hidden sm:block" />
+                                <div className="flex items-center gap-2">
+                                    {showcases.length > 0 && (
+                                        <Button asChild variant="outline" size="sm" className="rounded-full gap-1.5 bg-secondary border-border hover:bg-secondary/80 text-xs font-semibold">
+                                            <Link href="/stats/projects">
+                                                <span>Show All ({showcases.length})</span>
+                                                <ArrowRight className="h-3.5 w-3.5" />
+                                            </Link>
+                                        </Button>
+                                    )}
+                                    <Button onClick={() => setUploadOpen(true)} size="sm" className="rounded-full gap-1.5 bg-primary text-primary-foreground text-xs font-semibold shadow-sm cursor-pointer">
+                                        <Upload className="h-3.5 w-3.5" />
+                                        <span>Upload Showcase</span>
+                                    </Button>
+                                </div>
                             </div>
 
                             {loading ? (
-                                <div className="flex items-center justify-center py-12">
-                                    <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-                                </div>
-                            ) : showcases.length > 0 ? (
-                                <div className="grid grid-cols-1 gap-4">
-                                    {showcases.map((sub) => (
-                                        <Card key={sub.id} className="bg-card/30 backdrop-blur-sm border-border/40 rounded-3xl p-5 flex flex-col justify-between group hover:border-primary/20 transition-all">
-                                            <div className="space-y-3">
-                                                <div className="flex justify-between items-start gap-2">
-                                                    <div>
-                                                        <span className="text-[10px] uppercase font-bold tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded-full">
-                                                            {sub.challenge_title ? `Challenge Solution: ${sub.challenge_title}` : "Open Showcase"}
-                                                        </span>
-                                                        <h3 className="text-lg font-bold text-foreground mt-1.5 leading-snug group-hover:text-primary transition-colors">
-                                                            {sub.title}
-                                                        </h3>
-                                                    </div>
-
-                                                    <div className="flex items-center gap-1.5 shrink-0">
-                                                        <Button
-                                                            variant="ghost"
-                                                            size="sm"
-                                                            onClick={() => openEditDialog(sub)}
-                                                            className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-primary hover:bg-primary/5 gap-1.5"
-                                                        >
-                                                            <Edit3 className="h-3.5 w-3.5" />
-                                                            Edit
-                                                        </Button>
-                                                        <Button
-                                                            variant="ghost"
-                                                            size="sm"
-                                                            onClick={() => handleDeleteProject(sub.id)}
-                                                            className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-red-500 hover:bg-red-500/5 gap-1.5"
-                                                        >
-                                                            <Trash2 className="h-3.5 w-3.5" />
-                                                            Delete
-                                                        </Button>
-                                                    </div>
-                                                </div>
-
-                                                {sub.project_description && (
-                                                    <p className="text-sm text-muted-foreground/80 line-clamp-3 leading-relaxed bg-muted/20 p-3.5 rounded-2xl border border-border/20">
-                                                        {sub.project_description}
-                                                    </p>
-                                                )}
+                                <div className="space-y-4">
+                                    {Array.from({ length: 2 }).map((_, i) => (
+                                        <div key={i} className="flex flex-col sm:flex-row gap-4 p-4 rounded-3xl animate-pulse bg-card border border-border">
+                                            <div className="w-full sm:w-[260px] md:w-[300px] aspect-video rounded-2xl bg-secondary shrink-0" />
+                                            <div className="flex-1 space-y-3 py-1">
+                                                <div className="h-5 w-3/4 bg-secondary rounded-lg" />
+                                                <div className="h-3 w-1/3 bg-secondary/70 rounded-md" />
+                                                <div className="h-3 w-full bg-secondary/50 rounded-md" />
+                                                <div className="h-6 w-24 bg-secondary/60 rounded-md pt-2" />
                                             </div>
-
-                                            <div className="flex flex-wrap items-center justify-between pt-4 mt-2 border-t border-border/30 gap-3">
-                                                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                                                    <Heart className="h-4 w-4 text-red-500 fill-red-500/10" />
-                                                    <span className="font-semibold text-foreground">{sub.like_count || 0}</span>
-                                                    <span>likes received</span>
-                                                </div>
-
-                                                <div className="flex items-center gap-2">
-                                                    {sub.video_url && (
-                                                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:text-red-500 hover:bg-red-500/5" asChild title="Demo Video">
-                                                            <a href={sub.video_url} target="_blank" rel="noopener noreferrer">
-                                                                <Video className="h-4 w-4" />
-                                                            </a>
-                                                        </Button>
-                                                    )}
-                                                    <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:text-primary hover:bg-primary/5" asChild title="Github Repo">
-                                                        <a href={sub.repo_url} target="_blank" rel="noopener noreferrer">
-                                                            <ExternalLink className="h-4 w-4" />
-                                                        </a>
-                                                    </Button>
-                                                </div>
-                                            </div>
-                                        </Card>
+                                        </div>
                                     ))}
                                 </div>
+                            ) : showcases.length > 0 ? (
+                                <div className="space-y-4">
+                                    {showcases.slice(0, 4).map((sub) => {
+                                        const recent = isRecent(sub.created_at)
+                                        return (
+                                            <div
+                                                key={sub.id}
+                                                className="group flex flex-col sm:flex-row gap-4 sm:gap-5 p-3.5 sm:p-4 rounded-3xl bg-card border border-border shadow-sm hover:shadow-md hover:border-primary/40 hover:bg-card/90 transition-all duration-200"
+                                            >
+                                                {/* Left 16:9 Thumbnail (YouTube style) */}
+                                                <div className="w-full sm:w-[260px] md:w-[300px] lg:w-[320px] aspect-video shrink-0 rounded-2xl overflow-hidden">
+                                                    <ProfileProjectThumbnail videoUrl={sub.video_url} title={sub.title} isNew={recent} />
+                                                </div>
+
+                                                {/* Right Project Details */}
+                                                <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+                                                    <div className="space-y-2">
+                                                        {/* Top Row: Type Badge + Management Controls */}
+                                                        <div className="flex justify-between items-start gap-2">
+                                                            <span className="text-[10px] uppercase font-bold tracking-wider text-primary bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20">
+                                                                {sub.challenge_title ? `Challenge: ${sub.challenge_title}` : "Open Showcase"}
+                                                            </span>
+
+                                                            <div className="flex items-center gap-1 shrink-0">
+                                                                <Button
+                                                                    variant="ghost"
+                                                                    size="sm"
+                                                                    onClick={() => openEditDialog(sub)}
+                                                                    className="h-7 px-2.5 rounded-full text-xs text-muted-foreground hover:text-primary hover:bg-primary/10 gap-1 font-semibold"
+                                                                >
+                                                                    <Edit3 className="h-3 w-3" />
+                                                                    <span>Edit</span>
+                                                                </Button>
+                                                                <Button
+                                                                    variant="ghost"
+                                                                    size="sm"
+                                                                    onClick={() => handleDeleteProject(sub.id)}
+                                                                    className="h-7 px-2.5 rounded-full text-xs text-muted-foreground hover:text-red-500 hover:bg-red-500/10 gap-1 font-semibold"
+                                                                >
+                                                                    <Trash2 className="h-3 w-3" />
+                                                                    <span>Delete</span>
+                                                                </Button>
+                                                            </div>
+                                                        </div>
+
+                                                        {/* Title */}
+                                                        <h3 className="text-base sm:text-lg font-bold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                                                            {sub.title}
+                                                        </h3>
+
+                                                        {/* Meta line */}
+                                                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                                                            <span className="flex items-center gap-1 font-medium">
+                                                                <Heart className="h-3.5 w-3.5 text-red-500 fill-red-500" />
+                                                                {sub.like_count || 0} {sub.like_count === 1 ? "like" : "likes"}
+                                                            </span>
+                                                            <span>•</span>
+                                                            <span>{timeAgo(sub.created_at)}</span>
+                                                        </div>
+
+                                                        {/* Description */}
+                                                        {sub.project_description && (
+                                                            <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+                                                                {sub.project_description}
+                                                            </p>
+                                                        )}
+                                                    </div>
+
+                                                    {/* Bottom Row Badges & Links */}
+                                                    <div className="flex items-center justify-between gap-3 pt-3 mt-2 border-t border-border/40 flex-wrap">
+                                                        <div className="flex items-center gap-2 flex-wrap">
+                                                            {sub.repo_url && (
+                                                                <Button variant="outline" size="sm" asChild className="h-7 text-xs rounded-full px-2.5 gap-1 bg-secondary border-border hover:bg-secondary/80">
+                                                                    <a href={sub.repo_url} target="_blank" rel="noopener noreferrer">
+                                                                        <Github className="h-3 w-3" />
+                                                                        GitHub Repo
+                                                                    </a>
+                                                                </Button>
+                                                            )}
+                                                            {sub.video_url && (
+                                                                <Button variant="outline" size="sm" asChild className="h-7 text-xs rounded-full px-2.5 gap-1 bg-secondary border-border hover:bg-secondary/80 text-red-400">
+                                                                    <a href={sub.video_url} target="_blank" rel="noopener noreferrer">
+                                                                        <Video className="h-3 w-3" />
+                                                                        Watch Demo
+                                                                    </a>
+                                                                </Button>
+                                                            )}
+                                                        </div>
+
+                                                        <span className="text-[11px] text-muted-foreground/70 font-mono">
+                                                            ID: {sub.id.substring(0, 8)}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        )
+                                    })}
+
+                                    {/* Show All Projects CTA Button if more than 4 items */}
+                                    {showcases.length > 4 && (
+                                        <div className="pt-2">
+                                            <Button
+                                                asChild
+                                                variant="outline"
+                                                className="w-full rounded-2xl h-12 border-border bg-secondary hover:bg-secondary/80 font-bold gap-2 text-foreground shadow-sm"
+                                            >
+                                                <Link href="/stats/projects">
+                                                    <span>Show All {showcases.length} Projects with Infinite Scroll</span>
+                                                    <ArrowRight className="h-4 w-4" />
+                                                </Link>
+                                            </Button>
+                                        </div>
+                                    )}
+                                </div>
                             ) : (
-                                <div className="text-center py-12 border border-dashed border-border/50 bg-muted/5 rounded-3xl">
-                                    <Award className="h-10 w-10 text-muted-foreground/30 mx-auto mb-2" />
-                                    <p className="text-muted-foreground text-sm">
-                                        No showcases published yet. Participate in challenges or post side projects!
-                                    </p>
+                                <div className="text-center py-14 border border-dashed border-border bg-card rounded-3xl p-6 space-y-3 shadow-sm">
+                                    <div className="h-14 w-14 rounded-full bg-secondary border border-border flex items-center justify-center mx-auto">
+                                        <Sparkles className="h-6 w-6 text-primary" />
+                                    </div>
+                                    <div className="space-y-1">
+                                        <h3 className="text-lg font-bold">No showcases published yet</h3>
+                                        <p className="text-muted-foreground text-sm max-w-md mx-auto">
+                                            Publish your open source projects, challenge solutions, and video demos to build your verified engineering portfolio.
+                                        </p>
+                                    </div>
+                                    <Button onClick={() => setUploadOpen(true)} className="rounded-full bg-primary text-primary-foreground text-sm font-semibold gap-1.5 shadow-sm cursor-pointer">
+                                        <Upload className="h-4 w-4" />
+                                        <span>Upload Showcase</span>
+                                    </Button>
                                 </div>
                             )}
                         </div>
@@ -615,16 +921,193 @@ export default function ProfileStatsPage() {
                     </form>
                 </DialogContent>
             </Dialog>
+
+            {/* Upload Showcase Dialog Modal */}
+            <Dialog open={uploadOpen} onOpenChange={setUploadOpen}>
+                <DialogContent className="max-w-md bg-card border border-border rounded-3xl p-6 overflow-hidden shadow-2xl">
+                    <DialogHeader>
+                        <DialogTitle className="font-bold text-lg">Upload a Project Showcase</DialogTitle>
+                        <DialogDescription>
+                            Share your side project, full-stack app, or open-source software with the developer community.
+                        </DialogDescription>
+                    </DialogHeader>
+
+                    <form onSubmit={handleUploadSubmit} className="space-y-4 mt-2">
+                        <div className="space-y-1.5">
+                            <Label htmlFor="upload-title" className="text-foreground/80 text-xs font-semibold">Project Title</Label>
+                            <Input
+                                id="upload-title"
+                                placeholder="e.g. AI-Powered Code Reviewer"
+                                className="bg-secondary/50 border-border text-foreground placeholder:text-muted-foreground h-10 rounded-xl text-sm"
+                                value={uploadTitle}
+                                onChange={(e) => setUploadTitle(e.target.value)}
+                                disabled={uploadSubmitting}
+                                required
+                            />
+                        </div>
+
+                        <div className="space-y-1.5">
+                            <Label htmlFor="upload-repo" className="text-foreground/80 text-xs font-semibold">Repository URL</Label>
+                            <div className="relative">
+                                <Github className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                <Input
+                                    id="upload-repo"
+                                    placeholder="https://github.com/username/repo"
+                                    className="pl-10 bg-secondary/50 border-border text-foreground placeholder:text-muted-foreground h-10 rounded-xl text-sm"
+                                    value={uploadRepoUrl}
+                                    onChange={(e) => setUploadRepoUrl(e.target.value)}
+                                    disabled={uploadSubmitting}
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        {/* Video Demo (Optional) */}
+                        <div className="space-y-1.5">
+                            <div className="flex justify-between items-center">
+                                <Label className="text-foreground/80 text-xs font-semibold">
+                                    Video Demo <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                                </Label>
+                                <div className="flex gap-1.5 bg-secondary p-0.5 rounded-lg border border-border">
+                                    <button
+                                        type="button"
+                                        onClick={() => setUploadUploadMode("link")}
+                                        className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                            uploadUploadMode === "link"
+                                                ? "bg-primary text-primary-foreground shadow-sm"
+                                                : "text-muted-foreground hover:text-foreground"
+                                        }`}
+                                    >
+                                        Link
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setUploadUploadMode("file")}
+                                        className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                            uploadUploadMode === "file"
+                                                ? "bg-primary text-primary-foreground shadow-sm"
+                                                : "text-muted-foreground hover:text-foreground"
+                                        }`}
+                                    >
+                                        Upload
+                                    </button>
+                                </div>
+                            </div>
+
+                            {uploadUploadMode === "link" ? (
+                                <div className="relative">
+                                    <PlayCircle className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                    <Input
+                                        id="upload-video"
+                                        placeholder="e.g. YouTube, Vimeo, Loom or direct video link"
+                                        className="pl-10 bg-secondary/50 border-border text-foreground placeholder:text-muted-foreground h-10 rounded-xl text-sm"
+                                        value={uploadVideoUrl}
+                                        onChange={(e) => setUploadVideoUrl(e.target.value)}
+                                        disabled={uploadSubmitting}
+                                    />
+                                </div>
+                            ) : (
+                                <div className="space-y-2">
+                                    {uploadVideoFile ? (
+                                        <div className="flex items-center justify-between p-3.5 bg-secondary/60 border border-border rounded-2xl">
+                                            <div className="flex items-center gap-2 min-w-0">
+                                                <Video className="h-4 w-4 text-primary shrink-0" />
+                                                <div className="min-w-0">
+                                                    <p className="text-xs font-bold text-foreground truncate">{uploadVideoFile.name}</p>
+                                                    <p className="text-[10px] text-muted-foreground">
+                                                        {(uploadVideoFile.size / (1024 * 1024)).toFixed(2)} MB
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <Button
+                                                type="button"
+                                                variant="ghost"
+                                                size="icon"
+                                                className="h-8 w-8 rounded-full text-muted-foreground hover:text-red-500 hover:bg-red-500/10"
+                                                onClick={() => setUploadVideoFile(null)}
+                                            >
+                                                <Trash2 className="h-4 w-4" />
+                                            </Button>
+                                        </div>
+                                    ) : (
+                                        <div className="relative border border-dashed border-border hover:border-primary/40 transition-all rounded-2xl p-6 flex flex-col items-center justify-center text-center bg-secondary/30 group">
+                                            <input
+                                                type="file"
+                                                accept="video/*"
+                                                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                                                onChange={(e) => {
+                                                    const file = e.target.files?.[0]
+                                                    if (file) setUploadVideoFile(file)
+                                                }}
+                                            />
+                                            <UploadCloud className="h-7 w-7 text-muted-foreground group-hover:text-primary transition-colors mb-1" />
+                                            <p className="text-xs font-semibold text-foreground">Choose video demo file</p>
+                                            <p className="text-[10px] text-muted-foreground mt-0.5">MP4, WebM or MOV (Max 100MB)</p>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="space-y-1.5">
+                            <Label htmlFor="upload-desc" className="text-foreground/80 text-xs font-semibold flex items-center gap-1">
+                                Description <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                            </Label>
+                            <textarea
+                                id="upload-desc"
+                                placeholder="Describe features, tech stack, architecture, deployment..."
+                                className="w-full bg-secondary/50 border border-border text-foreground placeholder:text-muted-foreground rounded-xl min-h-[90px] p-3 text-sm outline-none focus:border-primary"
+                                value={uploadDesc}
+                                onChange={(e) => setUploadDesc(e.target.value)}
+                                disabled={uploadSubmitting}
+                            />
+                        </div>
+
+                        {uploadError && (
+                            <div className="rounded-xl bg-destructive/10 border border-destructive/20 p-3 text-xs text-destructive flex gap-2 items-start">
+                                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+                                <p>{uploadError}</p>
+                            </div>
+                        )}
+
+                        <div className="flex gap-2 justify-end pt-3">
+                            <Button
+                                type="button"
+                                variant="outline"
+                                className="rounded-xl h-11 border-border bg-secondary hover:bg-secondary/80"
+                                onClick={() => setUploadOpen(false)}
+                                disabled={uploadSubmitting}
+                            >
+                                Cancel
+                            </Button>
+                            <Button
+                                type="submit"
+                                className="rounded-xl h-11 bg-primary text-primary-foreground font-bold px-5"
+                                disabled={uploadSubmitting}
+                            >
+                                {uploadSubmitting ? (
+                                    <>
+                                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                                        Uploading...
+                                    </>
+                                ) : (
+                                    "Upload Project"
+                                )}
+                            </Button>
+                        </div>
+                    </form>
+                </DialogContent>
+            </Dialog>
         </div>
     )
 }
 
 function StatCard({ icon, label, value, subtext }: { icon: React.ReactNode, label: string, value: string, subtext: string }) {
     return (
-        <Card className="bg-card/40 backdrop-blur-sm border-border/50 hover:bg-card/60 transition-colors rounded-2xl">
+        <Card className="bg-card border-border hover:border-primary/40 hover:bg-card/90 transition-colors rounded-2xl shadow-sm">
             <CardContent className="p-4 flex flex-col justify-between h-full space-y-3">
                 <div className="flex items-center justify-between">
-                    <span className="p-2 bg-background/50 rounded-lg">{icon}</span>
+                    <span className="p-2 bg-secondary border border-border/50 rounded-lg">{icon}</span>
                 </div>
                 <div>
                     <div className="text-2xl font-bold">{value}</div>

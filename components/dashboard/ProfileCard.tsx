@@ -47,7 +47,7 @@ export function ProfileCard({ className }: ProfileCardProps) {
     // Show loading skeleton
     if (loading) {
         return (
-            <Card className={cn("h-full bg-card/50 backdrop-blur-sm border-border overflow-hidden relative animate-pulse", className)}>
+            <Card className={cn("h-full bg-card border-border overflow-hidden relative animate-pulse", className)}>
                 <CardContent className="pt-8 flex flex-col items-center text-center">
                     <div className="h-24 w-24 rounded-full bg-muted mb-4" />
                     <div className="h-6 w-32 bg-muted rounded mb-2" />
@@ -71,7 +71,7 @@ export function ProfileCard({ className }: ProfileCardProps) {
     const isNewUser = rank === 0 && totalScore === 0
 
     return (
-        <Card className={cn("h-full bg-card/50 backdrop-blur-sm border-border overflow-hidden relative", className)}>
+        <Card className={cn("h-full bg-card border-border overflow-hidden relative shadow-sm", className)}>
             {/* Background Highlight */}
             <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-primary/10 to-transparent pointer-events-none" />
 
@@ -122,12 +122,12 @@ export function ProfileCard({ className }: ProfileCardProps) {
                 ) : (
                     /* Stats Grid for Existing Users */
                     <div className="grid grid-cols-2 gap-4 w-full mb-6">
-                        <div className="flex flex-col items-center p-3 bg-secondary/50 rounded-xl">
+                        <div className="flex flex-col items-center p-3 bg-secondary/70 border border-border/50 rounded-xl">
                             <Trophy className="h-5 w-5 text-yellow-500 mb-1" />
                             <span className="text-lg font-bold">{rank > 0 ? `#${rank.toLocaleString()}` : "—"}</span>
                             <span className="text-xs text-muted-foreground">Rank</span>
                         </div>
-                        <div className="flex flex-col items-center p-3 bg-secondary/50 rounded-xl">
+                        <div className="flex flex-col items-center p-3 bg-secondary/70 border border-border/50 rounded-xl">
                             <Star className="h-5 w-5 text-primary mb-1" />
                             <span className="text-lg font-bold">{totalScore.toLocaleString()}</span>
                             <span className="text-xs text-muted-foreground">Score</span>

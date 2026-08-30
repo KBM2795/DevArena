@@ -28,38 +28,38 @@ export function TopicCard({
 
     return (
         <Card className={cn(
-            "group bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-2 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1",
+            "group bg-card border border-border rounded-3xl p-2 hover:border-primary/40 hover:bg-card/90 transition-all duration-300 hover:-translate-y-1 shadow-sm",
             className
         )}>
             <CardHeader className="pb-4">
                 <div className="flex justify-between items-start">
                     {icon && (
-                        <div className="p-4 rounded-2xl bg-white/10 text-white mb-4">
+                        <div className="p-4 rounded-2xl bg-secondary text-primary mb-4 border border-border/50">
                             {icon}
                         </div>
                     )}
                 </div>
-                <CardTitle className="text-2xl font-bold leading-tight group-hover:text-[#F3E8FF] transition-colors text-white">
+                <CardTitle className="text-2xl font-bold leading-tight group-hover:text-primary transition-colors text-foreground">
                     {title}
                 </CardTitle>
-                {description && <CardDescription className="text-white/60">{description}</CardDescription>}
+                {description && <CardDescription className="text-muted-foreground">{description}</CardDescription>}
             </CardHeader>
             <CardContent>
                 <div className="space-y-4">
-                    <div className="flex items-center justify-between text-sm text-white/50">
+                    <div className="flex items-center justify-between text-sm text-muted-foreground font-medium">
                         <span>{Math.round(progress)}% Solved</span>
                         <span>{totalSolved}/{totalQuestions}</span>
                     </div>
-                    <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                    <div className="h-1.5 w-full bg-secondary rounded-full overflow-hidden">
                         <div
-                            className="h-full bg-white transition-all duration-500 ease-out"
+                            className="h-full bg-primary transition-all duration-500 ease-out"
                             style={{ width: `${progress}%` }}
                         />
                     </div>
                 </div>
             </CardContent>
             <CardFooter>
-                <Button className="w-full bg-white text-black hover:bg-white/90 rounded-xl h-12 font-semibold text-base group/btn">
+                <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl h-12 font-semibold text-base group/btn">
                     Continue <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
                 </Button>
             </CardFooter>

@@ -44,10 +44,10 @@ export function Hero() {
 
                 {/* CTAs */}
                 <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto items-center justify-center mt-6">
-                    <Button onClick={() => { router.push('/home') }} size="lg" className="w-full sm:w-auto bg-black hover:bg-black/90 text-white dark:bg-white dark:text-black dark:hover:bg-white/90 rounded-full text-lg px-8 py-6 font-semibold shadow-xl transition-all hover:scale-105 flex items-center gap-2">
+                    <Button onClick={() => { router.push('/home') }} size="lg" className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground rounded-full text-lg px-8 py-6 font-semibold shadow-xl transition-all hover:scale-105 flex items-center gap-2">
                         Start Building Free <ArrowRight className="h-5 w-5" />
                     </Button>
-                    <Button onClick={() => { router.push('#showcase') }} variant="outline" size="lg" className="w-full sm:w-auto border-2 border-primary/10 bg-white/50 dark:bg-black/50 backdrop-blur-sm text-foreground hover:bg-white/80 dark:hover:bg-black/80 rounded-full text-lg px-8 py-6 font-semibold shadow-lg transition-all hover:scale-105">
+                    <Button onClick={() => { router.push('#showcase') }} variant="outline" size="lg" className="w-full sm:w-auto border border-border bg-card/80 dark:bg-secondary text-foreground hover:bg-card dark:hover:bg-secondary/80 rounded-full text-lg px-8 py-6 font-semibold shadow-lg transition-all hover:scale-105">
                         Explore Project Showcase
                     </Button>
                 </div>

@@ -131,12 +131,12 @@ export function ContributionGraph() {
             case 2: return "bg-primary/40 hover:bg-primary/50"
             case 3: return "bg-primary/70 hover:bg-primary/80"
             case 4: return "bg-primary hover:bg-primary/90"
-            default: return "bg-secondary/50 hover:bg-secondary/80"
+            default: return "bg-secondary border border-border/40 hover:bg-secondary/80"
         }
     }
 
     return (
-        <Card className="h-full bg-card/50 backdrop-blur-sm border-border">
+        <Card className="h-full bg-card border-border shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-6">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
                     <CalendarDays className="h-5 w-5 text-muted-foreground" />
@@ -147,7 +147,7 @@ export function ContributionGraph() {
                     <div className="flex items-center gap-2 text-xs text-muted-foreground mr-4 hidden md:flex">
                         <span>Less</span>
                         <div className="flex gap-1.5">
-                            <div className="w-3.5 h-3.5 rounded-[3px] bg-secondary/50" />
+                            <div className="w-3.5 h-3.5 rounded-[3px] bg-secondary border border-border/40" />
                             <div className="w-3.5 h-3.5 rounded-[3px] bg-primary/20" />
                             <div className="w-3.5 h-3.5 rounded-[3px] bg-primary/40" />
                             <div className="w-3.5 h-3.5 rounded-[3px] bg-primary/70" />
@@ -156,7 +156,7 @@ export function ContributionGraph() {
                         <span>More</span>
                     </div>
                     <Select value={selectedYear} onValueChange={setSelectedYear}>
-                        <SelectTrigger className="w-[100px] h-8 text-xs bg-secondary border-0">
+                        <SelectTrigger className="w-[100px] h-8 text-xs bg-secondary border border-border">
                             <SelectValue placeholder="Year" />
                         </SelectTrigger>
                         <SelectContent>

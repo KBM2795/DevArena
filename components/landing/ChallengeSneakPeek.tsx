@@ -45,9 +45,9 @@ export function ChallengeSneakPeek() {
                     />
                 </div>
 
-                <div className="bg-[#1A1A1A] rounded-[48px] p-8 md:p-16 text-white overflow-hidden relative">
+                <div className="bg-card border border-border shadow-xl rounded-[48px] p-8 md:p-16 text-foreground overflow-hidden relative">
                     {/* Background Gradients/Accents */}
-                    <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+                    <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
 
                     {/* Decorative Clay Element */}
                     <div className="absolute top-10 right-10 w-24 h-24 md:w-40 md:h-40 z-10 animate-pulse pointer-events-none opacity-80 hidden lg:block">
@@ -56,7 +56,7 @@ export function ChallengeSneakPeek() {
                             alt="Clay Toy Shape"
                             width={500}
                             height={500}
-                            className="object-contain w-full h-full drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]"
+                            className="object-contain w-full h-full drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]"
                         />
                     </div>
 
@@ -65,13 +65,13 @@ export function ChallengeSneakPeek() {
                             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 leading-[1.1]">
                                 Explore Projects & Challenges
                             </h2>
-                            <p className="text-white/60 text-lg md:text-xl leading-relaxed">
+                            <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
                                 Discover open-source community showcases and tackle practical development challenges with automated evaluation.
                             </p>
                         </div>
                         <Button
                             variant="ghost"
-                            className="text-white hover:text-white hover:bg-white/10 rounded-full px-6 py-6 text-base group"
+                            className="text-foreground hover:text-foreground hover:bg-secondary rounded-full px-6 py-6 text-base group"
                         >
                             View All Challenges <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                         </Button>
@@ -81,7 +81,7 @@ export function ChallengeSneakPeek() {
                         {challenges.map((challenge, index) => (
                             <div
                                 key={index}
-                                className="group bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-6 md:p-8 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1"
+                                className="group bg-secondary/50 border border-border/80 rounded-3xl p-6 md:p-8 hover:bg-secondary/80 hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 shadow-sm"
                             >
                                 <div className="flex justify-between items-start mb-8">
                                     <div className={`p-4 rounded-2xl ${challenge.bgColor}`}>
@@ -89,27 +89,27 @@ export function ChallengeSneakPeek() {
                                     </div>
                                     <Badge
                                         variant="outline"
-                                        className="bg-transparent border-white/20 text-white/80 hover:bg-white/5"
+                                        className="bg-transparent border-border text-muted-foreground hover:bg-secondary"
                                     >
                                         {challenge.difficulty}
                                     </Badge>
                                 </div>
 
                                 <div className="space-y-4 mb-8">
-                                    <h3 className="text-2xl font-bold leading-tight group-hover:text-[#F3E8FF] transition-colors">
+                                    <h3 className="text-2xl font-bold leading-tight group-hover:text-primary transition-colors text-foreground">
                                         {challenge.title}
                                     </h3>
                                     <div className="flex flex-wrap gap-2">
-                                        <Badge variant="secondary" className="bg-white/10 text-white hover:bg-white/20 border-0">
+                                        <Badge variant="secondary" className="bg-background/60 text-foreground border border-border/40">
                                             {challenge.type}
                                         </Badge>
-                                        <Badge variant="secondary" className="bg-white/10 text-white hover:bg-white/20 border-0">
+                                        <Badge variant="secondary" className="bg-background/60 text-foreground border border-border/40">
                                             {challenge.tech}
                                         </Badge>
                                     </div>
                                 </div>
 
-                                <Button className="w-full bg-white text-black hover:bg-white/90 rounded-xl h-12 font-semibold text-base">
+                                <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl h-12 font-semibold text-base">
                                     Start Challenge
                                 </Button>
                             </div>

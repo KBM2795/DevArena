@@ -99,7 +99,7 @@ export function LeaderboardPreview() {
                 {leaders.map((user) => (
                     <div
                         key={user.user_id}
-                        className="group relative flex items-center gap-4 bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl p-4 overflow-hidden hover:border-primary/50 transition-all duration-300"
+                        className="group relative flex items-center gap-4 bg-card border border-border rounded-2xl p-4 overflow-hidden shadow-sm hover:border-primary/50 hover:bg-card/90 transition-all duration-300"
                     >
                         {/* Large Rank Number */}
                         <div className="relative shrink-0 flex items-center justify-center w-16">

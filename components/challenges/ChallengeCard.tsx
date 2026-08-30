@@ -48,18 +48,18 @@ export function ChallengeCard({
 
     if (viewMode === "list") {
         return (
-            <Card className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 bg-card border border-border rounded-3xl p-4 hover:bg-accent/50 transition-all duration-300 group relative overflow-hidden text-left">
+            <Card className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 bg-card border border-border rounded-3xl p-4 hover:border-primary/40 hover:bg-card/90 transition-all duration-300 group relative overflow-hidden text-left shadow-sm">
                 {/* ID Watermark */}
-                <div className="absolute -right-4 -bottom-4 text-[80px] sm:text-[120px] font-black text-foreground/[0.02] select-none pointer-events-none">
+                <div className="absolute -right-4 -bottom-4 text-[80px] sm:text-[120px] font-black text-foreground/[0.03] select-none pointer-events-none">
                     #{id}
                 </div>
 
                 {/* Icon Box */}
-                <div className="h-16 w-16 rounded-2xl bg-background dark:bg-white flex items-center justify-center shadow-sm shrink-0 relative z-10 hidden sm:flex border border-border">
+                <div className="h-16 w-16 rounded-2xl bg-secondary flex items-center justify-center shadow-sm shrink-0 relative z-10 hidden sm:flex border border-border">
                     {getIcon()}
                 </div>
                 {/* Mobile Icon Box */}
-                <div className="h-12 w-12 rounded-xl bg-background dark:bg-white flex sm:hidden items-center justify-center shadow-sm shrink-0 relative z-10 mb-2 border border-border">
+                <div className="h-12 w-12 rounded-xl bg-secondary flex sm:hidden items-center justify-center shadow-sm shrink-0 relative z-10 mb-2 border border-border">
                     {getIcon()}
                 </div>
 
@@ -75,20 +75,20 @@ export function ChallengeCard({
                         <h3 className="text-lg font-bold text-foreground leading-tight truncate">
                             {title}
                         </h3>
-                        <Badge variant="outline" className="rounded-full px-2 py-0.5 text-[10px] font-normal text-muted-foreground border-border bg-muted/50 shrink-0 hidden sm:inline-flex">
+                        <Badge variant="outline" className="rounded-full px-2 py-0.5 text-[10px] font-normal text-muted-foreground border-border bg-secondary shrink-0 hidden sm:inline-flex">
                             {difficultyLabel[difficulty]}
                         </Badge>
                     </div>
                     {/* Mobile Badge */}
                     <div className="flex sm:hidden mb-2">
-                        <Badge variant="outline" className="rounded-full px-2 py-0.5 text-[10px] font-normal text-muted-foreground border-border bg-muted/50 shrink-0">
+                        <Badge variant="outline" className="rounded-full px-2 py-0.5 text-[10px] font-normal text-muted-foreground border-border bg-secondary shrink-0">
                             {difficultyLabel[difficulty]}
                         </Badge>
                     </div>
 
                     <div className="flex flex-wrap gap-2">
                         {tags.map(tag => (
-                            <Badge key={tag} variant="secondary" className="rounded-full bg-muted text-muted-foreground hover:bg-muted/80 border-0 font-normal px-2 py-0.5 text-xs">
+                            <Badge key={tag} variant="secondary" className="rounded-full bg-secondary text-muted-foreground hover:bg-secondary/80 border border-border/50 font-normal px-2 py-0.5 text-xs">
                                 {tag}
                             </Badge>
                         ))}
@@ -105,14 +105,14 @@ export function ChallengeCard({
     }
 
     return (
-        <Card className="flex flex-col h-full bg-card border border-border rounded-3xl p-6 hover:bg-accent/50 transition-all duration-300 group relative">
+        <Card className="flex flex-col h-full bg-card border border-border rounded-3xl p-6 hover:border-primary/40 hover:bg-card/90 transition-all duration-300 group relative shadow-sm">
             {/* ID Watermark for Grid */}
             <div className="absolute top-4 right-6 text-md font-mono text-foreground/30">
                 #{id}
             </div>
 
             <div className="flex justify-between items-start mb-6">
-                <div className="h-14 w-14 rounded-2xl bg-background dark:bg-white flex items-center justify-center shadow-sm border border-border">
+                <div className="h-14 w-14 rounded-2xl bg-secondary flex items-center justify-center shadow-sm border border-border">
                     {getIcon()}
                 </div>
                 {isSolved && (
@@ -124,7 +124,7 @@ export function ChallengeCard({
 
             <div className="mb-6 flex-1">
                 <div className="flex items-center gap-2 mb-2">
-                    <Badge variant="outline" className="rounded-full px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground border-border bg-muted/50">
+                    <Badge variant="outline" className="rounded-full px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground border-border bg-secondary">
                         {difficultyLabel[difficulty]}
                     </Badge>
                     {isTopicOnly ? (
@@ -144,19 +144,19 @@ export function ChallengeCard({
                 </h3>
                 <div className="flex flex-wrap gap-1.5 mt-3">
                     {tags.slice(0, 3).map(tag => (
-                        <span key={tag} className="text-[10px] text-muted-foreground bg-muted px-2 py-1 rounded-md">
+                        <span key={tag} className="text-[10px] text-muted-foreground bg-secondary border border-border/40 px-2 py-1 rounded-md">
                             {tag}
                         </span>
                     ))}
                     {tags.length > 3 && (
-                        <span className="text-[10px] text-muted-foreground bg-muted px-2 py-1 rounded-md">+{tags.length - 3}</span>
+                        <span className="text-[10px] text-muted-foreground bg-secondary border border-border/40 px-2 py-1 rounded-md">+{tags.length - 3}</span>
                     )}
                 </div>
             </div>
 
             <div className="mt-auto">
                 <Link href={`/challenges/${id}`} className="block w-full">
-                    <Button className="w-full bg-muted hover:bg-primary hover:text-primary-foreground text-foreground border border-border rounded-xl h-12 font-bold transition-all group-hover:shadow-lg">
+                    <Button className="w-full bg-secondary hover:bg-primary hover:text-primary-foreground text-foreground border border-border rounded-xl h-12 font-bold transition-all group-hover:shadow-lg">
                         {isSolved ? "Solve Again" : isTopicOnly ? "Explore Topic" : "Start Challenge"}
                     </Button>
                 </Link>

@@ -47,10 +47,7 @@ const BentoCard = ({
     key={name}
     className={cn(
       "group relative col-span-3 flex flex-col justify-between overflow-hidden rounded-xl",
-      // Light styles
-      "bg-card shadow-sm border border-border",
-      // Dark styles
-      "dark:bg-muted/10 dark:border-white/10",
+      "bg-card shadow-sm border border-border hover:border-primary/40 hover:bg-card/90 transition-all",
       className
     )}
     {...props}

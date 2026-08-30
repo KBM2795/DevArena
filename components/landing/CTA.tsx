@@ -6,7 +6,7 @@ export function CTA() {
     return (
         <section className="py-24 px-4 md:px-8 relative">
             <div className="container mx-auto max-w-7xl relative">
-                <div className="bg-muted/30 dark:bg-muted/10 rounded-[48px] p-8 md:p-20 text-center relative overflow-hidden flex flex-col items-center justify-center min-h-[500px]">
+                <div className="bg-card border border-border shadow-xl rounded-[48px] p-8 md:p-20 text-center relative overflow-hidden flex flex-col items-center justify-center min-h-[500px]">
                     {/* Decorative Clay Element - Bottom Left as requested */}
                     <div className="absolute bottom-[-90px] right-[-5px] md:bottom-[-140px] md:right-[-20px] w-96 h-96 md:w-[600px] md:h-[600px] z-10 pointer-events-none opacity-100 block">
                         <Image
@@ -41,10 +41,10 @@ export function CTA() {
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
-                            <Button size="lg" className="h-12 px-8 rounded-full bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 font-semibold text-lg transition-all hover:scale-105">
+                            <Button size="lg" className="h-12 px-8 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-lg transition-all hover:scale-105">
                                 Start Building Now
                             </Button>
-                            <Button variant="outline" size="lg" className="h-12 px-8 rounded-full border-border bg-background text-foreground hover:bg-muted font-semibold text-lg transition-all hover:scale-105">
+                            <Button variant="outline" size="lg" className="h-12 px-8 rounded-full border-border bg-secondary text-foreground hover:bg-secondary/80 font-semibold text-lg transition-all hover:scale-105">
                                 Explore Showcase <ArrowRight className="ml-2 h-5 w-5" />
                             </Button>
                         </div>

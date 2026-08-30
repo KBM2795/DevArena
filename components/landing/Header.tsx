@@ -70,7 +70,7 @@ export function Header() {
 
 
           <Button
-            className="rounded-full bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 shadow-lg px-6 hidden sm:inline-flex"
+            className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg px-6 hidden sm:inline-flex"
             onClick={() => {
               router.push('/sign-up')
             }}
@@ -87,29 +87,29 @@ export function Header() {
 
       {/* Mobile Menu Overlay */}
       {isMenuOpen && (
-        <div className="md:hidden absolute top-20 left-0 w-full bg-background border-b border-border shadow-xl p-4 flex flex-col gap-4 animate-in slide-in-from-top-5 duration-200">
+        <div className="md:hidden absolute top-20 left-0 w-full bg-card border-b border-border shadow-xl p-4 flex flex-col gap-4 animate-in slide-in-from-top-5 duration-200">
           <nav className="flex flex-col gap-4 text-base font-medium text-muted-foreground">
-            <Link href="#showcase" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
+            <Link href="#showcase" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-secondary" onClick={closeMenu}>
               Showcase
             </Link>
-            <Link href="#challenges" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
+            <Link href="#challenges" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-secondary" onClick={closeMenu}>
               Challenges
             </Link>
-            <Link href="#why-devarena" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
+            <Link href="#why-devarena" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-secondary" onClick={closeMenu}>
               Why DevArena?
             </Link>
-            <Link href="#how-it-works" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
+            <Link href="#how-it-works" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-secondary" onClick={closeMenu}>
               How It Works
             </Link>
           </nav>
           <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-border">
-            <Link href="/login" className="text-center text-sm font-medium text-muted-foreground hover:text-foreground p-2 rounded-lg hover:bg-muted" onClick={closeMenu}>
+            <Link href="/login" className="text-center text-sm font-medium text-muted-foreground hover:text-foreground p-2 rounded-lg hover:bg-secondary" onClick={closeMenu}>
               Log in
             </Link>
             <div className="flex justify-center py-2">
               <ModeToggle />
             </div>
-            <Button className="w-full rounded-full bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 shadow-lg" onClick={closeMenu}>Get Started</Button>
+            <Button className="w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg" onClick={closeMenu}>Get Started</Button>
           </div>
         </div>
       )}

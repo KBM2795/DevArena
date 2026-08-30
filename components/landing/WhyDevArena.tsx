@@ -6,7 +6,7 @@ export function WhyDevArena() {
             
 
             <div className="container mx-auto max-w-7xl relative z-10">
-                <div className="bg-muted/30 dark:bg-muted/10 rounded-[48px] p-8 md:p-12 lg:p-20 overflow-hidden relative">
+                <div className="bg-card border border-border shadow-lg rounded-[48px] p-8 md:p-12 lg:p-20 overflow-hidden relative">
                     <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
                         {/* Left Column: Text & Features (Narrower) */}
                         <div className="lg:col-span-5 space-y-12">
@@ -22,8 +22,8 @@ export function WhyDevArena() {
 
                             <div className="space-y-4">
                                 {/* Feature 1 */}
-                                <div className="group bg-card text-card-foreground p-3.5 rounded-2xl shadow-sm border border-border flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
-                                    <div className="flex-none w-10 h-10 rounded-xl bg-[#FFF0E6] dark:bg-orange-900/20 flex items-center justify-center relative shadow-inner">
+                                <div className="group bg-secondary/60 dark:bg-secondary/70 text-card-foreground p-3.5 rounded-2xl shadow-sm border border-border/80 flex items-center gap-4 transition-all hover:border-primary/40 hover:bg-secondary/90 hover:shadow-md hover:scale-[1.02] duration-300">
+                                    <div className="flex-none w-10 h-10 rounded-xl bg-[#FFF0E6] dark:bg-orange-500/15 dark:border dark:border-orange-500/30 flex items-center justify-center relative shadow-inner">
                                         <div className="w-5 h-5 relative">
                                             <Image
                                                 src="/assets/clay/codingBracket.png"
@@ -37,8 +37,8 @@ export function WhyDevArena() {
                                 </div>
 
                                 {/* Feature 2 */}
-                                <div className="group bg-card text-card-foreground p-3.5 rounded-2xl shadow-sm border border-border flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
-                                    <div className="flex-none w-10 h-10 rounded-xl bg-[#E6F4FF] dark:bg-blue-900/20 flex items-center justify-center relative shadow-inner">
+                                <div className="group bg-secondary/60 dark:bg-secondary/70 text-card-foreground p-3.5 rounded-2xl shadow-sm border border-border/80 flex items-center gap-4 transition-all hover:border-primary/40 hover:bg-secondary/90 hover:shadow-md hover:scale-[1.02] duration-300">
+                                    <div className="flex-none w-10 h-10 rounded-xl bg-[#E6F4FF] dark:bg-blue-500/15 dark:border dark:border-blue-500/30 flex items-center justify-center relative shadow-inner">
                                         <div className="w-5 h-5 relative">
                                             <Image
                                                 src="/assets/clay/aim.png"
@@ -52,8 +52,8 @@ export function WhyDevArena() {
                                 </div>
 
                                 {/* Feature 3 */}
-                                <div className="group bg-card text-card-foreground p-3.5 rounded-2xl shadow-sm border border-border flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.02] duration-300">
-                                    <div className="flex-none w-10 h-10 rounded-xl bg-[#F3E8FF] dark:bg-purple-900/20 flex items-center justify-center relative shadow-inner">
+                                <div className="group bg-secondary/60 dark:bg-secondary/70 text-card-foreground p-3.5 rounded-2xl shadow-sm border border-border/80 flex items-center gap-4 transition-all hover:border-primary/40 hover:bg-secondary/90 hover:shadow-md hover:scale-[1.02] duration-300">
+                                    <div className="flex-none w-10 h-10 rounded-xl bg-[#F3E8FF] dark:bg-purple-500/15 dark:border dark:border-purple-500/30 flex items-center justify-center relative shadow-inner">
                                         <div className="w-5 h-5 relative">
                                             <Image
                                                 src="/assets/clay/rocket.png"

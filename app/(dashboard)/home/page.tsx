@@ -133,7 +133,7 @@ const HomePage = () => {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-12 bg-card/30 rounded-2xl border border-border/50">
+              <div className="text-center py-12 bg-card rounded-2xl border border-border shadow-sm">
                 <Sparkles className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
                 <p className="text-muted-foreground">
                   Complete your onboarding to get personalized challenge recommendations!

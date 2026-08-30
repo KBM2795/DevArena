@@ -158,12 +158,12 @@ export function ChallengeFilters({
     return (
         <div className="space-y-4">
             {/* Top Row: Search and Secondary Filters */}
-            <div className="flex flex-col md:flex-row gap-4 items-center bg-card/30 p-4 rounded-2xl border border-border/50 backdrop-blur-sm shadow-sm transition-all hover:shadow-md">
+            <div className="flex flex-col md:flex-row gap-4 items-center bg-card p-4 rounded-2xl border border-border shadow-sm transition-all hover:shadow-md">
                 <div className="relative flex-1 w-full">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                         placeholder="Search challenges by title or tag..."
-                        className="pl-10 bg-background/50 border-input/50 focus:bg-background transition-all"
+                        className="pl-10 bg-secondary/50 border-input focus:bg-secondary transition-all"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                     />
@@ -179,7 +179,7 @@ export function ChallengeFilters({
 
                 <div className="flex gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 no-scrollbar">
                     <Select value={selectedDifficulty} onValueChange={setSelectedDifficulty}>
-                        <SelectTrigger className="w-[130px] bg-background/50 border-input/50 hover:bg-background/80 transition-colors">
+                        <SelectTrigger className="w-[130px] bg-secondary/50 border-input hover:bg-secondary transition-colors">
                             <SelectValue placeholder="Difficulty" />
                         </SelectTrigger>
                         <SelectContent>
@@ -191,7 +191,7 @@ export function ChallengeFilters({
                     </Select>
 
                     <Select value={selectedStatus} onValueChange={setSelectedStatus}>
-                        <SelectTrigger className="w-[130px] bg-background/50 border-input/50 hover:bg-background/80 transition-colors">
+                        <SelectTrigger className="w-[130px] bg-secondary/50 border-input hover:bg-secondary transition-colors">
                             <SelectValue placeholder="Status" />
                         </SelectTrigger>
                         <SelectContent>
@@ -206,7 +206,7 @@ export function ChallengeFilters({
                             variant="outline"
                             size="icon"
                             onClick={() => setOpen(true)}
-                            className="shrink-0 bg-background/50 border-input/50 relative hover:bg-background/80 transition-colors"
+                            className="shrink-0 bg-secondary/50 border-input relative hover:bg-secondary transition-colors"
                         >
                             <Filter className="h-4 w-4" />
                             {selectedType.length > 0 && !selectedType.includes("all") && (
@@ -343,7 +343,7 @@ export function ChallengeFilters({
 
                     <div className="h-8 w-px bg-border/50 mx-1" />
 
-                    <div className="flex bg-background/50 rounded-lg border border-input/50 p-1 gap-1">
+                    <div className="flex bg-secondary/60 rounded-lg border border-input p-1 gap-1">
                         <Button
                             variant="ghost"
                             size="icon"
@@ -375,10 +375,10 @@ export function ChallengeFilters({
                             key={type.id}
                             onClick={() => toggleSelection(type.id)}
                             className={cn(
-                                "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap border",
+                                "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap border shadow-sm",
                                 isActive
                                     ? "bg-primary text-primary-foreground border-primary shadow-md ring-2 ring-primary/20"
-                                    : "bg-card/50 text-muted-foreground border-border/50 hover:bg-card hover:text-foreground hover:border-border hover:shadow-sm"
+                                    : "bg-card text-muted-foreground border-border hover:bg-card/90 hover:text-foreground hover:border-primary/40"
                             )}
                         >
                             <type.icon className={cn("h-4 w-4", isActive ? "text-primary-foreground" : "text-muted-foreground")} />

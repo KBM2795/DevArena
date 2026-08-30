@@ -53,9 +53,9 @@ export function AIChatSidebar({ children }: { children: React.ReactNode }) {
             <SheetTrigger asChild>
                 {children}
             </SheetTrigger>
-            <SheetContent className="w-full sm:w-[540px] flex flex-col bg-background/80 backdrop-blur-xl border-l-0 sm:border-l border-white/10 p-0 shadow-2xl h-[100dvh]">
+            <SheetContent className="w-full sm:w-[540px] flex flex-col bg-card border-l-0 sm:border-l border-border p-0 shadow-2xl h-[100dvh]">
                 {/* Header */}
-                <SheetHeader className="p-4 sm:p-6 border-b border-white/10 bg-black/5 shrink-0">
+                <SheetHeader className="p-4 sm:p-6 border-b border-border bg-secondary/30 shrink-0">
                     <SheetTitle className="flex items-center gap-3">
                         <div className="relative h-10 w-10 rounded-xl bg-primary/20 flex items-center justify-center border border-primary/20 shadow-[0_0_15px_rgba(var(--primary),0.3)]">
                             <Bot className="h-6 w-6 text-primary" />
@@ -84,7 +84,7 @@ export function AIChatSidebar({ children }: { children: React.ReactNode }) {
                             {/* Avatar */}
                             <div className={`shrink-0 h-8 w-8 rounded-lg flex items-center justify-center border ${msg.role === 'assistant'
                                 ? 'bg-primary/10 border-primary/20 text-primary'
-                                : 'bg-muted border-white/10 text-muted-foreground'
+                                : 'bg-secondary border-border text-muted-foreground'
                                 }`}>
                                 {msg.role === 'assistant' ? <Bot className="h-5 w-5" /> : <User className="h-5 w-5" />}
                             </div>
@@ -93,10 +93,10 @@ export function AIChatSidebar({ children }: { children: React.ReactNode }) {
                             <div className={`flex flex-col max-w-[85%] space-y-1 ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
                                 <div className={`px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm ${msg.role === 'user'
                                     ? 'bg-primary text-primary-foreground rounded-tr-sm'
-                                    : 'bg-card border border-white/5 text-foreground rounded-tl-sm'
+                                    : 'bg-secondary/70 border border-border text-foreground rounded-tl-sm'
                                     }`}>
                                     {msg.role === 'assistant' ? (
-                                        <div className="prose prose-sm dark:prose-invert max-w-none prose-p:my-1 prose-pre:my-2 prose-ul:my-1 prose-ol:my-1 prose-headings:my-2 prose-code:text-primary prose-code:bg-primary/10 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-code:text-xs prose-pre:bg-muted prose-pre:border prose-pre:border-white/5 prose-pre:rounded-lg">
+                                        <div className="prose prose-sm dark:prose-invert max-w-none prose-p:my-1 prose-pre:my-2 prose-ul:my-1 prose-ol:my-1 prose-headings:my-2 prose-code:text-primary prose-code:bg-primary/10 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-code:text-xs prose-pre:bg-card prose-pre:border prose-pre:border-border prose-pre:rounded-lg">
                                             <ReactMarkdown>
                                                 {getMessageText(msg)}
                                             </ReactMarkdown>
@@ -119,7 +119,7 @@ export function AIChatSidebar({ children }: { children: React.ReactNode }) {
                                 <Bot className="h-5 w-5" />
                             </div>
                             <div className="flex flex-col max-w-[85%] space-y-1 items-start">
-                                <div className="px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm bg-card border border-white/5 text-foreground rounded-tl-sm">
+                                <div className="px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm bg-secondary/70 border border-border text-foreground rounded-tl-sm">
                                     <div className="flex items-center gap-2 text-muted-foreground">
                                         <Loader2 className="h-4 w-4 animate-spin" />
                                         <span className="text-xs">Thinking...</span>
@@ -154,8 +154,8 @@ export function AIChatSidebar({ children }: { children: React.ReactNode }) {
                 </div>
 
                 {/* Input Area */}
-                <div className="p-3 sm:p-4 bg-background/50 border-t border-white/10 backdrop-blur-sm shrink-0">
-                    <div className="relative flex items-end gap-2 bg-muted/30 p-2 rounded-xl border border-white/5 focus-within:border-primary/50 focus-within:ring-1 focus-within:ring-primary/20 transition-all">
+                <div className="p-3 sm:p-4 bg-card border-t border-border shrink-0">
+                    <div className="relative flex items-end gap-2 bg-secondary/60 p-2 rounded-xl border border-border focus-within:border-primary/50 focus-within:ring-1 focus-within:ring-primary/20 transition-all">
                         <Input
                             placeholder="Ask about code..."
                             value={input}

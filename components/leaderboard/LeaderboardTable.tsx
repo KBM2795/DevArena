@@ -26,7 +26,7 @@ export function LeaderboardTable({ users }: { users: LeaderboardEntry[] }) {
                     {users.map((user) => (
                         <div
                             key={user.rank}
-                            className="group relative flex items-center gap-4 bg-card/40 backdrop-blur-md border border-white/5 rounded-2xl p-4 overflow-hidden hover:bg-card/60 hover:border-primary/20 transition-all duration-300"
+                            className="group relative flex items-center gap-4 bg-card border border-border rounded-2xl p-4 overflow-hidden shadow-sm hover:bg-card/90 hover:border-primary/40 transition-all duration-300"
                         >
                             {/* Large Rank Number */}
                             <div className="relative shrink-0 flex items-center justify-center w-16 md:w-20">
@@ -41,7 +41,7 @@ export function LeaderboardTable({ users }: { users: LeaderboardEntry[] }) {
                             </div>
 
                             {/* Avatar */}
-                            <div className="shrink-0 relative h-14 w-14 md:h-16 md:w-16 rounded-xl overflow-hidden shadow-lg group-hover:scale-105 transition-transform border border-white/10">
+                            <div className="shrink-0 relative h-14 w-14 md:h-16 md:w-16 rounded-xl overflow-hidden shadow-lg group-hover:scale-105 transition-transform border border-border">
                                 <Avatar className="h-full w-full rounded-none">
                                     <AvatarImage src={user.avatar_url} className="object-cover" />
                                     <AvatarFallback className="rounded-none bg-muted">

@@ -100,60 +100,65 @@
 }
 
 .dark {
-  --background: oklch(0.05 0 0);
-  /* Near Black #0d0d0d */
+  --background: oklch(0.04 0 0);
+  /* Pitch Black #0a0a0a */
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.12 0 0);
-  /* Dark Gray #1e1e1e (approx) matching card bg */
+  --card: oklch(0.16 0.005 260);
+  /* Elevated visible card surface #17171b */
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.12 0 0);
+  --popover: oklch(0.17 0.006 260);
+  /* Elevated popovers and dropdowns #1a1a20 */
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.985 0 0);
-  /* White in Dark Mode (like SneakPeek buttons) */
-  --primary-foreground: oklch(0.1 0 0);
+  /* White in Dark Mode */
+  --primary-foreground: oklch(0.08 0 0);
   /* Black text */
-  --secondary: oklch(0.18 0 0);
+  --secondary: oklch(0.22 0.008 260);
+  /* Clearly viewable secondary/badges #26262e */
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.18 0 0);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.18 0 0);
+  --muted: oklch(0.20 0.006 260);
+  /* Subdued component areas #202026 */
+  --muted-foreground: oklch(0.70 0.005 260);
+  --accent: oklch(0.23 0.008 260);
+  /* Hover state #282832 */
   --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.3 0.15 25);
-  --border: oklch(0.2 0 0);
-  --input: oklch(0.2 0 0);
-  --ring: oklch(0.985 0 0);
+  --destructive: oklch(0.55 0.22 25);
+  --border: oklch(0.27 0.006 260);
+  /* Visible crisp border #363640 */
+  --input: oklch(0.27 0.006 260);
+  --ring: oklch(0.75 0 0);
   --chart-1: oklch(0.985 0 0);
   --chart-2: oklch(0.85 0 0);
   --chart-3: oklch(0.7 0 0);
   --chart-4: oklch(0.5 0 0);
   --chart-5: oklch(0.3 0 0);
-  --sidebar: oklch(0.1 0 0);
+  --sidebar: oklch(0.13 0.005 260);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.65 0.18 50);
   --sidebar-primary-foreground: oklch(0.1 0 0);
-  --sidebar-accent: oklch(0.2 0 0);
+  --sidebar-accent: oklch(0.20 0.006 260);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.2 0 0);
+  --sidebar-border: oklch(0.25 0.006 260);
   --sidebar-ring: oklch(0.985 0 0);
 
   /* Clerk Dark Theme Variables */
-  --clerk-color-primary: #E5E5E5;
-  --clerk-color-primary-foreground: #171717;
+  --clerk-color-primary: #FFFFFF;
+  --clerk-color-primary-foreground: #0A0A0A;
   --clerk-color-danger: #FF6467;
   --clerk-color-success: #22C543;
   --clerk-color-warning: #F36B16;
   --clerk-color-neutral: #FAFAFA;
   --clerk-color-foreground: #FAFAFA;
   --clerk-color-muted-foreground: #A1A1A1;
-  --clerk-color-background: #171717;
-  --clerk-color-input: #FFFFFF;
+  --clerk-color-background: #17171B;
+  --clerk-color-input: #26262E;
   --clerk-color-input-foreground: #FAFAFA;
-  --clerk-color-ring: #737373;
+  --clerk-color-ring: #8E8E93;
   --clerk-color-shimmer: #FFFFFF;
   --clerk-color-modal-backdrop: #000000;
   --clerk-border-radius: 0.5rem;
   --clerk-spacing: 1rem;
-  --clerk-color-muted: #262626;
+  --clerk-color-muted: #202026;
 }
 
 @layer base {

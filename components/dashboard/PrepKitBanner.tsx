@@ -9,7 +9,7 @@ export function PrepKitBanner() {
     const router = useRouter()
 
     return (
-        <div className="group relative bg-background/50 backdrop-blur-sm border border-border rounded-3xl p-8 hover:bg-accent/50 transition-all duration-300 overflow-hidden shadow-sm">
+        <div className="group relative bg-card border border-border rounded-3xl p-8 hover:border-primary/40 hover:bg-card/90 transition-all duration-300 overflow-hidden shadow-sm">
             {/* Background decoration */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
 
