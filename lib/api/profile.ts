@@ -14,6 +14,8 @@ export interface UserProfile {
     total_score: number;
     rank: number;
     challenges_completed: number;
+    followers_count: number;
+    following_count: number;
     technologies: string[];
 }
 

@@ -22,6 +22,7 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { toast } from "sonner"
+import { ProjectModal, ProjectModalSubmission } from "@/components/showcase/ProjectModal"
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"
 const ITEMS_PER_SCROLL = 6
@@ -221,6 +222,7 @@ export default function AllMyProjectsPage() {
     const [editError, setEditError] = useState("")
     const [editUploadMode, setEditUploadMode] = useState<"link" | "file">("link")
     const [editVideoFile, setEditVideoFile] = useState<File | null>(null)
+    const [selectedProject, setSelectedProject] = useState<ProjectModalSubmission | null>(null)
 
     const fetchAllShowcases = useCallback(async () => {
         setLoading(true)
@@ -686,7 +688,8 @@ export default function AllMyProjectsPage() {
                             return (
                                 <div
                                     key={sub.id}
-                                    className="group flex flex-col sm:flex-row gap-4 sm:gap-6 p-3.5 sm:p-4 rounded-3xl bg-card border border-border shadow-sm hover:shadow-md hover:border-primary/40 hover:bg-card/90 transition-all duration-200"
+                                    onClick={() => setSelectedProject(sub)}
+                                    className="group flex flex-col sm:flex-row gap-4 sm:gap-6 p-3.5 sm:p-4 rounded-3xl bg-card border border-border shadow-sm hover:shadow-md hover:border-primary/40 hover:bg-card/90 transition-all duration-200 cursor-pointer"
                                 >
                                     {/* Left 16:9 Thumbnail (YouTube style) */}
                                     <div className="w-full sm:w-[280px] md:w-[340px] lg:w-[360px] aspect-video shrink-0 rounded-2xl overflow-hidden">
@@ -706,7 +709,10 @@ export default function AllMyProjectsPage() {
                                                     <Button
                                                         variant="ghost"
                                                         size="sm"
-                                                        onClick={() => openEditDialog(sub)}
+                                                        onClick={(e) => {
+                                                            e.stopPropagation()
+                                                            openEditDialog(sub)
+                                                        }}
                                                         className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-primary hover:bg-primary/10 gap-1.5 font-semibold"
                                                     >
                                                         <Edit3 className="h-3.5 w-3.5" />
@@ -715,7 +721,10 @@ export default function AllMyProjectsPage() {
                                                     <Button
                                                         variant="ghost"
                                                         size="sm"
-                                                        onClick={() => handleDeleteProject(sub.id)}
+                                                        onClick={(e) => {
+                                                            e.stopPropagation()
+                                                            handleDeleteProject(sub.id)
+                                                        }}
                                                         className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-red-500 hover:bg-red-500/10 gap-1.5 font-semibold"
                                                     >
                                                         <Trash2 className="h-3.5 w-3.5" />
@@ -1143,6 +1152,13 @@ export default function AllMyProjectsPage() {
                         </form>
                     </DialogContent>
                 </Dialog>
+
+                {/* Video / Project Modal */}
+                <ProjectModal
+                    sub={selectedProject}
+                    open={!!selectedProject}
+                    onClose={() => setSelectedProject(null)}
+                />
             </div>
         </div>
     )

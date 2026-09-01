@@ -12,7 +12,7 @@ import {
     Loader2, Heart, MessageSquare, ExternalLink, Play,
     Search, X, ChevronDown, Code2, Award, Github,
     CheckCircle2, SlidersHorizontal, Sparkles, Share2,
-    Video, Terminal, Layers, FolderGit2
+    Video, Terminal, Layers, FolderGit2, Users
 } from "lucide-react"
 import {
     DropdownMenu,
@@ -23,6 +23,9 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { ProjectComments } from "@/components/showcase/ProjectComments"
+import { UserSearchResult } from "@/components/showcase/UserSearchResult"
+import { FollowButton } from "@/components/social/FollowButton"
+import { searchUsers, getFollowingFeed, type FollowUser } from "@/lib/api/follows"
 import { toast } from "sonner"
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"
@@ -49,6 +52,7 @@ interface SubmissionDetail {
 
 interface ShowcaseGridProps {
     challengeId?: string
+    activeTab?: "explore" | "following"
 }
 
 // ─── Video URL utilities ────────────────────────────────────────────────────
@@ -87,7 +91,13 @@ function getEmbedUrl(url: string): string | null {
 }
 
 function isDirectVideo(url: string): boolean {
-    return /\.(mp4|webm|mov|avi)(\?|$)/i.test(url || "")
+    if (!url) return false
+    // Match common video extensions
+    if (/\.(mp4|webm|mov|m4v|m3u8|ogg|avi)(\?|#|$)/i.test(url)) return true
+    // Match CloudFront, S3, Supabase Storage, or any CDN/video paths
+    if (/(cloudfront\.net|s3[.-]|amazonaws\.com|storage\/v1\/object|\/video-demos\/)/i.test(url)) return true
+    if (/video/i.test(url)) return true
+    return false
 }
 
 function isRecent(dateStr: string): boolean {
@@ -172,7 +182,7 @@ function Thumbnail({ videoUrl, title, isNew }: { videoUrl: string; title: string
             ) : isDirectVideo(videoUrl) ? (
                 <video
                     ref={videoRef}
-                    src={videoUrl}
+                    src={`${videoUrl}#t=0.1`}
                     preload="metadata"
                     muted
                     playsInline
@@ -256,7 +266,8 @@ function VideoPlayer({ videoUrl }: { videoUrl: string }) {
         )
     }
 
-    if (isDirectVideo(videoUrl)) {
+    // For direct videos, S3, CloudFront CDN, or any hosted video URL
+    if (videoUrl) {
         return (
             <div className="w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl">
                 {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
@@ -385,19 +396,34 @@ function ProjectModal({
                         {/* Creator + Interaction Toolbar (YouTube style) */}
                         <div className="flex items-center justify-between gap-4 flex-wrap pb-2 border-b border-border">
                             <div className="flex items-center gap-3">
-                                <Avatar className="h-11 w-11 ring-2 ring-border">
-                                    <AvatarImage src={sub.avatar_url} />
-                                    <AvatarFallback className="text-sm font-bold bg-secondary">
-                                        {sub.display_name?.substring(0, 2).toUpperCase() || "U"}
-                                    </AvatarFallback>
-                                </Avatar>
-                                <div>
-                                    <p className="text-sm font-bold flex items-center gap-1.5">
-                                        {sub.display_name || sub.username || "Anonymous"}
-                                        <CheckCircle2 className="h-4 w-4 text-primary fill-primary/20" />
-                                    </p>
-                                    <p className="text-xs text-muted-foreground">@{sub.username || "creator"} · {timeAgo(sub.created_at)}</p>
-                                </div>
+                                <Link
+                                    href={`/users/${sub.username || sub.user_id}`}
+                                    onClick={() => onClose()}
+                                    className="flex items-center gap-3 group/creator hover:opacity-95 transition-opacity cursor-pointer"
+                                >
+                                    <Avatar className="h-11 w-11 ring-2 ring-border group-hover/creator:ring-primary/50 transition-all">
+                                        <AvatarImage src={sub.avatar_url} />
+                                        <AvatarFallback className="text-sm font-bold bg-secondary">
+                                            {sub.display_name?.substring(0, 2).toUpperCase() || "U"}
+                                        </AvatarFallback>
+                                    </Avatar>
+                                    <div>
+                                        <p className="text-sm font-bold flex items-center gap-1.5 group-hover/creator:text-primary transition-colors">
+                                            {sub.display_name || sub.username || "Anonymous"}
+                                            <CheckCircle2 className="h-4 w-4 text-primary fill-primary/20" />
+                                        </p>
+                                        <p className="text-xs text-muted-foreground">@{sub.username || "creator"} · {timeAgo(sub.created_at)}</p>
+                                    </div>
+                                </Link>
+
+                                {sub.user_id && (
+                                    <FollowButton
+                                        targetUserId={sub.user_id}
+                                        initialIsFollowing={false}
+                                        size="sm"
+                                        className="ml-2 rounded-full h-8"
+                                    />
+                                )}
                             </div>
 
                             {/* Action Buttons */}
@@ -522,19 +548,25 @@ function SubmissionRow({
                         )}
                     </div>
 
-                    {/* Channel / Creator Line (YouTube style) */}
-                    <div className="flex items-center gap-2.5 py-1">
-                        <Avatar className="h-6 w-6 ring-1 ring-border/80 shrink-0">
+                    {/* Channel / Creator Line (YouTube style) - Links directly to user profile */}
+                    <Link
+                        href={`/users/${sub.username || sub.user_id}`}
+                        onClick={(e) => {
+                            e.stopPropagation()
+                        }}
+                        className="inline-flex items-center gap-2.5 py-1 group/creator hover:opacity-90 transition-opacity w-fit z-10"
+                    >
+                        <Avatar className="h-6 w-6 ring-1 ring-border/80 shrink-0 group-hover/creator:ring-primary/40 transition-all">
                             <AvatarImage src={sub.avatar_url} />
                             <AvatarFallback className="text-[10px] font-bold bg-secondary">
                                 {sub.display_name?.substring(0, 2).toUpperCase() || "U"}
                             </AvatarFallback>
                         </Avatar>
-                        <span className="text-xs sm:text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors truncate flex items-center gap-1">
+                        <span className="text-xs sm:text-sm font-semibold text-muted-foreground group-hover/creator:text-primary transition-colors truncate flex items-center gap-1">
                             {sub.display_name || sub.username || "Anonymous"}
-                            <CheckCircle2 className="h-3.5 w-3.5 text-muted-foreground fill-muted-foreground/20 shrink-0" />
+                            <CheckCircle2 className="h-3.5 w-3.5 text-primary fill-primary/20 shrink-0" />
                         </span>
-                    </div>
+                    </Link>
 
                     {/* Description Snippet */}
                     <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-relaxed">
@@ -604,7 +636,7 @@ const FILTER_TAGS = [
 
 // ─── Main Component ─────────────────────────────────────────────────────────
 
-export function ShowcaseGrid({ challengeId }: ShowcaseGridProps) {
+export function ShowcaseGrid({ challengeId, activeTab = "explore" }: ShowcaseGridProps) {
     const { getToken, isSignedIn } = useAuth()
 
     const [searchInput, setSearchInput] = useState("")
@@ -623,6 +655,16 @@ export function ShowcaseGrid({ challengeId }: ShowcaseGridProps) {
 
     const [selectedSub, setSelectedSub] = useState<SubmissionDetail | null>(null)
     const [modalOpen, setModalOpen] = useState(false)
+
+    // User search results (YouTube-style channel results)
+    const [userSearchResults, setUserSearchResults] = useState<FollowUser[]>([])
+
+    // Following feed state
+    const [followingSubmissions, setFollowingSubmissions] = useState<SubmissionDetail[]>([])
+    const [followingTotal, setFollowingTotal] = useState(0)
+    const [followingPage, setFollowingPage] = useState(1)
+    const [followingHasMore, setFollowingHasMore] = useState(false)
+    const [followingLoading, setFollowingLoading] = useState(false)
 
     // Debounce search
     const handleSearchChange = (value: string) => {
@@ -695,8 +737,63 @@ export function ShowcaseGrid({ challengeId }: ShowcaseGridProps) {
     }, [challengeId, getToken])
 
     useEffect(() => {
-        fetchPage(currentPage, debouncedSearch, currentPage > 1)
-    }, [currentPage, debouncedSearch, fetchPage])
+        if (activeTab === "explore") {
+            fetchPage(currentPage, debouncedSearch, currentPage > 1)
+        }
+    }, [currentPage, debouncedSearch, fetchPage, activeTab])
+
+    // Search users when the search input changes (YouTube-style)
+    useEffect(() => {
+        if (!debouncedSearch || debouncedSearch.length < 2) {
+            setUserSearchResults([])
+            return
+        }
+
+        const fetchUserResults = async () => {
+            try {
+                const token = await getToken() || undefined
+                const result = await searchUsers(debouncedSearch, token, 3)
+                setUserSearchResults(result.data || [])
+            } catch {
+                setUserSearchResults([])
+            }
+        }
+
+        fetchUserResults()
+    }, [debouncedSearch, getToken])
+
+    // Fetch following feed when tab is "following"
+    const fetchFollowingFeed = useCallback(async (page: number, append: boolean = false) => {
+        if (!isSignedIn) return
+        if (page === 1) setFollowingLoading(true)
+        else setLoadingMore(true)
+
+        try {
+            const token = await getToken()
+            if (!token) return
+            const result = await getFollowingFeed(token, page)
+            const items = result.data || []
+            if (append) {
+                setFollowingSubmissions(prev => [...prev, ...items])
+            } else {
+                setFollowingSubmissions(items)
+            }
+            setFollowingTotal(result.total || 0)
+            setFollowingHasMore(items.length >= 15)
+        } catch {
+            toast.error("Failed to load following feed")
+        } finally {
+            setFollowingLoading(false)
+            setLoadingMore(false)
+        }
+    }, [getToken, isSignedIn])
+
+    useEffect(() => {
+        if (activeTab === "following") {
+            setFollowingPage(1)
+            fetchFollowingFeed(1)
+        }
+    }, [activeTab, fetchFollowingFeed])
 
     const handleLike = async (submissionId: string, e?: React.MouseEvent) => {
         if (e) e.stopPropagation()
@@ -906,7 +1003,82 @@ export function ShowcaseGrid({ challengeId }: ShowcaseGridProps) {
                 </div>
             )}
 
-            {/* Main Video / Showcase List (YouTube vertical list layout) */}
+            {/* User Search Results (YouTube-style channel cards) */}
+            {userSearchResults.length > 0 && debouncedSearch && activeTab === "explore" && (
+                <div className="space-y-3">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-1 flex items-center gap-1.5">
+                        <Users className="h-3.5 w-3.5" />
+                        People
+                    </h3>
+                    {userSearchResults.map(user => (
+                        <UserSearchResult key={user.id} user={user} />
+                    ))}
+                </div>
+            )}
+
+            {/* Following Tab Content */}
+            {activeTab === "following" ? (
+                <div className="space-y-4 sm:space-y-5">
+                    {followingLoading ? (
+                        <div className="space-y-4">
+                            {Array.from({ length: 5 }).map((_, i) => <SkeletonRow key={i} />)}
+                        </div>
+                    ) : !isSignedIn ? (
+                        <div className="flex flex-col items-center justify-center py-20 text-center border border-dashed border-border rounded-3xl bg-card shadow-sm p-8 space-y-4">
+                            <div className="h-16 w-16 rounded-full bg-secondary flex items-center justify-center border border-border">
+                                <Users className="h-8 w-8 text-muted-foreground" />
+                            </div>
+                            <div className="space-y-1">
+                                <h3 className="text-xl font-bold">Sign in to see your feed</h3>
+                                <p className="text-muted-foreground text-sm max-w-sm">
+                                    Follow other developers to see their projects here.
+                                </p>
+                            </div>
+                        </div>
+                    ) : followingSubmissions.length === 0 ? (
+                        <div className="flex flex-col items-center justify-center py-20 text-center border border-dashed border-border rounded-3xl bg-card shadow-sm p-8 space-y-4">
+                            <div className="h-16 w-16 rounded-full bg-secondary flex items-center justify-center border border-border">
+                                <Users className="h-8 w-8 text-primary" />
+                            </div>
+                            <div className="space-y-1">
+                                <h3 className="text-xl font-bold">No projects from followed users</h3>
+                                <p className="text-muted-foreground text-sm max-w-sm">
+                                    Follow more people from the leaderboard or search to see their projects here.
+                                </p>
+                            </div>
+                        </div>
+                    ) : (
+                        <>
+                            {followingSubmissions.map(sub => (
+                                <SubmissionRow
+                                    key={sub.id}
+                                    sub={sub}
+                                    onClick={() => openProject(sub)}
+                                    onLike={handleLike}
+                                />
+                            ))}
+                            {followingHasMore && !loadingMore && (
+                                <div className="flex justify-center pt-6">
+                                    <Button
+                                        variant="outline"
+                                        onClick={() => {
+                                            const next = followingPage + 1
+                                            setFollowingPage(next)
+                                            fetchFollowingFeed(next, true)
+                                        }}
+                                        className="rounded-full h-12 px-8 border-border bg-secondary hover:bg-secondary/80 gap-2 font-semibold shadow-sm"
+                                    >
+                                        <ChevronDown className="h-4 w-4" />
+                                        Load More
+                                    </Button>
+                                </div>
+                            )}
+                        </>
+                    )}
+                </div>
+            ) : (
+            /* Main Video / Showcase List (YouTube vertical list layout) — Explore Tab */
+            <>
             {initialLoading ? (
                 <div className="space-y-4">
                     {Array.from({ length: 5 }).map((_, i) => <SkeletonRow key={i} />)}
@@ -986,6 +1158,8 @@ export function ShowcaseGrid({ challengeId }: ShowcaseGridProps) {
                         </p>
                     )}
                 </div>
+            )}
+            </>
             )}
 
             {/* Project Detail Modal */}

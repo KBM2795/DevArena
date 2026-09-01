@@ -5,6 +5,7 @@ import { useAuth, useUser } from "@clerk/nextjs"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Loader2, ThumbsUp, ThumbsDown, MessageSquare, AlertTriangle } from "lucide-react"
+import Link from "next/link"
 import { toast } from "sonner"
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"
@@ -251,23 +252,25 @@ export function ProjectComments({ submissionId }: ProjectCommentsProps) {
                         const likesInfo = localLikes[comm.id] || { count: 0, liked: false, disliked: false }
                         return (
                             <div key={comm.id} className="flex gap-4 group/comment">
-                                <Avatar className="h-10 w-10 ring-1 ring-border/50 shrink-0">
-                                    <AvatarImage src={comm.avatar_url} />
-                                    <AvatarFallback className="text-xs bg-muted-foreground/10 font-bold">
-                                        {comm.display_name?.substring(0, 2).toUpperCase() || "U"}
-                                    </AvatarFallback>
-                                </Avatar>
-                                
-                                <div className="flex-1 space-y-1">
-                                    {/* Author & Time */}
-                                    <div className="flex items-center gap-2">
-                                        <span className="text-sm font-semibold text-foreground">
-                                            {comm.display_name || comm.username || "Anonymous"}
-                                        </span>
-                                        <span className="text-xs text-muted-foreground">
-                                            {timeAgo(comm.created_at)}
-                                        </span>
-                                    </div>
+                                <Link href={comm.username ? `/users/${comm.username}` : "#"} className="shrink-0 hover:opacity-80 transition-opacity">
+                                    <Avatar className="h-10 w-10 ring-1 ring-border/50">
+                                        <AvatarImage src={comm.avatar_url} />
+                                        <AvatarFallback className="text-xs bg-muted-foreground/10 font-bold">
+                                            {comm.display_name?.substring(0, 2).toUpperCase() || "U"}
+                                        </AvatarFallback>
+                                    </Avatar>
+                                </Link>
+                                    
+                                    <div className="flex-1 space-y-1">
+                                        {/* Author & Time */}
+                                        <div className="flex items-center gap-2">
+                                            <Link href={comm.username ? `/users/${comm.username}` : "#"} className="text-sm font-semibold text-foreground hover:text-primary transition-colors">
+                                                {comm.display_name || comm.username || "Anonymous"}
+                                            </Link>
+                                            <span className="text-xs text-muted-foreground">
+                                                {timeAgo(comm.created_at)}
+                                            </span>
+                                        </div>
 
                                     {/* Comment Text */}
                                     <p className="text-sm text-foreground/90 whitespace-pre-wrap break-words leading-relaxed">

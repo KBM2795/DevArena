@@ -8,6 +8,8 @@ import Image from "next/image"
 import { cn } from "@/lib/utils"
 import { useEffect, useState } from "react"
 import { getProfile, UserProfile } from "@/lib/api/profile"
+import { FollowCounts } from "@/components/social/FollowCounts"
+import { FollowListModal } from "@/components/social/FollowListModal"
 
 interface ProfileCardProps {
     className?: string
@@ -19,6 +21,8 @@ export function ProfileCard({ className }: ProfileCardProps) {
     const [profile, setProfile] = useState<UserProfile | null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
+    const [followModalOpen, setFollowModalOpen] = useState(false)
+    const [followModalTab, setFollowModalTab] = useState<"followers" | "following">("followers")
 
     useEffect(() => {
         async function fetchProfile() {
@@ -69,6 +73,12 @@ export function ProfileCard({ className }: ProfileCardProps) {
     const technologies = profile?.technologies || []
     const githubUsername = profile?.github_username
     const isNewUser = rank === 0 && totalScore === 0
+    const followersCount = profile?.followers_count || 0
+    const followingCount = profile?.following_count || 0
+
+    // We need the user's internal ID for the modal — use a placeholder lookup via the profile
+    // The FollowListModal will accept a userId (internal) but for self-profile, we can use a search by username
+    const selfUsername = profile?.username || ""
 
     return (
         <Card className={cn("h-full bg-card border-border overflow-hidden relative shadow-sm", className)}>
@@ -102,11 +112,37 @@ export function ProfileCard({ className }: ProfileCardProps) {
                         href={`https://github.com/${githubUsername}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 text-muted-foreground text-sm mb-4 hover:text-foreground transition-colors"
+                        className="flex items-center gap-1.5 text-muted-foreground text-sm mb-2 hover:text-foreground transition-colors"
                     >
                         <Github className="h-4 w-4" />
                         <span>@{githubUsername}</span>
                     </a>
+                )}
+
+                {/* Follow Counts */}
+                <FollowCounts
+                    followersCount={followersCount}
+                    followingCount={followingCount}
+                    onClickFollowers={() => {
+                        setFollowModalTab("followers")
+                        setFollowModalOpen(true)
+                    }}
+                    onClickFollowing={() => {
+                        setFollowModalTab("following")
+                        setFollowModalOpen(true)
+                    }}
+                    className="mb-4"
+                />
+
+                {/* Follow List Modal */}
+                {selfUsername && (
+                    <FollowListModal
+                        open={followModalOpen}
+                        onOpenChange={setFollowModalOpen}
+                        userId={selfUsername}
+                        initialTab={followModalTab}
+                        username={selfUsername}
+                    />
                 )}
 
                 {isNewUser ? (

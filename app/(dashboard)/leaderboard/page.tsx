@@ -23,21 +23,32 @@ export default function LeaderboardPage() {
     const { user } = useUser()
     const { getToken } = useAuth()
     const [leaders, setLeaders] = useState<LeaderboardEntry[]>([])
+    const [surroundings, setSurroundings] = useState<LeaderboardEntry[]>([])
+    const [userRank, setUserRank] = useState<number>(0)
     const [loading, setLoading] = useState(true)
     const [myRank, setMyRank] = useState<{ rank: number; score: number } | null>(null)
 
     useEffect(() => {
         async function fetchData() {
             try {
-                // Fetch leaderboard (public endpoint)
-                const response = await fetch(`${API_BASE_URL}/api/v1/leaderboard?limit=50`)
+                const token = await getToken()
+                const headers: Record<string, string> = {}
+                if (token) {
+                    headers["Authorization"] = `Bearer ${token}`
+                }
+
+                // Fetch leaderboard top 20 with surrounding rankings
+                const response = await fetch(`${API_BASE_URL}/api/v1/leaderboard?limit=20`, { headers })
                 if (response.ok) {
                     const data = await response.json()
                     setLeaders(data.data || [])
+                    setSurroundings(data.surroundings || [])
+                    if (data.user_rank) {
+                        setUserRank(data.user_rank)
+                    }
                 }
 
                 // Fetch user's own rank if logged in
-                const token = await getToken()
                 if (token) {
                     const profileRes = await fetch(`${API_BASE_URL}/api/v1/profile`, {
                         headers: { Authorization: `Bearer ${token}` }
@@ -100,16 +111,20 @@ export default function LeaderboardPage() {
                     </div>
                 )}
 
-                {/* Full List */}
-                <div className="space-y-4 pb-12">
-                    <h2 className="text-2xl font-bold px-2">All Rankings</h2>
-                    {rest.length > 0 ? (
-                        <LeaderboardTable users={rest} />
-                    ) : (
-                        <div className="text-center py-12 text-muted-foreground">
-                            No more rankings to display
-                        </div>
-                    )}
+                    {/* Full List (Ranks 4..20 + Surroundings) */}
+                    <div className="space-y-4 pb-12">
+                        <h2 className="text-2xl font-bold px-2">All Rankings</h2>
+                        {rest.length > 0 ? (
+                            <LeaderboardTable
+                                users={rest}
+                                surroundings={surroundings}
+                                userRank={userRank || myRank?.rank}
+                            />
+                        ) : (
+                            <div className="text-center py-12 text-muted-foreground">
+                                No more rankings to display
+                            </div>
+                        )}
 
                     {/* My Rank Card - Static at bottom */}
                     {user && myRank && myRank.rank > 0 && (

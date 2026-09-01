@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog"
 import Link from "next/link"
-import { PlusCircle, Github, Loader2, AlertTriangle, PlayCircle, Video, Trash2, UploadCloud, Upload, FolderGit2 } from "lucide-react"
+import { PlusCircle, Github, Loader2, AlertTriangle, PlayCircle, Video, Trash2, UploadCloud, Upload, FolderGit2, Compass, Users } from "lucide-react"
 import { toast } from "sonner"
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"
@@ -29,6 +29,9 @@ export default function ShowcasePage() {
 
     // Key to force-refresh ShowcaseGrid after submission
     const [refreshKey, setRefreshKey] = useState(0)
+
+    // Active tab: Explore or Following
+    const [activeTab, setActiveTab] = useState<"explore" | "following">("explore")
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -341,8 +344,40 @@ export default function ShowcasePage() {
                 </div>
             </div>
 
+            {/* Explore / Following Tab Bar */}
+            <div className="flex items-center gap-1 border-b border-border">
+                <button
+                    onClick={() => setActiveTab("explore")}
+                    className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold transition-all relative cursor-pointer ${
+                        activeTab === "explore"
+                            ? "text-foreground"
+                            : "text-muted-foreground hover:text-foreground"
+                    }`}
+                >
+                    <Compass className="h-4 w-4" />
+                    Explore
+                    {activeTab === "explore" && (
+                        <div className="absolute bottom-0 left-2 right-2 h-0.5 bg-primary rounded-full" />
+                    )}
+                </button>
+                <button
+                    onClick={() => setActiveTab("following")}
+                    className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold transition-all relative cursor-pointer ${
+                        activeTab === "following"
+                            ? "text-foreground"
+                            : "text-muted-foreground hover:text-foreground"
+                    }`}
+                >
+                    <Users className="h-4 w-4" />
+                    Following
+                    {activeTab === "following" && (
+                        <div className="absolute bottom-0 left-2 right-2 h-0.5 bg-primary rounded-full" />
+                    )}
+                </button>
+            </div>
+
             {/* Showcase Grid list */}
-            <ShowcaseGrid key={refreshKey} />
+            <ShowcaseGrid key={`${refreshKey}-${activeTab}`} activeTab={activeTab} />
         </div>
     )
 }
