@@ -33,13 +33,13 @@ export function Hero() {
 
                 {/* Headline */}
                 <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground max-w-4xl leading-tight drop-shadow-sm">
-                    Build, Showcase & Discover <br className="hidden md:block" />
-                    Real-World Software Projects
+                    Where Real Projects <br className="hidden md:block" />
+                    Have Real Engineering Value
                 </h1>
 
                 {/* Subheadline */}
                 <p className="text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed font-medium drop-shadow-sm">
-                    The open-source developer platform where you solve practical challenges, get instant Gemini AI code reviews, share project showcases, and build a verified engineering portfolio.
+                    No tutorial copies or fake resume fluff. DevArena is the authentic proof-of-work platform where developers showcase verified working video demos, solve practical engineering challenges, and prove their real worth.
                 </p>
 
                 {/* CTAs */}

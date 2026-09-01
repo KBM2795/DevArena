@@ -2,13 +2,14 @@ import { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
-        name: 'DevArena',
+        name: 'DevArena - Verified Developer Showcase & Proof of Work',
         short_name: 'DevArena',
-        description: 'The Playground for Future Engineering Leaders',
+        description: 'Where real projects have real value. Showcase verified video demos, solve engineering challenges with AI code reviews, and climb the global leaderboard.',
         start_url: '/',
         display: 'standalone',
-        background_color: '#F6F6F3',
+        background_color: '#09090b',
         theme_color: '#000000',
+        categories: ['developer tools', 'education', 'productivity', 'social'],
         icons: [
             {
                 src: '/favicon.ico',
