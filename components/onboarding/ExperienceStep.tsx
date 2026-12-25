@@ -87,7 +87,7 @@ export default function ExperienceStep({
                             {exp.icon}
                         </div>
                         <div className="flex-1">
-                            <h3 className="font-semibold text-lg">{exp.label}</h3>
+                            <h3 className="font-display font-semibold text-lg">{exp.label}</h3>
                             <p className="text-muted-foreground text-sm mt-1">
                                 {exp.description}
                             </p>

@@ -51,7 +51,7 @@ export function ProfileCard({ className }: ProfileCardProps) {
     // Show loading skeleton
     if (loading) {
         return (
-            <Card className={cn("h-full bg-card border-border overflow-hidden relative animate-pulse", className)}>
+            <Card className={cn("h-full bg-card overflow-hidden relative animate-pulse shadow-line", className)}>
                 <CardContent className="pt-8 flex flex-col items-center text-center">
                     <div className="h-24 w-24 rounded-full bg-muted mb-4" />
                     <div className="h-6 w-32 bg-muted rounded mb-2" />
@@ -81,13 +81,13 @@ export function ProfileCard({ className }: ProfileCardProps) {
     const selfUsername = profile?.username || ""
 
     return (
-        <Card className={cn("h-full bg-card border-border overflow-hidden relative shadow-sm", className)}>
+        <Card className={cn("h-full bg-card overflow-hidden relative shadow-line", className)}>
             {/* Background Highlight */}
-            <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-primary/10 to-transparent pointer-events-none" />
+            <div className="absolute top-0 left-0 w-full h-20 bg-muted pointer-events-none" />
 
             <CardContent className="pt-8 flex flex-col items-center text-center relative z-10">
                 <div className="relative mb-4">
-                    <div className="h-24 w-24 rounded-full border-4 border-background shadow-xl overflow-hidden">
+                    <div className="h-24 w-24 rounded-full border-4 border-card shadow-line overflow-hidden">
                         <Image
                             src={avatarUrl}
                             alt="Profile"
@@ -97,14 +97,14 @@ export function ProfileCard({ className }: ProfileCardProps) {
                         />
                     </div>
                     {currentStreak > 0 && (
-                        <div className="absolute bottom-0 right-0 bg-orange-500 text-white text-xs font-bold px-2 py-0.5 rounded-full border-2 border-background flex items-center gap-1">
+                        <div className="absolute bottom-0 right-0 bg-primary text-primary-foreground text-xs font-bold px-2 py-0.5 rounded-full border-2 border-card flex items-center gap-1">
                             <Flame className="h-3 w-3" />
                             {currentStreak}
                         </div>
                     )}
                 </div>
 
-                <h2 className="text-xl font-bold mb-1">{displayName}</h2>
+                <h2 className="font-display text-xl font-semibold mb-1">{displayName}</h2>
 
                 {/* GitHub Link */}
                 {githubUsername && (
@@ -147,8 +147,8 @@ export function ProfileCard({ className }: ProfileCardProps) {
 
                 {isNewUser ? (
                     /* New User Welcome State */
-                    <div className="w-full p-4 bg-gradient-to-r from-primary/10 to-primary/5 rounded-xl border border-primary/20 mb-6">
-                        <Badge className="mb-2 bg-primary/20 text-primary border-primary/30">
+                    <div className="w-full p-4 bg-muted rounded-2xl mb-6">
+                        <Badge className="mb-2 bg-foreground text-background">
                             ✨ New Challenger
                         </Badge>
                         <p className="text-sm text-muted-foreground">
@@ -158,12 +158,12 @@ export function ProfileCard({ className }: ProfileCardProps) {
                 ) : (
                     /* Stats Grid for Existing Users */
                     <div className="grid grid-cols-2 gap-4 w-full mb-6">
-                        <div className="flex flex-col items-center p-3 bg-secondary/70 border border-border/50 rounded-xl">
-                            <Trophy className="h-5 w-5 text-yellow-500 mb-1" />
+                        <div className="flex flex-col items-center p-3 bg-muted rounded-2xl">
+                            <Trophy className="h-5 w-5 text-points mb-1" />
                             <span className="text-lg font-bold">{rank > 0 ? `#${rank.toLocaleString()}` : "—"}</span>
                             <span className="text-xs text-muted-foreground">Rank</span>
                         </div>
-                        <div className="flex flex-col items-center p-3 bg-secondary/70 border border-border/50 rounded-xl">
+                        <div className="flex flex-col items-center p-3 bg-muted rounded-2xl">
                             <Star className="h-5 w-5 text-primary mb-1" />
                             <span className="text-lg font-bold">{totalScore.toLocaleString()}</span>
                             <span className="text-xs text-muted-foreground">Score</span>

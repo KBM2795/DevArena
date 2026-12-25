@@ -151,7 +151,7 @@ export default function OnboardingPage() {
                     key={currentStepInfo.title}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-3xl md:text-4xl font-bold tracking-tight"
+                    className="font-display text-3xl md:text-4xl font-semibold tracking-tight"
                 >
                     {currentStepInfo.title}
                 </motion.h1>
@@ -183,7 +183,7 @@ export default function OnboardingPage() {
             {/* Navigation */}
             <div className="flex flex-col gap-3 pt-4">
                 {error && (
-                    <p className="text-red-500 text-sm text-center">{error}</p>
+                    <p className="text-destructive text-sm text-center">{error}</p>
                 )}
                 <div className="flex items-center justify-between">
                     <Button
@@ -205,7 +205,7 @@ export default function OnboardingPage() {
                         <Button
                             onClick={handleComplete}
                             disabled={isSubmitting}
-                            className="gap-2 bg-primary"
+                            className="gap-2"
                         >
                             {isSubmitting ? (
                                 <>

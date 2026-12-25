@@ -60,7 +60,7 @@ function VideoPlayer({ videoUrl }: { videoUrl: string }) {
 
     if (embedUrl) {
         return (
-            <div className="w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl">
+            <div className="w-full aspect-video bg-black rounded-2xl overflow-hidden">
                 <iframe
                     src={embedUrl}
                     className="w-full h-full"
@@ -73,7 +73,7 @@ function VideoPlayer({ videoUrl }: { videoUrl: string }) {
 
     if (videoUrl) {
         return (
-            <div className="w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl">
+            <div className="w-full aspect-video bg-black rounded-2xl overflow-hidden">
                 {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                 <video
                     src={videoUrl}
@@ -153,7 +153,7 @@ export function ProjectModal({
 
     return (
         <Dialog open={open} onOpenChange={onClose}>
-            <DialogContent className="max-w-4xl w-full p-0 bg-card border border-border rounded-3xl overflow-hidden max-h-[95vh] flex flex-col shadow-2xl">
+            <DialogContent className="max-w-4xl w-full p-0 bg-card rounded-2xl overflow-hidden max-h-[95vh] flex flex-col shadow-float">
                 {/* Scrollable body */}
                 <div className="overflow-y-auto flex-1">
                     {/* Video player / Banner */}
@@ -164,11 +164,11 @@ export function ProjectModal({
                     ) : (
                         <div className="bg-gradient-to-r from-primary/10 via-secondary to-card p-8 border-b border-border flex items-center justify-between">
                             <div className="space-y-1">
-                                <span className="text-xs font-mono font-semibold text-primary uppercase tracking-wider">Repository Showcase</span>
-                                <h2 className="text-2xl font-bold">{sub.title}</h2>
+                                <span className="text-xs font-mono font-semibold text-primary">Repository Showcase</span>
+                                <h2 className="font-display text-2xl font-semibold">{sub.title}</h2>
                             </div>
                             {sub.repo_url && (
-                                <Button asChild className="rounded-xl gap-2 bg-primary text-primary-foreground">
+                                <Button asChild className="gap-2">
                                     <a href={sub.repo_url} target="_blank" rel="noopener noreferrer">
                                         <Github className="h-4 w-4" />
                                         <span>View GitHub Repo</span>
@@ -239,8 +239,8 @@ export function ProjectModal({
                                         onClick={() => onLike(sub.id)}
                                         className={`rounded-full h-10 px-4 gap-2 font-semibold transition-all border ${
                                             sub.user_has_liked
-                                                ? "bg-red-500/15 border-red-500/40 text-red-500 hover:bg-red-500/25"
-                                                : "border-border bg-secondary hover:border-red-500/40 hover:text-red-500"
+                                                ? "bg-destructive/15 border-destructive/40 text-destructive hover:bg-destructive/25"
+                                                : "border-border bg-secondary hover:border-destructive/40 hover:text-destructive"
                                         }`}
                                     >
                                         <Heart className={`h-4 w-4 ${sub.user_has_liked ? "fill-current" : ""}`} />
@@ -252,7 +252,7 @@ export function ProjectModal({
                                     variant="outline"
                                     size="sm"
                                     onClick={handleShare}
-                                    className="rounded-full h-10 px-4 gap-2 border-border bg-secondary hover:bg-secondary/80 font-semibold"
+                                    className="rounded-full h-10 px-4 gap-2 font-semibold"
                                 >
                                     <Share2 className="h-4 w-4" />
                                     <span>Share</span>
@@ -263,7 +263,7 @@ export function ProjectModal({
                                         variant="outline"
                                         size="sm"
                                         asChild
-                                        className="rounded-full h-10 px-4 gap-2 border-border bg-secondary hover:bg-secondary/80 font-semibold"
+                                        className="rounded-full h-10 px-4 gap-2 font-semibold"
                                     >
                                         <a href={sub.repo_url} target="_blank" rel="noopener noreferrer">
                                             <Github className="h-4 w-4" />
@@ -277,7 +277,7 @@ export function ProjectModal({
                                         variant="outline"
                                         size="sm"
                                         asChild
-                                        className="rounded-full h-10 px-4 gap-2 border-border bg-secondary hover:bg-secondary/80 font-semibold"
+                                        className="rounded-full h-10 px-4 gap-2 font-semibold"
                                     >
                                         <a href={sub.video_url} target="_blank" rel="noopener noreferrer">
                                             <ExternalLink className="h-3.5 w-3.5" />
@@ -291,7 +291,7 @@ export function ProjectModal({
                         {/* Description Box */}
                         {sub.project_description && (
                             <div className="space-y-2">
-                                <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">About this project</h4>
+                                <h4 className="text-xs font-bold text-muted-foreground">About this project</h4>
                                 <ExpandableDescription text={sub.project_description} />
                             </div>
                         )}

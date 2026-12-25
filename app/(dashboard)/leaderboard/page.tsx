@@ -90,13 +90,10 @@ export default function LeaderboardPage() {
 
     return (
         <div className="min-h-screen pb-12 relative isolate">
-            {/* Background elements */}
-            <div className="fixed inset-0 bg-[url('/assets/noise.png')] opacity-5 pointer-events-none -z-20"></div>
-            <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-primary/10 rounded-full blur-[100px] pointer-events-none -z-10" />
 
             <div className="container max-w-4xl mx-auto px-4 pt-8 md:pt-12 space-y-12">
                 <div className="text-center space-y-4">
-                    <h1 className="text-4xl md:text-5xl font-black tracking-tight bg-gradient-to-b from-foreground to-foreground/50 bg-clip-text text-transparent">
+                    <h1 className="font-display text-4xl md:text-5xl font-semibold tracking-tight">
                         Global Leaderboard
                     </h1>
                     <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -113,7 +110,7 @@ export default function LeaderboardPage() {
 
                     {/* Full List (Ranks 4..20 + Surroundings) */}
                     <div className="space-y-4 pb-12">
-                        <h2 className="text-2xl font-bold px-2">All Rankings</h2>
+                        <h2 className="font-display text-2xl font-semibold px-2">All Rankings</h2>
                         {rest.length > 0 ? (
                             <LeaderboardTable
                                 users={rest}
@@ -129,11 +126,11 @@ export default function LeaderboardPage() {
                     {/* My Rank Card - Static at bottom */}
                     {user && myRank && myRank.rank > 0 && (
                         <div className="w-full">
-                            <div className="bg-primary/10 backdrop-blur-xl border border-primary/20 rounded-2xl p-4 flex items-center gap-4 group hover:bg-primary/15 transition-all">
+                            <div className="border border-primary/50 bg-primary/8 rounded-2xl p-4 flex items-center gap-4 group transition-all">
                                 {/* Rank */}
                                 <div className="flex flex-col items-center justify-center w-12 md:w-16">
-                                    <span className="text-sm font-medium text-primary/80 uppercase tracking-wider">Rank</span>
-                                    <span className="text-2xl md:text-3xl font-black text-primary">#{myRank.rank}</span>
+                                    <span className="text-sm font-medium text-primary/80">Rank</span>
+                                    <span className="text-2xl md:text-3xl font-display font-semibold text-primary">#{myRank.rank}</span>
                                 </div>
 
                                 {/* Avatar */}
@@ -144,15 +141,15 @@ export default function LeaderboardPage() {
                                 {/* Info */}
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-2">
-                                        <h3 className="font-bold text-lg text-foreground">You</h3>
+                                        <h3 className="font-display font-semibold text-lg text-foreground">You</h3>
                                     </div>
                                     <p className="text-xs text-muted-foreground truncate">Keep pushing to climb the ranks!</p>
                                 </div>
 
                                 {/* Score */}
                                 <div className="text-right">
-                                    <div className="text-xl font-black text-foreground">{formatScore(myRank.score)}</div>
-                                    <div className="text-[10px] text-muted-foreground">Score</div>
+                                    <div className="text-xl font-display font-semibold text-foreground">{formatScore(myRank.score)}</div>
+                                    <div className="text-[11px] text-muted-foreground">Score</div>
                                 </div>
                             </div>
                         </div>

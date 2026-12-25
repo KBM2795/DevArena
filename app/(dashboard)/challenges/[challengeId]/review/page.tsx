@@ -120,7 +120,7 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
     if (error === "not_found") {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-                <h2 className="text-xl font-bold">No Submission Found</h2>
+                <h2 className="font-display text-xl font-semibold">No Submission Found</h2>
                 <p className="text-muted-foreground">You haven&apos;t submitted a solution for this challenge yet.</p>
                 <Link href={`/challenges/${resolvedParams.challengeId}`}>
                     <Button>Go to Challenge</Button>
@@ -142,14 +142,14 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
 
     const scorePercent = Math.round((review.final_score / review.max_score) * 100)
     const grade = scorePercent >= 90 ? "A" : scorePercent >= 80 ? "B" : scorePercent >= 70 ? "C" : scorePercent >= 60 ? "D" : "F"
-    const gradeColor = scorePercent >= 70 ? "border-green-500 text-green-400 bg-green-500/10" : scorePercent >= 50 ? "border-yellow-500 text-yellow-400 bg-yellow-500/10" : "border-red-500 text-red-400 bg-red-500/10"
+    const gradeColor = scorePercent >= 70 ? "border-success text-success bg-success/10" : scorePercent >= 50 ? "border-points text-points bg-points/10" : "border-destructive text-destructive bg-destructive/10"
 
     // Score categories for the breakdown chart
     const scoreCategories = [
-        { name: "Functionality", score: review.functionality_score, color: "text-blue-500" },
-        { name: "Code Quality", score: review.code_quality_score, color: "text-purple-500" },
-        { name: "Constraints", score: review.constraint_score, color: "text-orange-500" },
-        { name: "Architecture", score: review.architecture_score, color: "text-cyan-500" },
+        { name: "Functionality", score: review.functionality_score, color: "text-info" },
+        { name: "Code Quality", score: review.code_quality_score, color: "text-grape" },
+        { name: "Constraints", score: review.constraint_score, color: "text-primary" },
+        { name: "Architecture", score: review.architecture_score, color: "text-info" },
     ]
 
     // Parse detailed feedback from report
@@ -175,7 +175,7 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
                 <div className="space-y-4">
                     <div className="flex items-start justify-between gap-4">
                         <div>
-                            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
+                            <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-foreground">
                                 Evaluation Report
                             </h1>
                             <p className="text-muted-foreground mt-2">
@@ -183,7 +183,7 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
                             </p>
                         </div>
                         <div className={`h-20 w-20 rounded-full border-4 flex items-center justify-center ${gradeColor} shrink-0`}>
-                            <span className="text-3xl font-black">{grade}</span>
+                            <span className="text-3xl font-bold">{grade}</span>
                         </div>
                     </div>
 
@@ -196,7 +196,7 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
                         ))}
                         <Badge
                             variant={review.evaluation_status === "completed" ? "default" : "outline"}
-                            className={`rounded-full ml-2 ${review.evaluation_status === "completed" ? "bg-green-500/20 text-green-400 border-green-500/50" : review.evaluation_status === "failed" ? "bg-red-500/20 text-red-400 border-red-500/50" : "bg-yellow-500/20 text-yellow-400 border-yellow-500/50"}`}
+                            className={`rounded-full ml-2 ${review.evaluation_status === "completed" ? "bg-success/20 text-success border-success/50" : review.evaluation_status === "failed" ? "bg-destructive/20 text-destructive border-destructive/50" : "bg-points/20 text-points border-points/50"}`}
                         >
                             {review.evaluation_status.charAt(0).toUpperCase() + review.evaluation_status.slice(1)}
                         </Badge>
@@ -204,11 +204,11 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
                 </div>
 
                 {/* Overall Score Card */}
-                <Card className="bg-card/50 border-border/50">
+                <Card className="bg-card shadow-line">
                     <CardContent className="p-6">
                         <div className="flex items-center justify-between mb-4">
                             <div>
-                                <div className="text-5xl font-black text-foreground">
+                                <div className="text-5xl font-bold text-foreground">
                                     {review.final_score}
                                     <span className="text-2xl text-muted-foreground font-medium">/{review.max_score}</span>
                                 </div>
@@ -235,7 +235,7 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
                 </Card>
 
                 {/* Score Breakdown */}
-                <Card className="bg-card/50 border-border/50">
+                <Card className="bg-card shadow-line">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
                             <BarChart3 className="h-5 w-5 text-primary" />
@@ -264,26 +264,26 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
 
                 {/* Test Results (Step 1) */}
                 {review.test_results && (
-                    <Card className="bg-card/50 border-border/50">
+                    <Card className="bg-card shadow-line">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2">
-                                <Terminal className="h-5 w-5 text-blue-500" />
+                                <Terminal className="h-5 w-5 text-info" />
                                 Test Results
                                 {review.test_results.build_success ? (
-                                    <Badge variant="outline" className="ml-2 bg-green-500/10 text-green-400 border-green-500/50">Build Passed</Badge>
+                                    <Badge variant="outline" className="ml-2 bg-success/10 text-success border-success/50">Build Passed</Badge>
                                 ) : (
-                                    <Badge variant="outline" className="ml-2 bg-red-500/10 text-red-400 border-red-500/50">Build Failed</Badge>
+                                    <Badge variant="outline" className="ml-2 bg-destructive/10 text-destructive border-destructive/50">Build Failed</Badge>
                                 )}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                 <div className="text-center p-3 rounded-lg bg-muted/50">
-                                    <div className="text-2xl font-bold text-green-500">{review.test_results.tests_passed}</div>
+                                    <div className="text-2xl font-bold text-success">{review.test_results.tests_passed}</div>
                                     <div className="text-xs text-muted-foreground">Passed</div>
                                 </div>
                                 <div className="text-center p-3 rounded-lg bg-muted/50">
-                                    <div className="text-2xl font-bold text-red-500">{review.test_results.tests_failed}</div>
+                                    <div className="text-2xl font-bold text-destructive">{review.test_results.tests_failed}</div>
                                     <div className="text-xs text-muted-foreground">Failed</div>
                                 </div>
                                 <div className="text-center p-3 rounded-lg bg-muted/50">
@@ -310,7 +310,7 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
                                         {showRawOutput ? "Hide" : "Show"} Test Output
                                     </Button>
                                     {showRawOutput && (
-                                        <pre className="p-4 rounded-lg bg-black/80 text-green-400 font-mono text-xs overflow-x-auto max-h-64 overflow-y-auto whitespace-pre-wrap">
+                                        <pre className="p-4 rounded-lg bg-black/80 text-success font-mono text-xs overflow-x-auto max-h-64 overflow-y-auto whitespace-pre-wrap">
                                             {review.test_results.raw_output}
                                         </pre>
                                     )}
@@ -322,10 +322,10 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
 
                 {/* AI Report Summary (Step 3) */}
                 {review.report?.summary_md && (
-                    <Card className="bg-card/50 border-border/50">
+                    <Card className="bg-card shadow-line">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2">
-                                <Zap className="h-5 w-5 text-yellow-500" />
+                                <Zap className="h-5 w-5 text-points" />
                                 AI Feedback Summary
                             </CardTitle>
                         </CardHeader>
@@ -337,10 +337,10 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
 
                 {/* Strengths (Step 2) */}
                 {review.strengths && review.strengths.length > 0 && (
-                    <Card className="bg-card/50 border-border/50">
+                    <Card className="bg-card shadow-line">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2">
-                                <CheckCircle2 className="h-5 w-5 text-green-500" />
+                                <CheckCircle2 className="h-5 w-5 text-success" />
                                 Strengths
                             </CardTitle>
                         </CardHeader>
@@ -348,7 +348,7 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
                             <ul className="space-y-3">
                                 {review.strengths.map((item, idx) => (
                                     <li key={idx} className="flex items-start gap-3">
-                                        <CheckCircle2 className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
+                                        <CheckCircle2 className="h-4 w-4 text-success mt-0.5 shrink-0" />
                                         <span className="text-foreground/80">{item}</span>
                                     </li>
                                 ))}
@@ -359,10 +359,10 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
 
                 {/* Issues (Step 2) */}
                 {review.issues && review.issues.length > 0 && (
-                    <Card className="bg-card/50 border-border/50">
+                    <Card className="bg-card shadow-line">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2">
-                                <XCircle className="h-5 w-5 text-red-500" />
+                                <XCircle className="h-5 w-5 text-destructive" />
                                 Issues Found
                             </CardTitle>
                         </CardHeader>
@@ -370,7 +370,7 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
                             <ul className="space-y-3">
                                 {review.issues.map((item, idx) => (
                                     <li key={idx} className="flex items-start gap-3">
-                                        <AlertTriangle className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
+                                        <AlertTriangle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
                                         <span className="text-foreground/80">{item}</span>
                                     </li>
                                 ))}
@@ -381,10 +381,10 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
 
                 {/* Improvements (Step 2) */}
                 {review.improvements && review.improvements.length > 0 && (
-                    <Card className="bg-card/50 border-border/50">
+                    <Card className="bg-card shadow-line">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2">
-                                <Lightbulb className="h-5 w-5 text-yellow-500" />
+                                <Lightbulb className="h-5 w-5 text-points" />
                                 Suggested Improvements
                             </CardTitle>
                         </CardHeader>
@@ -392,7 +392,7 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
                             <ul className="space-y-3">
                                 {review.improvements.map((item, idx) => (
                                     <li key={idx} className="flex items-start gap-3">
-                                        <Lightbulb className="h-4 w-4 text-yellow-500 mt-0.5 shrink-0" />
+                                        <Lightbulb className="h-4 w-4 text-points mt-0.5 shrink-0" />
                                         <span className="text-foreground/80">{item}</span>
                                     </li>
                                 ))}
@@ -405,9 +405,9 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
                 {review.report && (review.report.dos?.length > 0 || review.report.donts?.length > 0) && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {review.report.dos?.length > 0 && (
-                            <Card className="bg-card/50 border-border/50">
+                            <Card className="bg-card shadow-line">
                                 <CardHeader>
-                                    <CardTitle className="flex items-center gap-2 text-green-400">
+                                    <CardTitle className="flex items-center gap-2 text-success">
                                         <ThumbsUp className="h-5 w-5" />
                                         Do&apos;s
                                     </CardTitle>
@@ -416,7 +416,7 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
                                     <ul className="space-y-2">
                                         {review.report.dos.map((item, idx) => (
                                             <li key={idx} className="flex items-start gap-2 text-sm">
-                                                <span className="text-green-500 mt-0.5">✓</span>
+                                                <span className="text-success mt-0.5">✓</span>
                                                 <span className="text-foreground/80">{item}</span>
                                             </li>
                                         ))}
@@ -425,9 +425,9 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
                             </Card>
                         )}
                         {review.report.donts?.length > 0 && (
-                            <Card className="bg-card/50 border-border/50">
+                            <Card className="bg-card shadow-line">
                                 <CardHeader>
-                                    <CardTitle className="flex items-center gap-2 text-red-400">
+                                    <CardTitle className="flex items-center gap-2 text-destructive">
                                         <ThumbsDown className="h-5 w-5" />
                                         Don&apos;ts
                                     </CardTitle>
@@ -436,7 +436,7 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
                                     <ul className="space-y-2">
                                         {review.report.donts.map((item, idx) => (
                                             <li key={idx} className="flex items-start gap-2 text-sm">
-                                                <span className="text-red-500 mt-0.5">✗</span>
+                                                <span className="text-destructive mt-0.5">✗</span>
                                                 <span className="text-foreground/80">{item}</span>
                                             </li>
                                         ))}
@@ -449,7 +449,7 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
 
                 {/* Next Steps (Step 3) */}
                 {review.report?.next_steps && review.report.next_steps.length > 0 && (
-                    <Card className="bg-card/50 border-border/50">
+                    <Card className="bg-card shadow-line">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2">
                                 <Rocket className="h-5 w-5 text-primary" />
@@ -471,12 +471,12 @@ export default function ReviewPage({ params }: { params: Promise<{ challengeId: 
                 {/* Action Buttons */}
                 <div className="flex gap-4 pt-4">
                     <Link href={`/challenges/${review.challenge_id}`} className="flex-1">
-                        <Button className="w-full rounded-xl h-12" variant="outline">
+                        <Button className="w-full h-12" variant="outline">
                             Try Again
                         </Button>
                     </Link>
                     <Link href="/challenges" className="flex-1">
-                        <Button className="w-full rounded-xl h-12 bg-primary text-primary-foreground hover:bg-primary/90">
+                        <Button className="w-full h-12">
                             More Challenges
                         </Button>
                     </Link>

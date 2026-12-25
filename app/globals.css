@@ -4,6 +4,16 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-points: var(--points);
+  --color-success: var(--success);
+  --color-info: var(--info);
+  --color-grape: var(--grape);
+  --color-tint-yellow: var(--yellow);
+  --shadow-line: 0 0 0 1px var(--border);
+  --shadow-line-strong: 0 0 0 1px color-mix(in oklab, var(--foreground) 28%, var(--border));
+  --shadow-float: 0 0 0 1px var(--border), 0 20px 48px -20px rgb(8 14 38 / 0.35);
+  --color-panel: var(--panel);
+  --font-display: var(--font-gabarito);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -45,26 +55,29 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.965 0.002 240);
-  --foreground: oklch(0.1 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.1 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.1 0 0);
-  --primary: oklch(0.1 0 0);
-  /* Black in Light Mode */
-  --primary-foreground: oklch(0.985 0 0);
-  /* White text */
-  --secondary: oklch(0.93 0.003 240);
-  --secondary-foreground: oklch(0.1 0 0);
-  --muted: oklch(0.93 0.003 240);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.93 0.003 240);
-  --accent-foreground: oklch(0.1 0 0);
+  --background: #f3f8fd;
+  --foreground: #17203a;
+  --card: #ffffff;
+  --card-foreground: #17203a;
+  --popover: #ffffff;
+  --popover-foreground: #17203a;
+  --primary: #c93a27;
+  --primary-foreground: #ffffff;
+  --secondary: #e5eef8;
+  --secondary-foreground: #17203a;
+  --muted: #e8f0f9;
+  --muted-foreground: #525f7a;
+  --accent: #e8f0f9;
+  --accent-foreground: #17203a;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.9 0 0);
-  --ring: oklch(0.1 0 0);
+  --border: #d5e1ee;
+  --input: #c4d3e4;
+  --ring: #2563b8;
+  --points: #a35f00;
+  --success: #2b7a3c;
+  --info: #2563b8;
+  --grape: #6b48bd;
+  --yellow: #ffdf9b;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -80,53 +93,49 @@
   --sidebar-ring: oklch(0.708 0 0);
 
   /* Clerk Theme Variables */
-  --clerk-color-primary: #171717;
-  --clerk-color-primary-foreground: #FAFAFA;
+  --clerk-color-primary: #c93a27;
+  --clerk-color-primary-foreground: #ffffff;
   --clerk-color-danger: #E7000B;
   --clerk-color-success: #22C543;
   --clerk-color-warning: #F36B16;
-  --clerk-color-neutral: #0A0A0A;
-  --clerk-color-foreground: #0A0A0A;
-  --clerk-color-muted-foreground: #737373;
-  --clerk-color-background: #FFFFFF;
-  --clerk-color-input: #E5E5E5;
-  --clerk-color-input-foreground: #0A0A0A;
-  --clerk-color-ring: #A1A1A1;
+  --clerk-color-neutral: #17203a;
+  --clerk-color-foreground: #17203a;
+  --clerk-color-muted-foreground: #525f7a;
+  --clerk-color-background: #ffffff;
+  --clerk-color-input: #c4d3e4;
+  --clerk-color-input-foreground: #17203a;
+  --clerk-color-ring: #2563b8;
   --clerk-color-shimmer: #FFFFFF;
   --clerk-color-modal-backdrop: #000000;
-  --clerk-border-radius: 0.5rem;
+  --clerk-border-radius: 0.75rem;
   --clerk-spacing: 1rem;
-  --clerk-color-muted: #F5F5F5;
+  --clerk-color-muted: #e8f0f9;
 }
 
 .dark {
-  --background: oklch(0.04 0 0);
-  /* Pitch Black #0a0a0a */
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.16 0.005 260);
-  /* Elevated visible card surface #17171b */
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.17 0.006 260);
-  /* Elevated popovers and dropdowns #1a1a20 */
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  /* White in Dark Mode */
-  --primary-foreground: oklch(0.08 0 0);
-  /* Black text */
-  --secondary: oklch(0.22 0.008 260);
-  /* Clearly viewable secondary/badges #26262e */
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.20 0.006 260);
-  /* Subdued component areas #202026 */
-  --muted-foreground: oklch(0.70 0.005 260);
-  --accent: oklch(0.23 0.008 260);
-  /* Hover state #282832 */
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #000000;
+  --foreground: #fafafa;
+  --card: #101010;
+  --card-foreground: #fafafa;
+  --popover: #141414;
+  --popover-foreground: #fafafa;
+  --primary: #ff8063;
+  --primary-foreground: #240c06;
+  --secondary: #1c1c1c;
+  --secondary-foreground: #fafafa;
+  --muted: #1a1a1a;
+  --muted-foreground: #a6a6a6;
+  --accent: #222222;
+  --accent-foreground: #fafafa;
   --destructive: oklch(0.55 0.22 25);
-  --border: oklch(0.27 0.006 260);
-  /* Visible crisp border #363640 */
-  --input: oklch(0.27 0.006 260);
-  --ring: oklch(0.75 0 0);
+  --border: #272727;
+  --input: #333333;
+  --ring: #8fbcff;
+  --points: #ffcb4d;
+  --success: #8fd6a0;
+  --info: #8fbcff;
+  --grape: #c5adff;
+  --yellow: #4b3510;
   --chart-1: oklch(0.985 0 0);
   --chart-2: oklch(0.85 0 0);
   --chart-3: oklch(0.7 0 0);
@@ -142,23 +151,23 @@
   --sidebar-ring: oklch(0.985 0 0);
 
   /* Clerk Dark Theme Variables */
-  --clerk-color-primary: #FFFFFF;
-  --clerk-color-primary-foreground: #0A0A0A;
+  --clerk-color-primary: #ff8063;
+  --clerk-color-primary-foreground: #240c06;
   --clerk-color-danger: #FF6467;
   --clerk-color-success: #22C543;
   --clerk-color-warning: #F36B16;
-  --clerk-color-neutral: #FAFAFA;
-  --clerk-color-foreground: #FAFAFA;
-  --clerk-color-muted-foreground: #A1A1A1;
-  --clerk-color-background: #17171B;
-  --clerk-color-input: #26262E;
-  --clerk-color-input-foreground: #FAFAFA;
-  --clerk-color-ring: #8E8E93;
+  --clerk-color-neutral: #fafafa;
+  --clerk-color-foreground: #fafafa;
+  --clerk-color-muted-foreground: #a6a6a6;
+  --clerk-color-background: #101010;
+  --clerk-color-input: #1c1c1c;
+  --clerk-color-input-foreground: #fafafa;
+  --clerk-color-ring: #8fbcff;
   --clerk-color-shimmer: #FFFFFF;
   --clerk-color-modal-backdrop: #000000;
-  --clerk-border-radius: 0.5rem;
+  --clerk-border-radius: 0.75rem;
   --clerk-spacing: 1rem;
-  --clerk-color-muted: #202026;
+  --clerk-color-muted: #1a1a1a;
 }
 
 @layer base {
@@ -168,5 +177,11 @@
 
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* A softer red that stays readable on the dark dashboard cards. */
+  .dark body:not(:has(.marketing)) {
+    --destructive: #ff7680;
   }
 }

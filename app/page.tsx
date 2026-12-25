@@ -1,23 +1,30 @@
+import { CTA } from "@/components/landing/CTA"
+import { Faq } from "@/components/landing/Faq"
+import { Features } from "@/components/landing/Features"
+import { Footer } from "@/components/landing/Footer"
 import { Header } from "@/components/landing/Header"
 import { Hero } from "@/components/landing/Hero"
 import { HowItWorks } from "@/components/landing/HowItWorks"
-import { WhyDevArena } from "@/components/landing/WhyDevArena"
-import { ChallengeSneakPeek } from "@/components/landing/ChallengeSneakPeek"
-import { SocialProof } from "@/components/landing/SocialProof"
-import { CTA } from "@/components/landing/CTA"
-import { Footer } from "@/components/landing/Footer"
+import { Ribbon } from "@/components/landing/Ribbon"
+import { Scoring } from "@/components/landing/Scoring"
+import { StackPit } from "@/components/landing/StackPit"
+import { marketingClass } from "@/components/marketing/fonts"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background text-foreground selection:bg-primary/20 w-full">
+    <div className={`${marketingClass} min-h-screen w-full selection:bg-primary/25`}>
       <Header />
-      <Hero />
-      <HowItWorks />
-      <WhyDevArena />
-      <ChallengeSneakPeek />
-      <SocialProof />
-      <CTA />
+      <main>
+        <Hero />
+        <Ribbon />
+        <Features />
+        <HowItWorks />
+        <StackPit />
+        <Scoring />
+        <Faq />
+        <CTA />
+      </main>
       <Footer />
-    </main>
+    </div>
   )
 }

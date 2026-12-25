@@ -20,7 +20,7 @@ export function SkillCard({
 }: SkillCardProps) {
     return (
         <div className={cn(
-            "group bg-card border border-border rounded-2xl p-4 flex items-center gap-4 hover:border-primary/40 hover:bg-card/90 transition-all duration-300 cursor-pointer min-h-[80px] shadow-sm",
+            "group bg-card rounded-2xl p-4 flex items-center gap-4 transition-all duration-300 cursor-pointer min-h-[80px] shadow-line hover:shadow-line-strong",
             className
         )}>
             {icon && (

@@ -11,7 +11,7 @@ export default function NotFound() {
             <div className="relative z-10 text-center px-6 max-w-2xl mx-auto">
                 {/* Animated 404 */}
                 <div className="relative mb-8">
-                    <h1 className="text-[150px] md:text-[200px] font-black leading-none bg-gradient-to-b from-foreground via-foreground/80 to-foreground/20 bg-clip-text text-transparent select-none">
+                    <h1 className="font-display text-[150px] md:text-[200px] font-semibold leading-none bg-gradient-to-b from-foreground via-foreground/80 to-foreground/20 bg-clip-text text-transparent select-none">
                         404
                     </h1>
                     <div className="absolute inset-0 flex items-center justify-center">
@@ -21,7 +21,7 @@ export default function NotFound() {
 
                 {/* Message */}
                 <div className="space-y-4 mb-10">
-                    <h2 className="text-2xl md:text-3xl font-bold text-foreground">
+                    <h2 className="font-display text-2xl md:text-3xl font-semibold text-foreground">
                         Lost in the Arena
                     </h2>
                     <p className="text-muted-foreground text-lg max-w-md mx-auto">

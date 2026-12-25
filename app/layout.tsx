@@ -4,6 +4,7 @@ import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
+import { fontVariables } from "@/components/marketing/fonts";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,14 +25,14 @@ export const metadata: Metadata = {
     template: "%s | DevArena",
   },
   description:
-    "DevArena is the authentic proof-of-work platform for software engineers. No fake tutorial clones or resume fluff—showcase real working video demos, solve practical engineering challenges with AI code reviews, climb the global leaderboard, and prove your real value.",
+    "DevArena is the authentic proof-of-work platform for software engineers. Publish real projects with a GitHub repo and video demo, take on build challenges, discuss with other developers and climb the leaderboard.",
   keywords: [
     "verified developer portfolio",
     "real project showcase",
     "proof of work for developers",
     "no fake projects",
     "project video demos",
-    "authentic code reviews",
+    "developer project feedback",
     "real world coding challenges",
     "developer leaderboard",
     "developer social network",
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     url: APP_URL,
     title: "DevArena - Verified Developer Showcase | Real Projects, Real Proof of Work",
     description:
-      "The platform where real projects have real value. No fake tutorial clones—showcase verified video demos, solve engineering challenges, receive AI reviews, and climb the leaderboard.",
+      "The platform where real projects have real value. Publish working video demos, solve build challenges, get replies from developers and climb the leaderboard.",
     siteName: "DevArena",
     images: [
       {
@@ -99,7 +100,7 @@ const jsonLd = {
       "url": APP_URL,
       "name": "DevArena",
       "description":
-        "The verified proof-of-work developer platform: real working projects, video demos, AI code reviews, and global leaderboard rankings.",
+        "The verified proof-of-work developer platform: real working projects, video demos, community discussion and leaderboard rankings.",
       "potentialAction": {
         "@type": "SearchAction",
         "target": `${APP_URL}/showcase?search={search_term_string}`,
@@ -132,7 +133,7 @@ export default function RootLayout({
           />
         </head>
         <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground h-screen overflow-x-hidden`}
+          className={`${fontVariables} ${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground h-screen overflow-x-hidden`}
         >
           <ThemeProvider
             attribute="class"

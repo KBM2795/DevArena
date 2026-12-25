@@ -123,7 +123,7 @@ function timeAgo(dateStr: string): string {
 
 function SkeletonRow() {
     return (
-        <div className="flex flex-col sm:flex-row gap-5 p-4 rounded-3xl animate-pulse bg-card/40 border border-border/40">
+        <div className="flex flex-col sm:flex-row gap-5 p-4 rounded-2xl animate-pulse bg-card/40 border border-border/40">
             <div className="w-full sm:w-[320px] md:w-[360px] lg:w-[400px] aspect-video rounded-2xl bg-secondary/80 shrink-0" />
             <div className="flex-1 space-y-3.5 py-2">
                 <div className="h-5 w-3/4 bg-secondary rounded-lg" />
@@ -191,23 +191,23 @@ function Thumbnail({ videoUrl, title, isNew }: { videoUrl: string; title: string
                 />
             ) : (
                 /* Sleek Code / Project Artwork Fallback */
-                <div className="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-slate-900 via-zinc-900 to-black text-white group-hover:scale-105 transition-transform duration-300">
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[11px] font-mono text-primary">
+                <div className="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-[#38397c] to-[#0d1433] dark:from-[#1f1f1f] dark:to-[#0a0a0a] text-white group-hover:scale-105 transition-transform duration-300">
+                    <div className="flex items-center justify-end gap-2">
+                        <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[11px] font-mono text-[#ffcb4d]">
                             <Terminal className="h-3.5 w-3.5" />
                             <span>dev-arena</span>
                         </div>
-                        <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <div className="h-2 w-2 rounded-full bg-[#8fd6a0] animate-pulse" />
                     </div>
 
                     <div className="space-y-1 my-auto text-center py-2">
                         <div className="inline-flex h-10 w-10 rounded-full bg-primary/20 items-center justify-center border border-primary/30 mx-auto mb-1">
-                            <Code2 className="h-5 w-5 text-primary" />
+                            <Code2 className="h-5 w-5 text-[#ffcb4d]" />
                         </div>
-                        <p className="text-xs font-semibold line-clamp-2 px-2 text-foreground/90">{title}</p>
+                        <p className="text-xs font-semibold line-clamp-2 px-2 text-white">{title}</p>
                     </div>
 
-                    <div className="flex justify-between items-center text-[10px] text-muted-foreground font-mono">
+                    <div className="flex justify-between items-center text-[11px] text-white/65 font-mono">
                         <span>proof-of-work</span>
                         <span>v2.0</span>
                     </div>
@@ -217,7 +217,7 @@ function Thumbnail({ videoUrl, title, isNew }: { videoUrl: string; title: string
             {/* Play hover overlay if video exists */}
             {hasVideo && (
                 <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 backdrop-blur-[2px]">
-                    <div className="h-13 w-13 rounded-full bg-white/95 text-black flex items-center justify-center shadow-2xl transform group-hover:scale-110 transition-transform duration-200">
+                    <div className="h-13 w-13 rounded-full bg-white/95 text-black flex items-center justify-center transform group-hover:scale-110 transition-transform duration-200">
                         <Play className="h-6 w-6 fill-current ml-0.5 text-black" />
                     </div>
                 </div>
@@ -225,16 +225,16 @@ function Thumbnail({ videoUrl, title, isNew }: { videoUrl: string; title: string
 
             {/* YouTube-style "NEW" Badge on Top Left */}
             {isNew && (
-                <div className="absolute top-2.5 left-2.5 bg-red-600 text-white text-[10px] font-black tracking-wider px-2 py-0.5 rounded shadow-md uppercase">
+                <div className="absolute top-2.5 left-2.5 bg-[#c93a27] text-white text-[11px] font-bold px-2 py-0.5 rounded">
                     New
                 </div>
             )}
 
             {/* Bottom-right Video/Code duration badge (YouTube style) */}
-            <div className="absolute bottom-2.5 right-2.5 bg-black/85 backdrop-blur-md text-white text-[11px] font-semibold px-2 py-0.5 rounded-md flex items-center gap-1 shadow-md border border-white/10">
+            <div className="absolute bottom-2.5 right-2.5 bg-black/85 backdrop-blur-md text-white text-[11px] font-semibold px-2 py-0.5 rounded-md flex items-center gap-1 border border-white/10">
                 {hasVideo ? (
                     <>
-                        <Video className="h-3 w-3 text-red-400" />
+                        <Video className="h-3 w-3 text-destructive" />
                         <span>Demo</span>
                     </>
                 ) : (
@@ -255,7 +255,7 @@ function VideoPlayer({ videoUrl }: { videoUrl: string }) {
 
     if (embedUrl) {
         return (
-            <div className="w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl">
+            <div className="w-full aspect-video bg-black rounded-2xl overflow-hidden">
                 <iframe
                     src={embedUrl}
                     className="w-full h-full"
@@ -269,7 +269,7 @@ function VideoPlayer({ videoUrl }: { videoUrl: string }) {
     // For direct videos, S3, CloudFront CDN, or any hosted video URL
     if (videoUrl) {
         return (
-            <div className="w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl">
+            <div className="w-full aspect-video bg-black rounded-2xl overflow-hidden">
                 {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                 <video
                     src={videoUrl}
@@ -353,7 +353,7 @@ function ProjectModal({
 
     return (
         <Dialog open={open} onOpenChange={onClose}>
-            <DialogContent className="max-w-4xl w-full p-0 bg-card border border-border rounded-3xl overflow-hidden max-h-[95vh] flex flex-col shadow-2xl">
+            <DialogContent className="max-w-4xl w-full p-0 bg-card rounded-2xl overflow-hidden max-h-[95vh] flex flex-col shadow-float">
                 {/* Scrollable body */}
                 <div className="overflow-y-auto flex-1">
                     {/* Video player / Banner */}
@@ -364,10 +364,10 @@ function ProjectModal({
                     ) : (
                         <div className="bg-gradient-to-r from-primary/10 via-secondary to-card p-8 border-b border-border flex items-center justify-between">
                             <div className="space-y-1">
-                                <span className="text-xs font-mono font-semibold text-primary uppercase tracking-wider">Repository Showcase</span>
-                                <h2 className="text-2xl font-bold">{sub.title}</h2>
+                                <span className="text-xs font-mono font-semibold text-primary">Repository Showcase</span>
+                                <h2 className="font-display text-2xl font-semibold">{sub.title}</h2>
                             </div>
-                            <Button asChild className="rounded-xl gap-2 bg-primary text-primary-foreground">
+                            <Button asChild className="gap-2">
                                 <a href={sub.repo_url} target="_blank" rel="noopener noreferrer">
                                     <Github className="h-4 w-4" />
                                     <span>View GitHub Repo</span>
@@ -434,8 +434,8 @@ function ProjectModal({
                                     onClick={() => onLike(sub.id)}
                                     className={`rounded-full h-10 px-4 gap-2 font-semibold transition-all border ${
                                         sub.user_has_liked
-                                            ? "bg-red-500/15 border-red-500/40 text-red-500 hover:bg-red-500/25"
-                                            : "border-border bg-secondary hover:border-red-500/40 hover:text-red-500"
+                                            ? "bg-destructive/15 border-destructive/40 text-destructive hover:bg-destructive/25"
+                                            : "border-border bg-secondary hover:border-destructive/40 hover:text-destructive"
                                     }`}
                                 >
                                     <Heart className={`h-4 w-4 ${sub.user_has_liked ? "fill-current" : ""}`} />
@@ -446,7 +446,7 @@ function ProjectModal({
                                     variant="outline"
                                     size="sm"
                                     onClick={handleShare}
-                                    className="rounded-full h-10 px-4 gap-2 border-border bg-secondary hover:bg-secondary/80 font-semibold"
+                                    className="rounded-full h-10 px-4 gap-2 font-semibold"
                                 >
                                     <Share2 className="h-4 w-4" />
                                     <span>Share</span>
@@ -456,7 +456,7 @@ function ProjectModal({
                                     variant="outline"
                                     size="sm"
                                     asChild
-                                    className="rounded-full h-10 px-4 gap-2 border-border bg-secondary hover:bg-secondary/80 font-semibold"
+                                    className="rounded-full h-10 px-4 gap-2 font-semibold"
                                 >
                                     <a href={sub.repo_url} target="_blank" rel="noopener noreferrer">
                                         <Github className="h-4 w-4" />
@@ -469,7 +469,7 @@ function ProjectModal({
                                         variant="outline"
                                         size="sm"
                                         asChild
-                                        className="rounded-full h-10 px-4 gap-2 border-border bg-secondary hover:bg-secondary/80 font-semibold"
+                                        className="rounded-full h-10 px-4 gap-2 font-semibold"
                                     >
                                         <a href={sub.video_url} target="_blank" rel="noopener noreferrer">
                                             <ExternalLink className="h-3.5 w-3.5" />
@@ -483,7 +483,7 @@ function ProjectModal({
                         {/* Description Box */}
                         {sub.project_description && (
                             <div className="space-y-2">
-                                <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">About this project</h4>
+                                <h4 className="text-xs font-bold text-muted-foreground">About this project</h4>
                                 <ExpandableDescription text={sub.project_description} />
                             </div>
                         )}
@@ -515,7 +515,7 @@ function SubmissionRow({
     return (
         <div
             onClick={onClick}
-            className="group relative flex flex-col sm:flex-row gap-4 sm:gap-6 p-3 sm:p-4 rounded-3xl bg-card border border-border shadow-sm hover:shadow-md hover:border-primary/40 hover:bg-card/90 transition-all duration-200 cursor-pointer"
+            className="group relative flex flex-col sm:flex-row gap-4 sm:gap-6 p-3 sm:p-4 rounded-2xl bg-card transition-all duration-200 cursor-pointer shadow-line hover:shadow-line-strong"
         >
             {/* Left Thumbnail (Wide 16:9 YouTube style) */}
             <div className="w-full sm:w-[300px] md:w-[360px] lg:w-[400px] aspect-video shrink-0 rounded-2xl overflow-hidden">
@@ -527,7 +527,7 @@ function SubmissionRow({
                 <div className="space-y-2">
                     {/* Title */}
                     <div className="flex items-start justify-between gap-3">
-                        <h3 className="font-bold text-base sm:text-lg md:text-xl leading-snug line-clamp-2 text-foreground group-hover:text-primary transition-colors tracking-tight">
+                        <h3 className="font-display font-semibold text-base sm:text-lg md:text-xl leading-snug line-clamp-2 text-foreground group-hover:text-primary transition-colors tracking-tight">
                             {sub.title || "Untitled Project"}
                         </h3>
                     </div>
@@ -558,7 +558,7 @@ function SubmissionRow({
                     >
                         <Avatar className="h-6 w-6 ring-1 ring-border/80 shrink-0 group-hover/creator:ring-primary/40 transition-all">
                             <AvatarImage src={sub.avatar_url} />
-                            <AvatarFallback className="text-[10px] font-bold bg-secondary">
+                            <AvatarFallback className="text-[11px] font-bold bg-secondary">
                                 {sub.display_name?.substring(0, 2).toUpperCase() || "U"}
                             </AvatarFallback>
                         </Avatar>
@@ -585,7 +585,7 @@ function SubmissionRow({
                         )}
                         {sub.video_url && (
                             <Badge variant="secondary" className="bg-secondary hover:bg-secondary/80 text-foreground border border-border/60 text-xs px-2.5 py-1 gap-1">
-                                <Video className="h-3 w-3 text-red-500" />
+                                <Video className="h-3 w-3 text-destructive" />
                                 Video Demo
                             </Badge>
                         )}
@@ -601,7 +601,7 @@ function SubmissionRow({
                             onClick={(e) => onLike(sub.id, e)}
                             className={`flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all ${
                                 sub.user_has_liked
-                                    ? "bg-red-500/10 text-red-500 border-red-500/30"
+                                    ? "bg-destructive/10 text-destructive border-destructive/30"
                                     : "text-muted-foreground border-border hover:text-foreground hover:bg-secondary"
                             }`}
                         >
@@ -896,7 +896,7 @@ export function ShowcaseGrid({ challengeId, activeTab = "explore" }: ShowcaseGri
                                 placeholder="Search project showcases, creators, tech stack..."
                                 value={searchInput}
                                 onChange={(e) => handleSearchChange(e.target.value)}
-                                className="pl-11 pr-10 bg-secondary/60 border-border h-12 rounded-full focus-visible:ring-primary/50 text-sm focus-visible:border-primary transition-all hover:bg-secondary shadow-sm"
+                                className="pl-11 pr-10 bg-secondary/60 border-border h-12 rounded-full focus-visible:ring-primary/50 text-sm focus-visible:border-primary transition-all hover:bg-secondary"
                             />
                             {searchInput && (
                                 <button
@@ -915,16 +915,16 @@ export function ShowcaseGrid({ challengeId, activeTab = "explore" }: ShowcaseGri
                             <DropdownMenuTrigger asChild>
                                 <Button
                                     variant="outline"
-                                    className="rounded-full h-11 px-4 gap-2 bg-secondary/60 border-border hover:bg-secondary text-foreground text-sm font-semibold shadow-sm"
+                                    className="rounded-full h-11 px-4 gap-2 bg-secondary/60 hover:bg-secondary text-foreground text-sm font-semibold"
                                 >
                                     <SlidersHorizontal className="h-4 w-4 text-primary" />
                                     <span>Filters</span>
-                                    <span className="text-xs text-muted-foreground uppercase font-mono">
+                                    <span className="text-xs text-muted-foreground font-mono">
                                         ({sortBy})
                                     </span>
                                 </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-48 bg-card border-border rounded-2xl p-1.5 shadow-xl">
+                            <DropdownMenuContent align="end" className="w-48 bg-card rounded-2xl p-1.5 shadow-float">
                                 <DropdownMenuLabel className="text-xs text-muted-foreground font-semibold px-2 py-1">Sort By</DropdownMenuLabel>
                                 <DropdownMenuItem
                                     onClick={() => setSortBy("newest")}
@@ -952,7 +952,7 @@ export function ShowcaseGrid({ challengeId, activeTab = "explore" }: ShowcaseGri
                             asChild
                             size="icon"
                             variant="outline"
-                            className="h-11 w-11 rounded-full bg-secondary/60 border-border hover:bg-secondary text-foreground shadow-sm group cursor-pointer"
+                            className="h-11 w-11 rounded-full bg-secondary/60 hover:bg-secondary text-foreground group cursor-pointer"
                             title="View My Showcases"
                         >
                             <Link href="/stats/projects">
@@ -973,7 +973,7 @@ export function ShowcaseGrid({ challengeId, activeTab = "explore" }: ShowcaseGri
                                 onClick={() => setActiveTag(tag.id)}
                                 className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap border shadow-xs ${
                                     isActive
-                                        ? "bg-primary text-primary-foreground border-primary shadow-sm"
+                                        ? "bg-primary text-primary-foreground border-primary"
                                         : "bg-secondary text-secondary-foreground border-border/70 hover:bg-secondary/80 hover:text-foreground"
                                 }`}
                             >
@@ -1006,7 +1006,7 @@ export function ShowcaseGrid({ challengeId, activeTab = "explore" }: ShowcaseGri
             {/* User Search Results (YouTube-style channel cards) */}
             {userSearchResults.length > 0 && debouncedSearch && activeTab === "explore" && (
                 <div className="space-y-3">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-1 flex items-center gap-1.5">
+                    <h3 className="text-xs font-bold text-muted-foreground px-1 flex items-center gap-1.5">
                         <Users className="h-3.5 w-3.5" />
                         People
                     </h3>
@@ -1024,24 +1024,24 @@ export function ShowcaseGrid({ challengeId, activeTab = "explore" }: ShowcaseGri
                             {Array.from({ length: 5 }).map((_, i) => <SkeletonRow key={i} />)}
                         </div>
                     ) : !isSignedIn ? (
-                        <div className="flex flex-col items-center justify-center py-20 text-center border border-dashed border-border rounded-3xl bg-card shadow-sm p-8 space-y-4">
+                        <div className="flex flex-col items-center justify-center py-20 text-center border border-dashed border-border rounded-2xl bg-card p-8 space-y-4">
                             <div className="h-16 w-16 rounded-full bg-secondary flex items-center justify-center border border-border">
                                 <Users className="h-8 w-8 text-muted-foreground" />
                             </div>
                             <div className="space-y-1">
-                                <h3 className="text-xl font-bold">Sign in to see your feed</h3>
+                                <h3 className="font-display text-xl font-semibold">Sign in to see your feed</h3>
                                 <p className="text-muted-foreground text-sm max-w-sm">
                                     Follow other developers to see their projects here.
                                 </p>
                             </div>
                         </div>
                     ) : followingSubmissions.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center py-20 text-center border border-dashed border-border rounded-3xl bg-card shadow-sm p-8 space-y-4">
+                        <div className="flex flex-col items-center justify-center py-20 text-center border border-dashed border-border rounded-2xl bg-card p-8 space-y-4">
                             <div className="h-16 w-16 rounded-full bg-secondary flex items-center justify-center border border-border">
                                 <Users className="h-8 w-8 text-primary" />
                             </div>
                             <div className="space-y-1">
-                                <h3 className="text-xl font-bold">No projects from followed users</h3>
+                                <h3 className="font-display text-xl font-semibold">No projects from followed users</h3>
                                 <p className="text-muted-foreground text-sm max-w-sm">
                                     Follow more people from the leaderboard or search to see their projects here.
                                 </p>
@@ -1066,7 +1066,7 @@ export function ShowcaseGrid({ challengeId, activeTab = "explore" }: ShowcaseGri
                                             setFollowingPage(next)
                                             fetchFollowingFeed(next, true)
                                         }}
-                                        className="rounded-full h-12 px-8 border-border bg-secondary hover:bg-secondary/80 gap-2 font-semibold shadow-sm"
+                                        className="rounded-full h-12 px-8 gap-2 font-semibold"
                                     >
                                         <ChevronDown className="h-4 w-4" />
                                         Load More
@@ -1084,19 +1084,19 @@ export function ShowcaseGrid({ challengeId, activeTab = "explore" }: ShowcaseGri
                     {Array.from({ length: 5 }).map((_, i) => <SkeletonRow key={i} />)}
                 </div>
             ) : displayedSubmissions.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-20 text-center border border-dashed border-border rounded-3xl bg-card shadow-sm p-8 space-y-4">
+                <div className="flex flex-col items-center justify-center py-20 text-center border border-dashed border-border rounded-2xl bg-card p-8 space-y-4">
                     {debouncedSearch ? (
                         <>
                             <div className="h-16 w-16 rounded-full bg-secondary flex items-center justify-center border border-border">
                                 <Search className="h-8 w-8 text-muted-foreground" />
                             </div>
                             <div className="space-y-1">
-                                <h3 className="text-xl font-bold">No results found</h3>
+                                <h3 className="font-display text-xl font-semibold">No results found</h3>
                                 <p className="text-muted-foreground text-sm max-w-sm">
                                     Try different keywords or remove filters to find project showcases.
                                 </p>
                             </div>
-                            <Button variant="outline" className="rounded-full bg-secondary border-border" onClick={clearSearch}>
+                            <Button variant="outline" className="rounded-full" onClick={clearSearch}>
                                 Clear search
                             </Button>
                         </>
@@ -1106,7 +1106,7 @@ export function ShowcaseGrid({ challengeId, activeTab = "explore" }: ShowcaseGri
                                 <Sparkles className="h-8 w-8 text-primary" />
                             </div>
                             <div className="space-y-1">
-                                <h3 className="text-xl font-bold">No projects under this filter</h3>
+                                <h3 className="font-display text-xl font-semibold">No projects under this filter</h3>
                                 <p className="text-muted-foreground text-sm max-w-sm">
                                     {challengeId
                                         ? "Be the first to submit a solution for this challenge!"
@@ -1114,7 +1114,7 @@ export function ShowcaseGrid({ challengeId, activeTab = "explore" }: ShowcaseGri
                                 </p>
                             </div>
                             {activeTag !== "all" && (
-                                <Button variant="outline" className="rounded-full bg-secondary border-border" onClick={() => setActiveTag("all")}>
+                                <Button variant="outline" className="rounded-full" onClick={() => setActiveTag("all")}>
                                     Show All Projects
                                 </Button>
                             )}
@@ -1144,7 +1144,7 @@ export function ShowcaseGrid({ challengeId, activeTab = "explore" }: ShowcaseGri
                             <Button
                                 variant="outline"
                                 onClick={() => setCurrentPage(p => p + 1)}
-                                className="rounded-full h-12 px-8 border-border bg-secondary hover:bg-secondary/80 gap-2 font-semibold shadow-sm"
+                                className="rounded-full h-12 px-8 gap-2 font-semibold"
                             >
                                 <ChevronDown className="h-4 w-4" />
                                 Load More Projects

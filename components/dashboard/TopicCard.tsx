@@ -28,7 +28,7 @@ export function TopicCard({
 
     return (
         <Card className={cn(
-            "group bg-card border border-border rounded-3xl p-2 hover:border-primary/40 hover:bg-card/90 transition-all duration-300 hover:-translate-y-1 shadow-sm",
+            "group bg-card rounded-2xl p-2 transition-all duration-300 shadow-line hover:shadow-line-strong",
             className
         )}>
             <CardHeader className="pb-4">
@@ -59,7 +59,7 @@ export function TopicCard({
                 </div>
             </CardContent>
             <CardFooter>
-                <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl h-12 font-semibold text-base group/btn">
+                <Button className="w-full h-12 font-semibold text-base group/btn">
                     Continue <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
                 </Button>
             </CardFooter>

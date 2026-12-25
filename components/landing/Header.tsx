@@ -2,117 +2,121 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import Image from "next/image"
-import { Menu, X } from "lucide-react"
 import { SignedIn, SignedOut } from "@clerk/nextjs"
-import { useRouter } from "next/navigation"
-import { ModeToggle } from "@/components/ui/mode-toggle"
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "framer-motion"
+import { Menu, X } from "lucide-react"
+
+import { primaryButton, secondaryButton } from "@/components/marketing/buttons"
+import { Clay } from "@/components/marketing/Clay"
+import { Logo } from "@/components/marketing/Logo"
+import { ThemeSwitch } from "@/components/marketing/ThemeSwitch"
+import { cn } from "@/lib/utils"
+
+const links = [
+  { href: "/#features", label: "Features" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#scoring", label: "Scoring" },
+  { href: "/#faq", label: "FAQ" },
+]
 
 export function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const router = useRouter()
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen)
-  const closeMenu = () => setIsMenuOpen(false)
+  const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
+  const { scrollYProgress } = useScroll()
+  const crawl = useSpring(scrollYProgress, { stiffness: 80, damping: 22 })
+  const bugLeft = useTransform(crawl, (v) => `${3 + v * 92}%`)
 
   return (
-    <header className="sticky top-0 z-50 w-full border-none bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60 transition-all duration-300">
-      <div className="container flex h-20 min-w-full items-center justify-between px-4 md:px-8">
-        <div className="flex items-center gap-2">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 cursor-pointer" onClick={closeMenu}>
-            <div className="relative h-10 w-auto aspect-[3/1]">
-              <Image
-                src="/assets/DevArenaFullLogo.png"
-                alt="DevArena Logo"
-                width={130}
-                height={50}
-                className="object-contain h-full w-auto dark:invert"
-                priority
-              />
-            </div>
-            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary ring-1 ring-primary/20">
-              Beta
-            </span>
-          </Link>
-        </div>
+    <header className="sticky top-6 z-50 px-3">
+      <div className="relative mx-auto max-w-6xl rounded-[1.75rem] bg-card shadow-[0_14px_34px_-18px_rgb(10_16_40/0.5),inset_0_-3px_0_rgb(0_0_0/0.05)]">
+        <div className="flex h-16 items-center justify-between gap-4 pl-4 pr-3 md:pl-6">
+          <Logo />
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
-          <Link href="#showcase" className="hover:text-foreground transition-colors cursor-pointer">
-            Showcase
-          </Link>
-          <Link href="#challenges" className="hover:text-foreground transition-colors cursor-pointer">
-            Challenges
-          </Link>
-          <Link href="#why-devarena" className="hover:text-foreground transition-colors cursor-pointer">
-            Why DevArena?
-          </Link>
-          <Link href="#how-it-works" className="hover:text-foreground transition-colors cursor-pointer">
-            How It Works
-          </Link>
-        </nav>
-
-        <div className="flex items-center gap-6">
-          <div className="hidden sm:block">
-            <ModeToggle />
-          </div>
-          <SignedIn>
-            <Link href="/home" className="text-sm font-medium text-muted-foreground hover:text-foreground hidden sm:block cursor-pointer">
-              Dashboard
-            </Link>
-          </SignedIn>
-          <SignedOut>
-            <Link href="/login" className="text-sm font-medium text-muted-foreground hover:text-foreground hidden sm:block cursor-pointer">
-              Log in
-            </Link>
-          </SignedOut>
-
-
-          <Button
-            className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg px-6 hidden sm:inline-flex"
-            onClick={() => {
-              router.push('/sign-up')
-            }}
-          >
-            Get Started
-          </Button>
-
-          {/* Mobile Menu Toggle */}
-          <button className="md:hidden p-2 text-muted-foreground hover:text-foreground" onClick={toggleMenu}>
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu Overlay */}
-      {isMenuOpen && (
-        <div className="md:hidden absolute top-20 left-0 w-full bg-card border-b border-border shadow-xl p-4 flex flex-col gap-4 animate-in slide-in-from-top-5 duration-200">
-          <nav className="flex flex-col gap-4 text-base font-medium text-muted-foreground">
-            <Link href="#showcase" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-secondary" onClick={closeMenu}>
-              Showcase
-            </Link>
-            <Link href="#challenges" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-secondary" onClick={closeMenu}>
-              Challenges
-            </Link>
-            <Link href="#why-devarena" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-secondary" onClick={closeMenu}>
-              Why DevArena?
-            </Link>
-            <Link href="#how-it-works" className="hover:text-foreground transition-colors cursor-pointer p-2 rounded-lg hover:bg-secondary" onClick={closeMenu}>
-              How It Works
-            </Link>
+          <nav aria-label="Main" className="hidden items-center gap-1 text-[0.95rem] font-medium md:flex">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="rounded-full px-4 py-2 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
-          <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-border">
-            <Link href="/login" className="text-center text-sm font-medium text-muted-foreground hover:text-foreground p-2 rounded-lg hover:bg-secondary" onClick={closeMenu}>
-              Log in
-            </Link>
-            <div className="flex justify-center py-2">
-              <ModeToggle />
-            </div>
-            <Button className="w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg" onClick={closeMenu}>Get Started</Button>
+
+          <div className="flex items-center gap-2">
+            <ThemeSwitch />
+            <SignedOut>
+              <Link href="/login" className="hidden h-10 items-center rounded-full px-4 text-[0.95rem] font-semibold hover:bg-muted sm:inline-flex">
+                Log in
+              </Link>
+              <Link href="/sign-up" className={cn(primaryButton, "hidden h-11 px-5 text-[0.95rem] sm:inline-flex")}>
+                Create account
+              </Link>
+            </SignedOut>
+            <SignedIn>
+              <Link href="/home" className={cn(primaryButton, "hidden h-11 px-5 text-[0.95rem] sm:inline-flex")}>
+                Open dashboard
+              </Link>
+            </SignedIn>
+            <button
+              type="button"
+              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+              onClick={() => setOpen((value) => !value)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+            >
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
           </div>
         </div>
-      )}
+
+        {/* Reading progress: a ladybug walks along the top of the bar. */}
+        <motion.div aria-hidden style={{ left: bugLeft }} className="pointer-events-none absolute -top-[1.3rem] -ml-4 w-8">
+          <div className="crawl">
+            <Clay name="ladybug" className="w-full" sizes="40px" />
+          </div>
+        </motion.div>
+
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              id="mobile-menu"
+              initial={{ height: 0 }}
+              animate={{ height: "auto" }}
+              exit={{ height: 0 }}
+              transition={{ type: "spring", bounce: 0.15, duration: 0.45 }}
+              className="overflow-hidden md:hidden"
+            >
+              <div className="px-4 pb-4">
+                <nav aria-label="Mobile" className="flex flex-col">
+                  {links.map((link) => (
+                    <Link key={link.href} href={link.href} onClick={close} className="px-2 py-3 font-display text-2xl font-semibold">
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+                <div className="mt-3 grid gap-2">
+                  <SignedOut>
+                    <Link href="/sign-up" onClick={close} className={cn(primaryButton, "h-12")}>
+                      Create account
+                    </Link>
+                    <Link href="/login" onClick={close} className={cn(secondaryButton, "h-12 bg-muted")}>
+                      Log in
+                    </Link>
+                  </SignedOut>
+                  <SignedIn>
+                    <Link href="/home" onClick={close} className={cn(primaryButton, "h-12")}>
+                      Open dashboard
+                    </Link>
+                  </SignedIn>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </header>
   )
 }

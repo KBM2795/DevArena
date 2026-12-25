@@ -158,7 +158,7 @@ export function ChallengeFilters({
     return (
         <div className="space-y-4">
             {/* Top Row: Search and Secondary Filters */}
-            <div className="flex flex-col md:flex-row gap-4 items-center bg-card p-4 rounded-2xl border border-border shadow-sm transition-all hover:shadow-md">
+            <div className="flex flex-col md:flex-row gap-4 items-center bg-card p-4 rounded-2xl transition-all shadow-line hover:shadow-line-strong">
                 <div className="relative flex-1 w-full">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
@@ -179,7 +179,7 @@ export function ChallengeFilters({
 
                 <div className="flex gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 no-scrollbar">
                     <Select value={selectedDifficulty} onValueChange={setSelectedDifficulty}>
-                        <SelectTrigger className="w-[130px] bg-secondary/50 border-input hover:bg-secondary transition-colors">
+                        <SelectTrigger className="w-[150px] shrink-0 bg-secondary/50 border-input hover:bg-secondary transition-colors">
                             <SelectValue placeholder="Difficulty" />
                         </SelectTrigger>
                         <SelectContent>
@@ -191,7 +191,7 @@ export function ChallengeFilters({
                     </Select>
 
                     <Select value={selectedStatus} onValueChange={setSelectedStatus}>
-                        <SelectTrigger className="w-[130px] bg-secondary/50 border-input hover:bg-secondary transition-colors">
+                        <SelectTrigger className="w-[150px] shrink-0 bg-secondary/50 border-input hover:bg-secondary transition-colors">
                             <SelectValue placeholder="Status" />
                         </SelectTrigger>
                         <SelectContent>
@@ -215,7 +215,7 @@ export function ChallengeFilters({
                                 </span>
                             )}
                         </Button>
-                        <DialogContent className="max-w-3xl p-0 overflow-hidden gap-0 sm:rounded-2xl border-border/80 shadow-2xl">
+                        <DialogContent className="max-w-3xl p-0 overflow-hidden gap-0 sm:rounded-2xl border-border/80">
                             <DialogTitle className="sr-only">Filter Challenges</DialogTitle>
                             <DialogDescription className="sr-only">
                                 Select categories and tags to filter challenges
@@ -229,7 +229,7 @@ export function ChallengeFilters({
                                     <div className="bg-destructive/10 p-4 rounded-full mb-4">
                                         <X className="h-8 w-8 text-destructive" />
                                     </div>
-                                    <h3 className="text-lg font-semibold">Failed to load filters</h3>
+                                    <h3 className="font-display text-lg font-semibold">Failed to load filters</h3>
                                     <p className="text-muted-foreground mt-2">Please check your connection and try again.</p>
                                     <Button
                                         variant="outline"
@@ -244,7 +244,7 @@ export function ChallengeFilters({
                                     <div className="flex h-[500px]">
                                         {/* Left Column: Categories */}
                                         <div className="w-1/3 border-r bg-muted/30 p-4 space-y-2 overflow-y-auto">
-                                            <h4 className="text-sm font-semibold px-2 mb-3 text-muted-foreground uppercase tracking-wider">Categories</h4>
+                                            <h4 className="text-sm font-semibold px-2 mb-3 text-muted-foreground">Categories</h4>
                                             {categories?.map((cat) => {
                                                 const Icon = categoryIcons[cat.category] || Code2
                                                 return (
@@ -254,7 +254,7 @@ export function ChallengeFilters({
                                                         className={cn(
                                                             "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all text-left",
                                                             activeCategory === cat.category
-                                                                ? "bg-primary/10 text-primary shadow-sm"
+                                                                ? "bg-primary/10 text-primary"
                                                                 : "text-muted-foreground hover:bg-muted hover:text-foreground"
                                                         )}
                                                     >
@@ -272,7 +272,7 @@ export function ChallengeFilters({
                                         <div className="flex-1 p-6 overflow-y-auto bg-background">
                                             <div className="flex justify-between items-center mb-6">
                                                 <div>
-                                                    <h3 className="text-lg font-semibold flex items-center gap-2">
+                                                    <h3 className="font-display text-lg font-semibold flex items-center gap-2">
                                                         {formatCategoryName(activeCategory)}
                                                     </h3>
                                                     <p className="text-sm text-muted-foreground">Select technologies to filter</p>
@@ -297,7 +297,7 @@ export function ChallengeFilters({
                                                             className={cn(
                                                                 "flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all hover:scale-[1.01] active:scale-[0.99]",
                                                                 isSelected
-                                                                    ? "bg-primary/5 border-primary shadow-sm"
+                                                                    ? "bg-primary/5 border-primary"
                                                                     : "bg-card border-border/40 hover:border-primary/30 hover:bg-accent/5"
                                                             )}
                                                         >
@@ -375,10 +375,10 @@ export function ChallengeFilters({
                             key={type.id}
                             onClick={() => toggleSelection(type.id)}
                             className={cn(
-                                "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap border shadow-sm",
+                                "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap border",
                                 isActive
-                                    ? "bg-primary text-primary-foreground border-primary shadow-md ring-2 ring-primary/20"
-                                    : "bg-card text-muted-foreground border-border hover:bg-card/90 hover:text-foreground hover:border-primary/40"
+                                    ? "bg-primary text-primary-foreground border-primary"
+                                    : "bg-card text-muted-foreground border-border hover:text-foreground hover:border-foreground/25"
                             )}
                         >
                             <type.icon className={cn("h-4 w-4", isActive ? "text-primary-foreground" : "text-muted-foreground")} />

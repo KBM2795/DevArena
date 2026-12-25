@@ -97,9 +97,9 @@ export default function UserProfilePage() {
                 <div className="h-20 w-20 rounded-full bg-secondary flex items-center justify-center border border-border">
                     <Users className="h-10 w-10 text-muted-foreground" />
                 </div>
-                <h1 className="text-2xl font-bold">User not found</h1>
+                <h1 className="font-display text-2xl font-semibold">User not found</h1>
                 <p className="text-muted-foreground text-sm">The user @{username} doesn&apos;t exist or hasn&apos;t completed onboarding.</p>
-                <Button asChild variant="outline" className="rounded-xl">
+                <Button asChild variant="outline">
                     <Link href="/showcase">
                         <ArrowLeft className="h-4 w-4 mr-2" />
                         Back to Showcase
@@ -114,12 +114,10 @@ export default function UserProfilePage() {
     return (
         <div className="min-h-screen pb-12">
             {/* Background */}
-            <div className="fixed inset-0 bg-[url('/assets/noise.png')] opacity-5 pointer-events-none -z-20" />
-            <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/8 rounded-full blur-[100px] pointer-events-none -z-10" />
 
             <div className="container max-w-5xl mx-auto px-4 pt-6 md:pt-10 space-y-8">
                 {/* Back Button */}
-                <Button asChild variant="ghost" size="sm" className="rounded-xl text-muted-foreground hover:text-foreground -ml-2">
+                <Button asChild variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground -ml-2">
                     <Link href="/showcase">
                         <ArrowLeft className="h-4 w-4 mr-1.5" />
                         Back
@@ -130,7 +128,7 @@ export default function UserProfilePage() {
                 <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-start">
                     {/* Avatar */}
                     <div className="shrink-0">
-                        <div className="h-28 w-28 md:h-36 md:w-36 rounded-full border-4 border-background shadow-2xl overflow-hidden ring-2 ring-border">
+                        <div className="h-28 w-28 md:h-36 md:w-36 rounded-full border-4 border-background overflow-hidden ring-2 ring-border">
                             <Avatar className="h-full w-full">
                                 <AvatarImage src={profile.avatar_url} className="object-cover" />
                                 <AvatarFallback className="text-3xl font-bold bg-muted">
@@ -144,7 +142,7 @@ export default function UserProfilePage() {
                     <div className="flex-1 space-y-3">
                         <div className="flex items-start justify-between gap-4 flex-wrap">
                             <div>
-                                <h1 className="text-3xl md:text-4xl font-black tracking-tight">{displayName}</h1>
+                                <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight">{displayName}</h1>
                                 {profile.username && (
                                     <p className="text-muted-foreground text-sm font-medium">@{profile.username}</p>
                                 )}
@@ -196,13 +194,13 @@ export default function UserProfilePage() {
                             )}
                             {profile.rank > 0 && (
                                 <Badge variant="outline" className="gap-1 text-xs">
-                                    <Trophy className="h-3 w-3 text-yellow-500" />
+                                    <Trophy className="h-3 w-3 text-points" />
                                     Rank #{profile.rank}
                                 </Badge>
                             )}
                             {profile.current_streak > 0 && (
                                 <Badge variant="outline" className="gap-1 text-xs">
-                                    <Flame className="h-3 w-3 text-orange-500" />
+                                    <Flame className="h-3 w-3 text-primary" />
                                     {profile.current_streak} day streak
                                 </Badge>
                             )}
@@ -223,31 +221,31 @@ export default function UserProfilePage() {
 
                 {/* Stats Cards */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    <Card className="bg-card border-border">
+                    <Card className="bg-card shadow-line">
                         <CardContent className="p-4 flex flex-col items-center text-center">
                             <Star className="h-5 w-5 text-primary mb-1" />
-                            <span className="text-xl font-black">{profile.total_score.toLocaleString()}</span>
+                            <span className="text-xl font-bold">{profile.total_score.toLocaleString()}</span>
                             <span className="text-xs text-muted-foreground">Total Score</span>
                         </CardContent>
                     </Card>
-                    <Card className="bg-card border-border">
+                    <Card className="bg-card shadow-line">
                         <CardContent className="p-4 flex flex-col items-center text-center">
-                            <Award className="h-5 w-5 text-emerald-500 mb-1" />
-                            <span className="text-xl font-black">{profile.challenges_completed}</span>
+                            <Award className="h-5 w-5 text-success mb-1" />
+                            <span className="text-xl font-bold">{profile.challenges_completed}</span>
                             <span className="text-xs text-muted-foreground">Challenges</span>
                         </CardContent>
                     </Card>
-                    <Card className="bg-card border-border">
+                    <Card className="bg-card shadow-line">
                         <CardContent className="p-4 flex flex-col items-center text-center">
-                            <Flame className="h-5 w-5 text-orange-500 mb-1" />
-                            <span className="text-xl font-black">{profile.current_streak}</span>
+                            <Flame className="h-5 w-5 text-primary mb-1" />
+                            <span className="text-xl font-bold">{profile.current_streak}</span>
                             <span className="text-xs text-muted-foreground">Current Streak</span>
                         </CardContent>
                     </Card>
-                    <Card className="bg-card border-border">
+                    <Card className="bg-card shadow-line">
                         <CardContent className="p-4 flex flex-col items-center text-center">
-                            <Trophy className="h-5 w-5 text-yellow-500 mb-1" />
-                            <span className="text-xl font-black">{profile.longest_streak}</span>
+                            <Trophy className="h-5 w-5 text-points mb-1" />
+                            <span className="text-xl font-bold">{profile.longest_streak}</span>
                             <span className="text-xs text-muted-foreground">Best Streak</span>
                         </CardContent>
                     </Card>
@@ -255,7 +253,7 @@ export default function UserProfilePage() {
 
                 {/* Showcases Section */}
                 <div className="space-y-4">
-                    <h2 className="text-xl font-bold flex items-center gap-2">
+                    <h2 className="font-display text-xl font-semibold flex items-center gap-2">
                         <Video className="h-5 w-5 text-primary" />
                         Project Showcases
                     </h2>
@@ -309,7 +307,7 @@ function ShowcaseCard({ sub, onClick }: { sub: SubmissionDetail; onClick: () => 
     return (
         <div
             onClick={onClick}
-            className="group block bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-primary/40 hover:bg-card/90 transition-all duration-200 cursor-pointer"
+            className="group block bg-card rounded-2xl overflow-hidden transition-all duration-200 cursor-pointer shadow-line hover:shadow-line-strong"
         >
             {/* Thumbnail */}
             <div className="aspect-video bg-secondary/70 relative overflow-hidden">
@@ -328,24 +326,24 @@ function ShowcaseCard({ sub, onClick }: { sub: SubmissionDetail; onClick: () => 
                         className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                 ) : (
-                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-900 via-zinc-900 to-black">
-                        <Code2 className="h-8 w-8 text-primary/60" />
+                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#38397c] to-[#0d1433] dark:from-[#1f1f1f] dark:to-[#0a0a0a]">
+                        <Code2 className="h-8 w-8 text-[#ffcb4d]/60" />
                     </div>
                 )}
 
                 {/* Video badge */}
-                <div className="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-semibold px-2 py-0.5 rounded-md flex items-center gap-1">
+                <div className="absolute bottom-2 right-2 bg-black/80 text-white text-[11px] font-semibold px-2 py-0.5 rounded-md flex items-center gap-1">
                     {hasVideo ? (
-                        <><Video className="h-3 w-3 text-red-400" /> Demo</>
+                        <><Video className="h-3 w-3 text-destructive" /> Demo</>
                     ) : (
-                        <><Code2 className="h-3 w-3 text-primary" /> Code</>
+                        <><Code2 className="h-3 w-3 text-[#ffcb4d]" /> Code</>
                     )}
                 </div>
             </div>
 
             {/* Info */}
             <div className="p-4 space-y-2">
-                <h3 className="font-bold text-sm line-clamp-2 group-hover:text-primary transition-colors">
+                <h3 className="font-display font-semibold text-sm line-clamp-2 group-hover:text-primary transition-colors">
                     {sub.title || "Untitled Project"}
                 </h3>
 
@@ -361,7 +359,7 @@ function ShowcaseCard({ sub, onClick }: { sub: SubmissionDetail; onClick: () => 
                 </div>
 
                 {sub.challenge_title && (
-                    <Badge variant="outline" className="text-[10px] text-primary border-primary/30 gap-1">
+                    <Badge variant="outline" className="text-[11px] text-primary border-primary/30 gap-1">
                         <Award className="h-3 w-3" />
                         {sub.challenge_title}
                     </Badge>

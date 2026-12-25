@@ -126,20 +126,20 @@ function ProjectThumbnail({ videoUrl, title, isNew }: { videoUrl: string; title:
                     className="absolute inset-0 w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300"
                 />
             ) : (
-                <div className="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-slate-900 via-zinc-900 to-black text-white group-hover/thumb:scale-105 transition-transform duration-300">
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded border border-white/10 text-[11px] font-mono text-primary">
+                <div className="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-[#38397c] to-[#0d1433] dark:from-[#1f1f1f] dark:to-[#0a0a0a] text-white group-hover/thumb:scale-105 transition-transform duration-300">
+                    <div className="flex items-center justify-end gap-2">
+                        <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded border border-white/10 text-[11px] font-mono text-[#ffcb4d]">
                             <Terminal className="h-3.5 w-3.5" />
                             <span>dev-arena</span>
                         </div>
-                        <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <div className="h-2 w-2 rounded-full bg-[#8fd6a0] animate-pulse" />
                     </div>
 
                     <div className="text-center py-2">
-                        <p className="text-xs font-semibold line-clamp-2 px-2 text-foreground/90">{title}</p>
+                        <p className="text-xs font-semibold line-clamp-2 px-2 text-white">{title}</p>
                     </div>
 
-                    <div className="flex justify-between items-center text-[10px] text-muted-foreground font-mono">
+                    <div className="flex justify-between items-center text-[11px] text-white/65 font-mono">
                         <span>portfolio</span>
                         <span>v2.0</span>
                     </div>
@@ -148,22 +148,22 @@ function ProjectThumbnail({ videoUrl, title, isNew }: { videoUrl: string; title:
 
             {hasVideo && (
                 <div className="absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-200 backdrop-blur-[2px]">
-                    <div className="h-12 w-12 rounded-full bg-white/95 text-black flex items-center justify-center shadow-xl transform group-hover/thumb:scale-110 transition-transform duration-200">
+                    <div className="h-12 w-12 rounded-full bg-white/95 text-black flex items-center justify-center transform group-hover/thumb:scale-110 transition-transform duration-200">
                         <Play className="h-5 w-5 fill-current ml-0.5 text-black" />
                     </div>
                 </div>
             )}
 
             {isNew && (
-                <div className="absolute top-2.5 left-2.5 bg-red-600 text-white text-[10px] font-black tracking-wider px-2 py-0.5 rounded shadow uppercase">
+                <div className="absolute top-2.5 left-2.5 bg-[#c93a27] text-white text-[11px] font-bold px-2 py-0.5 rounded shadow">
                     New
                 </div>
             )}
 
-            <div className="absolute bottom-2.5 right-2.5 bg-black/85 backdrop-blur-md text-white text-[11px] font-semibold px-2 py-0.5 rounded flex items-center gap-1 border border-white/10 shadow-sm">
+            <div className="absolute bottom-2.5 right-2.5 bg-black/85 backdrop-blur-md text-white text-[11px] font-semibold px-2 py-0.5 rounded flex items-center gap-1 border border-white/10">
                 {hasVideo ? (
                     <>
-                        <Video className="h-3 w-3 text-red-400" />
+                        <Video className="h-3 w-3 text-destructive" />
                         <span>Demo</span>
                     </>
                 ) : (
@@ -544,7 +544,7 @@ export default function AllMyProjectsPage() {
                         </Link>
                     </Button>
 
-                    <Button onClick={() => setUploadOpen(true)} size="sm" className="rounded-full gap-1.5 bg-primary text-primary-foreground font-semibold shadow-sm cursor-pointer">
+                    <Button onClick={() => setUploadOpen(true)} size="sm" className="rounded-full gap-1.5 font-semibold cursor-pointer">
                         <Upload className="h-4 w-4" />
                         <span>Upload Showcase</span>
                     </Button>
@@ -553,7 +553,7 @@ export default function AllMyProjectsPage() {
                 {/* Page Title Header */}
                 <div className="space-y-2">
                     <div className="flex items-center gap-3">
-                        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
+                        <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-foreground">
                             My Project Showcases
                         </h1>
                         <Badge variant="secondary" className="bg-secondary text-sm px-3 py-1 border border-border font-bold">
@@ -593,16 +593,16 @@ export default function AllMyProjectsPage() {
                             <DropdownMenuTrigger asChild>
                                 <Button
                                     variant="outline"
-                                    className="rounded-full h-11 px-4 gap-2 bg-secondary/60 border-border hover:bg-secondary text-foreground text-sm font-semibold self-end sm:self-auto"
+                                    className="rounded-full h-11 px-4 gap-2 bg-secondary/60 hover:bg-secondary text-foreground text-sm font-semibold self-end sm:self-auto"
                                 >
                                     <SlidersHorizontal className="h-4 w-4 text-primary" />
                                     <span>Sort</span>
-                                    <span className="text-xs text-muted-foreground uppercase font-mono">
+                                    <span className="text-xs text-muted-foreground font-mono">
                                         ({sortBy})
                                     </span>
                                 </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-48 bg-card border-border rounded-2xl p-1.5 shadow-xl">
+                            <DropdownMenuContent align="end" className="w-48 bg-card rounded-2xl p-1.5 shadow-float">
                                 <DropdownMenuLabel className="text-xs text-muted-foreground font-semibold px-2 py-1">Order By</DropdownMenuLabel>
                                 <DropdownMenuItem
                                     onClick={() => setSortBy("newest")}
@@ -636,7 +636,7 @@ export default function AllMyProjectsPage() {
                                     onClick={() => setActiveTag(tag.id)}
                                     className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap border shadow-xs ${
                                         isActive
-                                            ? "bg-primary text-primary-foreground border-primary shadow-sm"
+                                            ? "bg-primary text-primary-foreground border-primary"
                                             : "bg-secondary text-secondary-foreground border-border hover:bg-secondary/80 hover:text-foreground"
                                     }`}
                                 >
@@ -651,7 +651,7 @@ export default function AllMyProjectsPage() {
                 {loading ? (
                     <div className="space-y-4">
                         {Array.from({ length: 4 }).map((_, i) => (
-                            <div key={i} className="flex flex-col sm:flex-row gap-5 p-4 rounded-3xl animate-pulse bg-card border border-border">
+                            <div key={i} className="flex flex-col sm:flex-row gap-5 p-4 rounded-2xl animate-pulse bg-card shadow-line">
                                 <div className="w-full sm:w-[300px] md:w-[340px] aspect-video rounded-2xl bg-secondary shrink-0" />
                                 <div className="flex-1 space-y-3 py-1">
                                     <div className="h-5 w-3/4 bg-secondary rounded-lg" />
@@ -663,19 +663,19 @@ export default function AllMyProjectsPage() {
                         ))}
                     </div>
                 ) : displayedItems.length === 0 ? (
-                    <div className="text-center py-16 border border-dashed border-border bg-card rounded-3xl p-8 space-y-4 shadow-sm">
+                    <div className="text-center py-16 border border-dashed border-border bg-card rounded-2xl p-8 space-y-4">
                         <div className="h-16 w-16 rounded-full bg-secondary border border-border flex items-center justify-center mx-auto">
                             <Sparkles className="h-7 w-7 text-primary" />
                         </div>
                         <div className="space-y-1">
-                            <h3 className="text-xl font-bold">No project showcases match your search</h3>
+                            <h3 className="font-display text-xl font-semibold">No project showcases match your search</h3>
                             <p className="text-muted-foreground text-sm max-w-sm mx-auto">
                                 Try clearing your search keyword or switching the category filter.
                             </p>
                         </div>
                         <Button
                             variant="outline"
-                            className="rounded-full bg-secondary border-border"
+                            className="rounded-full"
                             onClick={() => { setSearchInput(""); setActiveTag("all"); }}
                         >
                             Reset filters
@@ -689,7 +689,7 @@ export default function AllMyProjectsPage() {
                                 <div
                                     key={sub.id}
                                     onClick={() => setSelectedProject(sub)}
-                                    className="group flex flex-col sm:flex-row gap-4 sm:gap-6 p-3.5 sm:p-4 rounded-3xl bg-card border border-border shadow-sm hover:shadow-md hover:border-primary/40 hover:bg-card/90 transition-all duration-200 cursor-pointer"
+                                    className="group flex flex-col sm:flex-row gap-4 sm:gap-6 p-3.5 sm:p-4 rounded-2xl bg-card transition-all duration-200 cursor-pointer shadow-line hover:shadow-line-strong"
                                 >
                                     {/* Left 16:9 Thumbnail (YouTube style) */}
                                     <div className="w-full sm:w-[280px] md:w-[340px] lg:w-[360px] aspect-video shrink-0 rounded-2xl overflow-hidden">
@@ -701,7 +701,7 @@ export default function AllMyProjectsPage() {
                                         <div className="space-y-2">
                                             {/* Top Row: Type Badge + Management Controls */}
                                             <div className="flex justify-between items-start gap-2">
-                                                <span className="text-[10px] uppercase font-bold tracking-wider text-primary bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20">
+                                                <span className="text-[11px] font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20">
                                                     {sub.challenge_title ? `Challenge: ${sub.challenge_title}` : "Open Showcase"}
                                                 </span>
 
@@ -725,7 +725,7 @@ export default function AllMyProjectsPage() {
                                                             e.stopPropagation()
                                                             handleDeleteProject(sub.id)
                                                         }}
-                                                        className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-red-500 hover:bg-red-500/10 gap-1.5 font-semibold"
+                                                        className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-destructive hover:bg-destructive/10 gap-1.5 font-semibold"
                                                     >
                                                         <Trash2 className="h-3.5 w-3.5" />
                                                         <span>Delete</span>
@@ -734,14 +734,14 @@ export default function AllMyProjectsPage() {
                                             </div>
 
                                             {/* Title */}
-                                            <h3 className="text-base sm:text-lg md:text-xl font-bold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                                            <h3 className="font-display text-base sm:text-lg md:text-xl font-semibold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
                                                 {sub.title}
                                             </h3>
 
                                             {/* Meta line */}
                                             <div className="flex items-center gap-2 text-xs text-muted-foreground">
                                                 <span className="flex items-center gap-1 font-medium">
-                                                    <Heart className="h-3.5 w-3.5 text-red-500 fill-red-500" />
+                                                    <Heart className="h-3.5 w-3.5 text-destructive fill-destructive" />
                                                     {sub.like_count || 0} {sub.like_count === 1 ? "like" : "likes"}
                                                 </span>
                                                 <span>•</span>
@@ -760,7 +760,7 @@ export default function AllMyProjectsPage() {
                                         <div className="flex items-center justify-between gap-3 pt-3 mt-2 border-t border-border/40 flex-wrap">
                                             <div className="flex items-center gap-2 flex-wrap">
                                                 {sub.repo_url && (
-                                                    <Button variant="outline" size="sm" asChild className="h-8 text-xs rounded-full px-3 gap-1.5 bg-secondary border-border hover:bg-secondary/80">
+                                                    <Button variant="outline" size="sm" asChild className="h-8 text-xs rounded-full px-3 gap-1.5">
                                                         <a href={sub.repo_url} target="_blank" rel="noopener noreferrer">
                                                             <Github className="h-3.5 w-3.5" />
                                                             GitHub Repo
@@ -768,7 +768,7 @@ export default function AllMyProjectsPage() {
                                                     </Button>
                                                 )}
                                                 {sub.video_url && (
-                                                    <Button variant="outline" size="sm" asChild className="h-8 text-xs rounded-full px-3 gap-1.5 bg-secondary border-border hover:bg-secondary/80 text-red-400">
+                                                    <Button variant="outline" size="sm" asChild className="h-8 text-xs rounded-full px-3 gap-1.5 text-destructive">
                                                         <a href={sub.video_url} target="_blank" rel="noopener noreferrer">
                                                             <Video className="h-3.5 w-3.5" />
                                                             Watch Demo
@@ -804,7 +804,7 @@ export default function AllMyProjectsPage() {
 
                 {/* Edit Modal */}
                 <Dialog open={editOpen} onOpenChange={setEditOpen}>
-                    <DialogContent className="max-w-md bg-card border border-border rounded-3xl p-6 overflow-hidden shadow-2xl">
+                    <DialogContent className="max-w-md bg-card rounded-2xl p-6 overflow-hidden shadow-float">
                         <DialogHeader>
                             <DialogTitle className="font-bold text-lg">Edit Project Details</DialogTitle>
                             <DialogDescription>
@@ -845,15 +845,15 @@ export default function AllMyProjectsPage() {
                             <div className="space-y-1.5">
                                 <div className="flex justify-between items-center">
                                     <Label className="text-foreground/80 text-xs font-semibold">
-                                        Video Demo <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                                        Video Demo <span className="text-muted-foreground font-normal text-[11px]">(Optional)</span>
                                     </Label>
                                     <div className="flex gap-1.5 bg-secondary p-0.5 rounded-lg border border-border">
                                         <button
                                             type="button"
                                             onClick={() => setEditUploadMode("link")}
-                                            className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                            className={`px-2 py-0.5 text-[11px] font-bold rounded-md transition-all ${
                                                 editUploadMode === "link"
-                                                    ? "bg-primary text-primary-foreground shadow-sm"
+                                                    ? "bg-primary text-primary-foreground"
                                                     : "text-muted-foreground hover:text-foreground"
                                             }`}
                                         >
@@ -862,9 +862,9 @@ export default function AllMyProjectsPage() {
                                         <button
                                             type="button"
                                             onClick={() => setEditUploadMode("file")}
-                                            className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                            className={`px-2 py-0.5 text-[11px] font-bold rounded-md transition-all ${
                                                 editUploadMode === "file"
-                                                    ? "bg-primary text-primary-foreground shadow-sm"
+                                                    ? "bg-primary text-primary-foreground"
                                                     : "text-muted-foreground hover:text-foreground"
                                             }`}
                                         >
@@ -893,7 +893,7 @@ export default function AllMyProjectsPage() {
                                                     <Video className="h-4 w-4 text-primary shrink-0" />
                                                     <div className="min-w-0">
                                                         <p className="text-xs font-bold text-foreground truncate">{editVideoFile.name}</p>
-                                                        <p className="text-[10px] text-muted-foreground">
+                                                        <p className="text-[11px] text-muted-foreground">
                                                             {(editVideoFile.size / (1024 * 1024)).toFixed(2)} MB
                                                         </p>
                                                     </div>
@@ -902,7 +902,7 @@ export default function AllMyProjectsPage() {
                                                     type="button"
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="h-8 w-8 rounded-full text-muted-foreground hover:text-red-500 hover:bg-red-500/10"
+                                                    className="h-8 w-8 rounded-full text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                                                     onClick={() => setEditVideoFile(null)}
                                                 >
                                                     <Trash2 className="h-4 w-4" />
@@ -921,7 +921,7 @@ export default function AllMyProjectsPage() {
                                                 />
                                                 <UploadCloud className="h-7 w-7 text-muted-foreground group-hover:text-primary transition-colors mb-1" />
                                                 <p className="text-xs font-semibold text-foreground">Choose new video file</p>
-                                                <p className="text-[10px] text-muted-foreground mt-0.5">MP4, WebM or MOV (Max 100MB)</p>
+                                                <p className="text-[11px] text-muted-foreground mt-0.5">MP4, WebM or MOV (Max 100MB)</p>
                                             </div>
                                         )}
                                     </div>
@@ -951,7 +951,7 @@ export default function AllMyProjectsPage() {
                                 <Button
                                     type="button"
                                     variant="outline"
-                                    className="rounded-xl h-11 border-border bg-secondary hover:bg-secondary/80"
+                                    className="h-11"
                                     onClick={() => setEditOpen(false)}
                                     disabled={editSubmitting}
                                 >
@@ -959,7 +959,7 @@ export default function AllMyProjectsPage() {
                                 </Button>
                                 <Button
                                     type="submit"
-                                    className="rounded-xl h-11 bg-primary text-primary-foreground font-bold px-5"
+                                    className="h-11 font-bold px-5"
                                     disabled={editSubmitting}
                                 >
                                     {editSubmitting ? (
@@ -978,7 +978,7 @@ export default function AllMyProjectsPage() {
 
                 {/* Upload Showcase Dialog Modal */}
                 <Dialog open={uploadOpen} onOpenChange={setUploadOpen}>
-                    <DialogContent className="max-w-md bg-card border border-border rounded-3xl p-6 overflow-hidden shadow-2xl">
+                    <DialogContent className="max-w-md bg-card rounded-2xl p-6 overflow-hidden shadow-float">
                         <DialogHeader>
                             <DialogTitle className="font-bold text-lg">Upload a Project Showcase</DialogTitle>
                             <DialogDescription>
@@ -1020,15 +1020,15 @@ export default function AllMyProjectsPage() {
                             <div className="space-y-1.5">
                                 <div className="flex justify-between items-center">
                                     <Label className="text-foreground/80 text-xs font-semibold">
-                                        Video Demo <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                                        Video Demo <span className="text-muted-foreground font-normal text-[11px]">(Optional)</span>
                                     </Label>
                                     <div className="flex gap-1.5 bg-secondary p-0.5 rounded-lg border border-border">
                                         <button
                                             type="button"
                                             onClick={() => setUploadUploadMode("link")}
-                                            className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                            className={`px-2 py-0.5 text-[11px] font-bold rounded-md transition-all ${
                                                 uploadUploadMode === "link"
-                                                    ? "bg-primary text-primary-foreground shadow-sm"
+                                                    ? "bg-primary text-primary-foreground"
                                                     : "text-muted-foreground hover:text-foreground"
                                             }`}
                                         >
@@ -1037,9 +1037,9 @@ export default function AllMyProjectsPage() {
                                         <button
                                             type="button"
                                             onClick={() => setUploadUploadMode("file")}
-                                            className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                            className={`px-2 py-0.5 text-[11px] font-bold rounded-md transition-all ${
                                                 uploadUploadMode === "file"
-                                                    ? "bg-primary text-primary-foreground shadow-sm"
+                                                    ? "bg-primary text-primary-foreground"
                                                     : "text-muted-foreground hover:text-foreground"
                                             }`}
                                         >
@@ -1068,7 +1068,7 @@ export default function AllMyProjectsPage() {
                                                     <Video className="h-4 w-4 text-primary shrink-0" />
                                                     <div className="min-w-0">
                                                         <p className="text-xs font-bold text-foreground truncate">{uploadVideoFile.name}</p>
-                                                        <p className="text-[10px] text-muted-foreground">
+                                                        <p className="text-[11px] text-muted-foreground">
                                                             {(uploadVideoFile.size / (1024 * 1024)).toFixed(2)} MB
                                                         </p>
                                                     </div>
@@ -1077,7 +1077,7 @@ export default function AllMyProjectsPage() {
                                                     type="button"
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="h-8 w-8 rounded-full text-muted-foreground hover:text-red-500 hover:bg-red-500/10"
+                                                    className="h-8 w-8 rounded-full text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                                                     onClick={() => setUploadVideoFile(null)}
                                                 >
                                                     <Trash2 className="h-4 w-4" />
@@ -1096,7 +1096,7 @@ export default function AllMyProjectsPage() {
                                                 />
                                                 <UploadCloud className="h-7 w-7 text-muted-foreground group-hover:text-primary transition-colors mb-1" />
                                                 <p className="text-xs font-semibold text-foreground">Choose video demo file</p>
-                                                <p className="text-[10px] text-muted-foreground mt-0.5">MP4, WebM or MOV (Max 100MB)</p>
+                                                <p className="text-[11px] text-muted-foreground mt-0.5">MP4, WebM or MOV (Max 100MB)</p>
                                             </div>
                                         )}
                                     </div>
@@ -1105,7 +1105,7 @@ export default function AllMyProjectsPage() {
 
                             <div className="space-y-1.5">
                                 <Label htmlFor="upload-desc-proj" className="text-foreground/80 text-xs font-semibold flex items-center gap-1">
-                                    Description <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                                    Description <span className="text-muted-foreground font-normal text-[11px]">(Optional)</span>
                                 </Label>
                                 <textarea
                                     id="upload-desc-proj"
@@ -1128,7 +1128,7 @@ export default function AllMyProjectsPage() {
                                 <Button
                                     type="button"
                                     variant="outline"
-                                    className="rounded-xl h-11 border-border bg-secondary hover:bg-secondary/80"
+                                    className="h-11"
                                     onClick={() => setUploadOpen(false)}
                                     disabled={uploadSubmitting}
                                 >
@@ -1136,7 +1136,7 @@ export default function AllMyProjectsPage() {
                                 </Button>
                                 <Button
                                     type="submit"
-                                    className="rounded-xl h-11 bg-primary text-primary-foreground font-bold px-5"
+                                    className="h-11 font-bold px-5"
                                     disabled={uploadSubmitting}
                                 >
                                     {uploadSubmitting ? (

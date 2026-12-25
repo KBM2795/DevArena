@@ -10,7 +10,7 @@ interface SectionHeaderProps {
 export function SectionHeader({ title, href, className }: SectionHeaderProps) {
     return (
         <div className={cn("flex items-center justify-between mb-6", className)}>
-            <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
+            <h2 className="font-display text-2xl font-semibold tracking-tight">{title}</h2>
             {href && (
                 <Link
                     href={href}

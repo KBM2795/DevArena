@@ -85,7 +85,7 @@ export function FollowListModal({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="max-w-md bg-card border border-border rounded-3xl p-0 overflow-hidden shadow-2xl">
+            <DialogContent className="max-w-md bg-card rounded-2xl p-0 overflow-hidden shadow-float">
                 <DialogTitle className="sr-only">
                     {activeTab === "followers" ? "Followers" : "Following"}
                     {username ? ` — @${username}` : ""}

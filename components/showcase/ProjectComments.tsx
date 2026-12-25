@@ -201,7 +201,7 @@ export function ProjectComments({ submissionId }: ProjectCommentsProps) {
                             <div className={`absolute bottom-0 left-0 right-0 h-0.5 bg-primary origin-center scale-x-0 transition-transform duration-200 ${isFocused ? 'scale-x-100' : ''}`} />
                         </div>
                     ) : (
-                        <div className="flex items-center gap-2 p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl text-yellow-500/80 text-xs">
+                        <div className="flex items-center gap-2 p-3 bg-points/10 border border-points/20 rounded-xl text-points/80 text-xs">
                             <AlertTriangle className="h-4 w-4 shrink-0" />
                             <span>Please sign in to participate in the discussions.</span>
                         </div>
@@ -222,7 +222,7 @@ export function ProjectComments({ submissionId }: ProjectCommentsProps) {
                                 size="sm"
                                 onClick={handlePostComment}
                                 disabled={!message.trim() || submitting}
-                                className="rounded-full px-4 h-9 font-semibold text-xs bg-primary hover:bg-primary/90 text-primary-foreground"
+                                className="rounded-full px-4 h-9 font-semibold text-xs"
                             >
                                 {submitting && <Loader2 className="h-3 w-3 animate-spin mr-1.5" />}
                                 Comment

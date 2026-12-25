@@ -3,6 +3,8 @@
 import { useClerk } from '@clerk/nextjs'
 import { useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
+import { Loader2 } from 'lucide-react'
+import { marketingClass } from '@/components/marketing/fonts'
 
 /**
  * SSO Callback page that handles both sign-in and sign-up OAuth flows.
@@ -48,9 +50,9 @@ export default function SSOCallback() {
     }, [handleRedirectCallback, router])
 
     return (
-        <div className="flex items-center justify-center min-h-screen">
-            <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-500"></div>
-            <span className="ml-3 text-muted-foreground">Completing sign in...</span>
+        <div className={`${marketingClass} flex min-h-screen items-center justify-center gap-3`} role="status">
+            <Loader2 className="size-6 animate-spin text-primary" />
+            <span className="text-muted-foreground">Signing you in…</span>
         </div>
     )
 }

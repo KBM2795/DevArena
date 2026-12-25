@@ -16,24 +16,21 @@ export default async function OnboardingLayout({
     }
 
     return (
-        <div className="min-h-screen bg-background text-foreground flex flex-col relative">
-            {/* Background Effects */}
-            <div className="fixed top-0 left-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10" />
-            <div className="fixed bottom-0 right-1/4 w-[400px] h-[400px] bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
+        <div className="min-h-screen bg-background text-foreground flex flex-col">
 
-            <header className="w-full py-4 px-6 border-b border-border/50 bg-background/80 backdrop-blur-md sticky top-0 z-50">
-                <div className="max-w-5xl mx-auto flex items-center justify-between">
+            <header className="sticky top-0 z-50 w-full border-b border-border bg-card">
+                <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
                     <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
                         <Image
                             src="/assets/DevArenaFullLogo.png"
                             alt="DevArena"
                             width={140}
                             height={40}
-                            className="h-8 w-auto"
+                            className="h-8 w-auto dark:invert"
                         />
                     </Link>
                     <div className="flex items-center gap-3">
-                        <span className="text-xs uppercase tracking-wider text-muted-foreground hidden sm:block">
+                        <span className="text-sm text-muted-foreground hidden sm:block">
                             Getting Started
                         </span>
                         <div className="h-6 w-px bg-border hidden sm:block" />

@@ -136,7 +136,7 @@ export function ContributionGraph() {
     }
 
     return (
-        <Card className="h-full bg-card border-border shadow-sm">
+        <Card className="h-full bg-card shadow-line">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-6">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
                     <CalendarDays className="h-5 w-5 text-muted-foreground" />
@@ -172,7 +172,7 @@ export function ContributionGraph() {
                 <div className="w-full overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
                     <div className="flex gap-1.5 min-w-max ">
                         {/* Day Labels */}
-                        <div className="flex gap-4 flex-col justify-between pt-6 pb-0 pr-2 text-[10px] text-muted-foreground font-medium h-[150px]">
+                        <div className="flex gap-4 flex-col justify-between pt-6 pb-0 pr-2 text-[11px] text-muted-foreground font-medium h-[150px]">
                             <div className="h-4"></div>
                             <div className="h-4 flex items-center">Mon</div>
                             <div className="h-4"></div>
@@ -194,7 +194,7 @@ export function ContributionGraph() {
                                 <div key={wIndex} className="flex flex-col gap-1.5">
                                     <div className="h-4 w-full relative">
                                         {showMonth && (
-                                            <span className="absolute top-0 left-0 text-[10px] text-muted-foreground font-medium whitespace-nowrap">
+                                            <span className="absolute top-0 left-0 text-[11px] text-muted-foreground font-medium whitespace-nowrap">
                                                 {monthLabel}
                                             </span>
                                         )}

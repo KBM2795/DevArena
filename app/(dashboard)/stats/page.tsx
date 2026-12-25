@@ -52,12 +52,12 @@ interface TechFocus {
 
 // Color palette for tech bars
 const techColors = [
-    "bg-blue-500",
-    "bg-green-500",
-    "bg-yellow-500",
-    "bg-purple-500",
-    "bg-orange-500",
-    "bg-cyan-500",
+    "bg-info",
+    "bg-success",
+    "bg-points",
+    "bg-grape",
+    "bg-primary",
+    "bg-muted-foreground",
 ]
 
 // ─── Video & Date utilities ────────────────────────────────────────────────
@@ -140,20 +140,20 @@ function ProfileProjectThumbnail({ videoUrl, title, isNew }: { videoUrl: string;
                     className="absolute inset-0 w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300"
                 />
             ) : (
-                <div className="absolute inset-0 flex flex-col justify-between p-3.5 bg-gradient-to-br from-slate-900 via-zinc-900 to-black text-white group-hover/thumb:scale-105 transition-transform duration-300">
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1 bg-black/40 backdrop-blur-md px-2 py-0.5 rounded border border-white/10 text-[10px] font-mono text-primary">
+                <div className="absolute inset-0 flex flex-col justify-between p-3.5 bg-gradient-to-br from-[#38397c] to-[#0d1433] dark:from-[#1f1f1f] dark:to-[#0a0a0a] text-white group-hover/thumb:scale-105 transition-transform duration-300">
+                    <div className="flex items-center justify-end gap-2">
+                        <div className="flex items-center gap-1 bg-black/40 backdrop-blur-md px-2 py-0.5 rounded border border-white/10 text-[11px] font-mono text-[#ffcb4d]">
                             <Terminal className="h-3 w-3" />
                             <span>dev-arena</span>
                         </div>
-                        <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <div className="h-1.5 w-1.5 rounded-full bg-[#8fd6a0] animate-pulse" />
                     </div>
 
                     <div className="text-center py-1">
-                        <p className="text-xs font-semibold line-clamp-2 px-1 text-foreground/90">{title}</p>
+                        <p className="text-xs font-semibold line-clamp-2 px-1 text-white">{title}</p>
                     </div>
 
-                    <div className="flex justify-between items-center text-[9px] text-muted-foreground font-mono">
+                    <div className="flex justify-between items-center text-[11px] text-white/65 font-mono">
                         <span>showcase</span>
                         <span>v2.0</span>
                     </div>
@@ -162,22 +162,22 @@ function ProfileProjectThumbnail({ videoUrl, title, isNew }: { videoUrl: string;
 
             {hasVideo && (
                 <div className="absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-200 backdrop-blur-[2px]">
-                    <div className="h-11 w-11 rounded-full bg-white/95 text-black flex items-center justify-center shadow-xl transform group-hover/thumb:scale-110 transition-transform duration-200">
+                    <div className="h-11 w-11 rounded-full bg-white/95 text-black flex items-center justify-center transform group-hover/thumb:scale-110 transition-transform duration-200">
                         <Play className="h-5 w-5 fill-current ml-0.5 text-black" />
                     </div>
                 </div>
             )}
 
             {isNew && (
-                <div className="absolute top-2 left-2 bg-red-600 text-white text-[9px] font-black tracking-wider px-1.5 py-0.5 rounded shadow uppercase">
+                <div className="absolute top-2 left-2 bg-[#c93a27] text-white text-[11px] font-bold px-1.5 py-0.5 rounded shadow">
                     New
                 </div>
             )}
 
-            <div className="absolute bottom-2 right-2 bg-black/85 backdrop-blur-md text-white text-[10px] font-semibold px-1.5 py-0.5 rounded flex items-center gap-1 border border-white/10">
+            <div className="absolute bottom-2 right-2 bg-black/85 backdrop-blur-md text-white text-[11px] font-semibold px-1.5 py-0.5 rounded flex items-center gap-1 border border-white/10">
                 {hasVideo ? (
                     <>
-                        <Video className="h-2.5 w-2.5 text-red-400" />
+                        <Video className="h-2.5 w-2.5 text-destructive" />
                         <span>Demo</span>
                     </>
                 ) : (
@@ -486,7 +486,7 @@ export default function ProfileStatsPage() {
 
                 {/* Header */}
                 <div className="space-y-2">
-                    <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-foreground to-foreground/60 bg-clip-text text-transparent">
+                    <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight">
                         Developer Profile
                     </h1>
                     <p className="text-muted-foreground">
@@ -501,31 +501,31 @@ export default function ProfileStatsPage() {
 
                         {/* Key Metrics Grid (Moved to Left below Profile Card) */}
                         {loading ? (
-                            <div className="flex items-center justify-center py-6 bg-card border border-border rounded-3xl">
+                            <div className="flex items-center justify-center py-6 bg-card rounded-2xl shadow-line">
                                 <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
                             </div>
                         ) : (
                             <div className="grid grid-cols-2 gap-3">
                                 <StatCard
-                                    icon={<Zap className="h-4 w-4 text-yellow-500" />}
+                                    icon={<Zap className="h-4 w-4 text-points" />}
                                     label="Current Streak"
                                     value={`${stats?.current_streak || 0}d`}
                                     subtext={stats?.current_streak === stats?.longest_streak ? "Personal best!" : `Best: ${stats?.longest_streak || 0}d`}
                                 />
                                 <StatCard
-                                    icon={<CheckCircle2 className="h-4 w-4 text-green-500" />}
+                                    icon={<CheckCircle2 className="h-4 w-4 text-success" />}
                                     label="Projects"
                                     value={`${showcases.length}`}
                                     subtext={`${showcases.filter(s => s.challenge_id).length} Solved`}
                                 />
                                 <StatCard
-                                    icon={<Heart className="h-4 w-4 text-red-500 fill-red-500/20" />}
+                                    icon={<Heart className="h-4 w-4 text-destructive fill-destructive/20" />}
                                     label="Likes Received"
                                     value={`${totalLikesReceived}`}
                                     subtext="From showcase"
                                 />
                                 <StatCard
-                                    icon={<Trophy className="h-4 w-4 text-purple-500" />}
+                                    icon={<Trophy className="h-4 w-4 text-grape" />}
                                     label="Total Score"
                                     value={`${stats?.total_score || 0}`}
                                     subtext={stats?.rank ? `Rank #${stats.rank}` : "Unranked"}
@@ -534,9 +534,9 @@ export default function ProfileStatsPage() {
                         )}
 
                         {/* Technology Focus Matrix */}
-                        <Card className="bg-card border-border rounded-3xl shadow-sm">
+                        <Card className="bg-card rounded-2xl shadow-line">
                             <CardContent className="p-5 space-y-5">
-                                <h3 className="font-bold text-base flex items-center gap-2">
+                                <h3 className="font-display font-semibold text-base flex items-center gap-2">
                                     <Code className="h-4 w-4 text-primary" />
                                     Technology Focus
                                 </h3>
@@ -573,7 +573,7 @@ export default function ProfileStatsPage() {
                         <div className="space-y-5">
                             <div className="flex items-center justify-between flex-wrap gap-3">
                                 <div className="flex items-center gap-2.5">
-                                    <h2 className="text-xl font-bold">Latest Project Showcases</h2>
+                                    <h2 className="font-display text-xl font-semibold">Latest Project Showcases</h2>
                                     <Badge variant="secondary" className="bg-secondary text-xs px-2.5 py-0.5 border border-border font-semibold">
                                         {showcases.length}
                                     </Badge>
@@ -581,14 +581,14 @@ export default function ProfileStatsPage() {
                                 <div className="h-px flex-1 bg-border/50 ml-4 hidden sm:block" />
                                 <div className="flex items-center gap-2">
                                     {showcases.length > 0 && (
-                                        <Button asChild variant="outline" size="sm" className="rounded-full gap-1.5 bg-secondary border-border hover:bg-secondary/80 text-xs font-semibold">
+                                        <Button asChild variant="outline" size="sm" className="rounded-full gap-1.5 text-xs font-semibold">
                                             <Link href="/stats/projects">
                                                 <span>Show All ({showcases.length})</span>
                                                 <ArrowRight className="h-3.5 w-3.5" />
                                             </Link>
                                         </Button>
                                     )}
-                                    <Button onClick={() => setUploadOpen(true)} size="sm" className="rounded-full gap-1.5 bg-primary text-primary-foreground text-xs font-semibold shadow-sm cursor-pointer">
+                                    <Button onClick={() => setUploadOpen(true)} size="sm" className="rounded-full gap-1.5 text-xs font-semibold cursor-pointer">
                                         <Upload className="h-3.5 w-3.5" />
                                         <span>Upload Showcase</span>
                                     </Button>
@@ -598,7 +598,7 @@ export default function ProfileStatsPage() {
                             {loading ? (
                                 <div className="space-y-4">
                                     {Array.from({ length: 2 }).map((_, i) => (
-                                        <div key={i} className="flex flex-col sm:flex-row gap-4 p-4 rounded-3xl animate-pulse bg-card border border-border">
+                                        <div key={i} className="flex flex-col sm:flex-row gap-4 p-4 rounded-2xl animate-pulse bg-card shadow-line">
                                             <div className="w-full sm:w-[260px] md:w-[300px] aspect-video rounded-2xl bg-secondary shrink-0" />
                                             <div className="flex-1 space-y-3 py-1">
                                                 <div className="h-5 w-3/4 bg-secondary rounded-lg" />
@@ -616,7 +616,7 @@ export default function ProfileStatsPage() {
                                         return (
                                             <div
                                                 key={sub.id}
-                                                className="group flex flex-col sm:flex-row gap-4 sm:gap-5 p-3.5 sm:p-4 rounded-3xl bg-card border border-border shadow-sm hover:shadow-md hover:border-primary/40 hover:bg-card/90 transition-all duration-200"
+                                                className="group flex flex-col sm:flex-row gap-4 sm:gap-5 p-3.5 sm:p-4 rounded-2xl bg-card transition-all duration-200 shadow-line hover:shadow-line-strong"
                                             >
                                                 {/* Left 16:9 Thumbnail (YouTube style) */}
                                                 <div className="w-full sm:w-[260px] md:w-[300px] lg:w-[320px] aspect-video shrink-0 rounded-2xl overflow-hidden">
@@ -628,7 +628,7 @@ export default function ProfileStatsPage() {
                                                     <div className="space-y-2">
                                                         {/* Top Row: Type Badge + Management Controls */}
                                                         <div className="flex justify-between items-start gap-2">
-                                                            <span className="text-[10px] uppercase font-bold tracking-wider text-primary bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20">
+                                                            <span className="text-[11px] font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20">
                                                                 {sub.challenge_title ? `Challenge: ${sub.challenge_title}` : "Open Showcase"}
                                                             </span>
 
@@ -646,7 +646,7 @@ export default function ProfileStatsPage() {
                                                                     variant="ghost"
                                                                     size="sm"
                                                                     onClick={() => handleDeleteProject(sub.id)}
-                                                                    className="h-7 px-2.5 rounded-full text-xs text-muted-foreground hover:text-red-500 hover:bg-red-500/10 gap-1 font-semibold"
+                                                                    className="h-7 px-2.5 rounded-full text-xs text-muted-foreground hover:text-destructive hover:bg-destructive/10 gap-1 font-semibold"
                                                                 >
                                                                     <Trash2 className="h-3 w-3" />
                                                                     <span>Delete</span>
@@ -655,14 +655,14 @@ export default function ProfileStatsPage() {
                                                         </div>
 
                                                         {/* Title */}
-                                                        <h3 className="text-base sm:text-lg font-bold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                                                        <h3 className="font-display text-base sm:text-lg font-semibold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
                                                             {sub.title}
                                                         </h3>
 
                                                         {/* Meta line */}
                                                         <div className="flex items-center gap-2 text-xs text-muted-foreground">
                                                             <span className="flex items-center gap-1 font-medium">
-                                                                <Heart className="h-3.5 w-3.5 text-red-500 fill-red-500" />
+                                                                <Heart className="h-3.5 w-3.5 text-destructive fill-destructive" />
                                                                 {sub.like_count || 0} {sub.like_count === 1 ? "like" : "likes"}
                                                             </span>
                                                             <span>•</span>
@@ -681,7 +681,7 @@ export default function ProfileStatsPage() {
                                                     <div className="flex items-center justify-between gap-3 pt-3 mt-2 border-t border-border/40 flex-wrap">
                                                         <div className="flex items-center gap-2 flex-wrap">
                                                             {sub.repo_url && (
-                                                                <Button variant="outline" size="sm" asChild className="h-7 text-xs rounded-full px-2.5 gap-1 bg-secondary border-border hover:bg-secondary/80">
+                                                                <Button variant="outline" size="sm" asChild className="h-7 text-xs rounded-full px-2.5 gap-1">
                                                                     <a href={sub.repo_url} target="_blank" rel="noopener noreferrer">
                                                                         <Github className="h-3 w-3" />
                                                                         GitHub Repo
@@ -689,7 +689,7 @@ export default function ProfileStatsPage() {
                                                                 </Button>
                                                             )}
                                                             {sub.video_url && (
-                                                                <Button variant="outline" size="sm" asChild className="h-7 text-xs rounded-full px-2.5 gap-1 bg-secondary border-border hover:bg-secondary/80 text-red-400">
+                                                                <Button variant="outline" size="sm" asChild className="h-7 text-xs rounded-full px-2.5 gap-1 text-destructive">
                                                                     <a href={sub.video_url} target="_blank" rel="noopener noreferrer">
                                                                         <Video className="h-3 w-3" />
                                                                         Watch Demo
@@ -713,7 +713,7 @@ export default function ProfileStatsPage() {
                                             <Button
                                                 asChild
                                                 variant="outline"
-                                                className="w-full rounded-2xl h-12 border-border bg-secondary hover:bg-secondary/80 font-bold gap-2 text-foreground shadow-sm"
+                                                className="w-full h-12 font-bold gap-2 text-foreground"
                                             >
                                                 <Link href="/stats/projects">
                                                     <span>Show All {showcases.length} Projects with Infinite Scroll</span>
@@ -724,17 +724,17 @@ export default function ProfileStatsPage() {
                                     )}
                                 </div>
                             ) : (
-                                <div className="text-center py-14 border border-dashed border-border bg-card rounded-3xl p-6 space-y-3 shadow-sm">
+                                <div className="text-center py-14 border border-dashed border-border bg-card rounded-2xl p-6 space-y-3">
                                     <div className="h-14 w-14 rounded-full bg-secondary border border-border flex items-center justify-center mx-auto">
                                         <Sparkles className="h-6 w-6 text-primary" />
                                     </div>
                                     <div className="space-y-1">
-                                        <h3 className="text-lg font-bold">No showcases published yet</h3>
+                                        <h3 className="font-display text-lg font-semibold">No showcases published yet</h3>
                                         <p className="text-muted-foreground text-sm max-w-md mx-auto">
                                             Publish your open source projects, challenge solutions, and video demos to build your verified engineering portfolio.
                                         </p>
                                     </div>
-                                    <Button onClick={() => setUploadOpen(true)} className="rounded-full bg-primary text-primary-foreground text-sm font-semibold gap-1.5 shadow-sm cursor-pointer">
+                                    <Button onClick={() => setUploadOpen(true)} className="rounded-full text-sm font-semibold gap-1.5 cursor-pointer">
                                         <Upload className="h-4 w-4" />
                                         <span>Upload Showcase</span>
                                     </Button>
@@ -747,7 +747,7 @@ export default function ProfileStatsPage() {
 
             {/* Edit Dialog Modal */}
             <Dialog open={editOpen} onOpenChange={setEditOpen}>
-                <DialogContent className="max-w-md bg-card border border-border/50 rounded-3xl p-6 overflow-hidden">
+                <DialogContent className="max-w-md bg-card rounded-2xl p-6 overflow-hidden shadow-line">
                     <DialogHeader>
                         <DialogTitle className="font-bold text-lg">Edit Project Details</DialogTitle>
                         <DialogDescription>
@@ -789,15 +789,15 @@ export default function ProfileStatsPage() {
                         <div className="space-y-1.5">
                             <div className="flex justify-between items-center">
                                 <Label className="text-foreground/80 text-xs font-semibold">
-                                    Video Demo <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                                    Video Demo <span className="text-muted-foreground font-normal text-[11px]">(Optional)</span>
                                 </Label>
                                 <div className="flex gap-1.5 bg-muted/40 p-0.5 rounded-lg border border-border/40">
                                     <button
                                         type="button"
                                         onClick={() => setEditUploadMode("link")}
-                                        className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                        className={`px-2 py-0.5 text-[11px] font-bold rounded-md transition-all ${
                                             editUploadMode === "link"
-                                                ? "bg-primary text-primary-foreground shadow-sm"
+                                                ? "bg-primary text-primary-foreground"
                                                 : "text-muted-foreground hover:text-foreground"
                                         }`}
                                     >
@@ -806,9 +806,9 @@ export default function ProfileStatsPage() {
                                     <button
                                         type="button"
                                         onClick={() => setEditUploadMode("file")}
-                                        className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                        className={`px-2 py-0.5 text-[11px] font-bold rounded-md transition-all ${
                                             editUploadMode === "file"
-                                                ? "bg-primary text-primary-foreground shadow-sm"
+                                                ? "bg-primary text-primary-foreground"
                                                 : "text-muted-foreground hover:text-foreground"
                                         }`}
                                     >
@@ -837,7 +837,7 @@ export default function ProfileStatsPage() {
                                                 <Video className="h-4 w-4 text-primary shrink-0" />
                                                 <div className="min-w-0">
                                                     <p className="text-xs font-bold text-foreground truncate">{editVideoFile.name}</p>
-                                                    <p className="text-[10px] text-muted-foreground">
+                                                    <p className="text-[11px] text-muted-foreground">
                                                         {(editVideoFile.size / (1024 * 1024)).toFixed(2)} MB
                                                     </p>
                                                 </div>
@@ -846,7 +846,7 @@ export default function ProfileStatsPage() {
                                                 type="button"
                                                 variant="ghost"
                                                 size="icon"
-                                                className="h-8 w-8 rounded-full text-muted-foreground hover:text-red-500 hover:bg-red-500/5"
+                                                className="h-8 w-8 rounded-full text-muted-foreground hover:text-destructive hover:bg-destructive/5"
                                                 onClick={() => setEditVideoFile(null)}
                                             >
                                                 <Trash2 className="h-4 w-4" />
@@ -865,7 +865,7 @@ export default function ProfileStatsPage() {
                                             />
                                             <UploadCloud className="h-7 w-7 text-muted-foreground group-hover:text-primary transition-colors mb-1" />
                                             <p className="text-xs font-semibold text-foreground">Choose video demo file</p>
-                                            <p className="text-[10px] text-muted-foreground mt-0.5">MP4, WebM or MOV (Max 100MB)</p>
+                                            <p className="text-[11px] text-muted-foreground mt-0.5">MP4, WebM or MOV (Max 100MB)</p>
                                         </div>
                                     )}
                                 </div>
@@ -874,7 +874,7 @@ export default function ProfileStatsPage() {
 
                         <div className="space-y-1.5">
                             <Label htmlFor="edit-desc" className="text-foreground/80 text-xs font-semibold flex items-center gap-1">
-                                Description <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                                Description <span className="text-muted-foreground font-normal text-[11px]">(Optional)</span>
                             </Label>
                             <textarea
                                 id="edit-desc"
@@ -887,7 +887,7 @@ export default function ProfileStatsPage() {
                         </div>
 
                         {editError && (
-                            <div className="rounded-xl bg-red-500/10 border border-red-500/20 p-3 text-xs text-red-300 flex gap-2 items-start">
+                            <div className="rounded-xl bg-destructive/10 border border-destructive/20 p-3 text-xs text-destructive flex gap-2 items-start">
                                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
                                 <p>{editError}</p>
                             </div>
@@ -897,7 +897,7 @@ export default function ProfileStatsPage() {
                             <Button
                                 type="button"
                                 variant="outline"
-                                className="rounded-xl h-11 border-border/50"
+                                className="h-11"
                                 onClick={() => setEditOpen(false)}
                                 disabled={editSubmitting}
                             >
@@ -905,7 +905,7 @@ export default function ProfileStatsPage() {
                             </Button>
                             <Button
                                 type="submit"
-                                className="rounded-xl h-11 bg-primary text-primary-foreground font-bold px-5"
+                                className="h-11 font-bold px-5"
                                 disabled={editSubmitting}
                             >
                                 {editSubmitting ? (
@@ -924,7 +924,7 @@ export default function ProfileStatsPage() {
 
             {/* Upload Showcase Dialog Modal */}
             <Dialog open={uploadOpen} onOpenChange={setUploadOpen}>
-                <DialogContent className="max-w-md bg-card border border-border rounded-3xl p-6 overflow-hidden shadow-2xl">
+                <DialogContent className="max-w-md bg-card rounded-2xl p-6 overflow-hidden shadow-float">
                     <DialogHeader>
                         <DialogTitle className="font-bold text-lg">Upload a Project Showcase</DialogTitle>
                         <DialogDescription>
@@ -966,15 +966,15 @@ export default function ProfileStatsPage() {
                         <div className="space-y-1.5">
                             <div className="flex justify-between items-center">
                                 <Label className="text-foreground/80 text-xs font-semibold">
-                                    Video Demo <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                                    Video Demo <span className="text-muted-foreground font-normal text-[11px]">(Optional)</span>
                                 </Label>
                                 <div className="flex gap-1.5 bg-secondary p-0.5 rounded-lg border border-border">
                                     <button
                                         type="button"
                                         onClick={() => setUploadUploadMode("link")}
-                                        className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                        className={`px-2 py-0.5 text-[11px] font-bold rounded-md transition-all ${
                                             uploadUploadMode === "link"
-                                                ? "bg-primary text-primary-foreground shadow-sm"
+                                                ? "bg-primary text-primary-foreground"
                                                 : "text-muted-foreground hover:text-foreground"
                                         }`}
                                     >
@@ -983,9 +983,9 @@ export default function ProfileStatsPage() {
                                     <button
                                         type="button"
                                         onClick={() => setUploadUploadMode("file")}
-                                        className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                        className={`px-2 py-0.5 text-[11px] font-bold rounded-md transition-all ${
                                             uploadUploadMode === "file"
-                                                ? "bg-primary text-primary-foreground shadow-sm"
+                                                ? "bg-primary text-primary-foreground"
                                                 : "text-muted-foreground hover:text-foreground"
                                         }`}
                                     >
@@ -1014,7 +1014,7 @@ export default function ProfileStatsPage() {
                                                 <Video className="h-4 w-4 text-primary shrink-0" />
                                                 <div className="min-w-0">
                                                     <p className="text-xs font-bold text-foreground truncate">{uploadVideoFile.name}</p>
-                                                    <p className="text-[10px] text-muted-foreground">
+                                                    <p className="text-[11px] text-muted-foreground">
                                                         {(uploadVideoFile.size / (1024 * 1024)).toFixed(2)} MB
                                                     </p>
                                                 </div>
@@ -1023,7 +1023,7 @@ export default function ProfileStatsPage() {
                                                 type="button"
                                                 variant="ghost"
                                                 size="icon"
-                                                className="h-8 w-8 rounded-full text-muted-foreground hover:text-red-500 hover:bg-red-500/10"
+                                                className="h-8 w-8 rounded-full text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                                                 onClick={() => setUploadVideoFile(null)}
                                             >
                                                 <Trash2 className="h-4 w-4" />
@@ -1042,7 +1042,7 @@ export default function ProfileStatsPage() {
                                             />
                                             <UploadCloud className="h-7 w-7 text-muted-foreground group-hover:text-primary transition-colors mb-1" />
                                             <p className="text-xs font-semibold text-foreground">Choose video demo file</p>
-                                            <p className="text-[10px] text-muted-foreground mt-0.5">MP4, WebM or MOV (Max 100MB)</p>
+                                            <p className="text-[11px] text-muted-foreground mt-0.5">MP4, WebM or MOV (Max 100MB)</p>
                                         </div>
                                     )}
                                 </div>
@@ -1051,7 +1051,7 @@ export default function ProfileStatsPage() {
 
                         <div className="space-y-1.5">
                             <Label htmlFor="upload-desc" className="text-foreground/80 text-xs font-semibold flex items-center gap-1">
-                                Description <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                                Description <span className="text-muted-foreground font-normal text-[11px]">(Optional)</span>
                             </Label>
                             <textarea
                                 id="upload-desc"
@@ -1074,7 +1074,7 @@ export default function ProfileStatsPage() {
                             <Button
                                 type="button"
                                 variant="outline"
-                                className="rounded-xl h-11 border-border bg-secondary hover:bg-secondary/80"
+                                className="h-11"
                                 onClick={() => setUploadOpen(false)}
                                 disabled={uploadSubmitting}
                             >
@@ -1082,7 +1082,7 @@ export default function ProfileStatsPage() {
                             </Button>
                             <Button
                                 type="submit"
-                                className="rounded-xl h-11 bg-primary text-primary-foreground font-bold px-5"
+                                className="h-11 font-bold px-5"
                                 disabled={uploadSubmitting}
                             >
                                 {uploadSubmitting ? (
@@ -1104,7 +1104,7 @@ export default function ProfileStatsPage() {
 
 function StatCard({ icon, label, value, subtext }: { icon: React.ReactNode, label: string, value: string, subtext: string }) {
     return (
-        <Card className="bg-card border-border hover:border-primary/40 hover:bg-card/90 transition-colors rounded-2xl shadow-sm">
+        <Card className="bg-card py-0 transition-colors rounded-2xl shadow-line hover:shadow-line-strong">
             <CardContent className="p-4 flex flex-col justify-between h-full space-y-3">
                 <div className="flex items-center justify-between">
                     <span className="p-2 bg-secondary border border-border/50 rounded-lg">{icon}</span>
@@ -1112,7 +1112,7 @@ function StatCard({ icon, label, value, subtext }: { icon: React.ReactNode, labe
                 <div>
                     <div className="text-2xl font-bold">{value}</div>
                     <div className="text-xs font-medium text-muted-foreground">{label}</div>
-                    <div className="text-[10px] text-primary/80 mt-1">{subtext}</div>
+                    <div className="text-[11px] text-primary/80 mt-1">{subtext}</div>
                 </div>
             </CardContent>
         </Card>

@@ -357,7 +357,7 @@ function ChallengesPageInner() {
             {/* Header Section */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                    <h1 className="text-4xl font-extrabold tracking-tight mb-2 bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+                    <h1 className="font-display text-4xl font-semibold tracking-tight mb-2">
                         Arena Challenges
                     </h1>
                     <p className="text-muted-foreground text-lg">
@@ -378,10 +378,10 @@ function ChallengesPageInner() {
 
             {/* Tabs for All vs Starter Pack */}
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                <TabsList className="grid w-full max-w-md grid-cols-2 bg-muted/50 p-1 rounded-xl">
+                <TabsList className="grid w-full max-w-md grid-cols-2">
                     <TabsTrigger
                         value="all"
-                        className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm flex items-center gap-2"
+                        className="flex items-center gap-2"
                     >
                         <ListFilter className="h-4 w-4" />
                         All Challenges
@@ -393,11 +393,11 @@ function ChallengesPageInner() {
                     </TabsTrigger>
                     <TabsTrigger
                         value="starter-pack"
-                        className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm flex items-center gap-2"
+                        className="flex items-center gap-2"
                     >
                         <Sparkles className="h-4 w-4" />
                         Starter Pack
-                        <Badge variant="secondary" className="ml-1 h-5 px-1.5 text-xs bg-emerald-500/10 text-emerald-500">
+                        <Badge variant="secondary" className="ml-1 h-5 px-1.5 text-xs bg-success/10 text-success">
                             {starterPackProgress.solved}/{starterPackProgress.total}
                         </Badge>
                     </TabsTrigger>
@@ -405,20 +405,20 @@ function ChallengesPageInner() {
 
                 {/* Starter Pack Info Banner */}
                 {activeTab === "starter-pack" && (
-                    <div className="mt-4 p-4 rounded-xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 border border-indigo-500/20">
+                    <div className="mt-4 p-4 rounded-2xl bg-card shadow-line">
                         <div className="flex items-center gap-3">
-                            <div className="p-2 rounded-lg bg-indigo-500/20">
-                                <Sparkles className="h-5 w-5 text-indigo-400" />
+                            <div className="p-2.5 rounded-xl bg-muted">
+                                <Sparkles className="h-5 w-5 text-grape" />
                             </div>
                             <div>
-                                <h3 className="font-semibold text-foreground">Your Personalized Learning Path</h3>
+                                <h3 className="font-display font-semibold text-foreground">Your Personalized Learning Path</h3>
                                 <p className="text-sm text-muted-foreground">
                                     These challenges are curated based on your experience level and goals.
                                 </p>
                             </div>
                             <div className="ml-auto hidden sm:block">
                                 <div className="text-right">
-                                    <p className="text-2xl font-bold text-indigo-400">
+                                    <p className="text-2xl font-bold text-grape">
                                         {starterPackProgress.total > 0
                                             ? Math.round((starterPackProgress.solved / starterPackProgress.total) * 100)
                                             : 0}%
@@ -536,11 +536,11 @@ function ChallengeList({ challenges, viewMode }: { challenges: Challenge[], view
                     ))}
                 </div>
             ) : (
-                <div className="flex flex-col items-center justify-center py-20 text-center border rounded-3xl bg-card/10 border-dashed border-border/50">
+                <div className="flex flex-col items-center justify-center py-20 text-center border rounded-2xl bg-card/10 border-dashed border-border/50">
                     <div className="bg-muted/50 p-4 rounded-full mb-4">
                         <Brain className="h-8 w-8 text-muted-foreground" />
                     </div>
-                    <h3 className="text-lg font-semibold">No challenges found</h3>
+                    <h3 className="font-display text-lg font-semibold">No challenges found</h3>
                     <p className="text-muted-foreground max-w-sm mt-2">
                         Try adjusting your filters or search query to find what you&apos;re looking for.
                     </p>

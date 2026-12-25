@@ -25,14 +25,14 @@ interface Challenge {
 }
 
 const difficultyColors = {
-    Easy: "border-green-500/50 text-green-500 bg-green-500/10",
-    Medium: "border-yellow-500/50 text-yellow-500 bg-yellow-500/10",
-    Hard: "border-red-500/50 text-red-500 bg-red-500/10",
+    Easy: "border-success/50 text-success bg-success/10",
+    Medium: "border-points/50 text-points bg-points/10",
+    Hard: "border-destructive/50 text-destructive bg-destructive/10",
 }
 
 export function ChallengeDescription({ challenge }: { challenge: Challenge }) {
     return (
-        <Card className="bg-card border-border/50 rounded-3xl p-8 h-full">
+        <Card className="bg-card rounded-2xl p-8 h-full shadow-line">
             <div className="space-y-8">
                 <div>
                     <div className="flex items-center gap-3 mb-6 flex-wrap">
@@ -55,36 +55,36 @@ export function ChallengeDescription({ challenge }: { challenge: Challenge }) {
                         </Badge>
                         {/* Solved Badge */}
                         {challenge.is_solved && (
-                            <Badge className="px-3 py-1 bg-green-500/20 text-green-500 border-green-500/30">
+                            <Badge className="px-3 py-1 bg-success/20 text-success border-success/30">
                                 <CheckCircle className="h-3 w-3 mr-1" />
                                 Solved
                             </Badge>
                         )}
                     </div>
-                    <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 text-foreground leading-tight">
+                    <h1 className="font-display text-4xl md:text-5xl font-semibold tracking-tight mb-6 text-foreground leading-tight">
                         {challenge.title}
                     </h1>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <Card className="bg-muted/50 border-border/50">
+                    <Card className="bg-muted/60 py-0 shadow-none">
                         <CardContent className="p-4 flex flex-col items-center text-center gap-2">
                             <Clock className="h-6 w-6 text-foreground mb-1" />
-                            <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Est. Time</span>
+                            <span className="text-xs text-muted-foreground font-bold">Est. Time</span>
                             <span className="font-bold text-foreground text-lg">{challenge.estimated_hours || 4} Hours</span>
                         </CardContent>
                     </Card>
-                    <Card className="bg-muted/50 border-border/50">
+                    <Card className="bg-muted/60 py-0 shadow-none">
                         <CardContent className="p-4 flex flex-col items-center text-center gap-2">
-                            <Trophy className="h-6 w-6 text-yellow-500 mb-1" />
-                            <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Reward</span>
+                            <Trophy className="h-6 w-6 text-points mb-1" />
+                            <span className="text-xs text-muted-foreground font-bold">Reward</span>
                             <span className="font-bold text-foreground text-lg">{challenge.max_score} XP</span>
                         </CardContent>
                     </Card>
-                    <Card className="bg-muted/50 border-border/50">
+                    <Card className="bg-muted/60 py-0 shadow-none">
                         <CardContent className="p-4 flex flex-col items-center text-center gap-2">
-                            <Target className="h-6 w-6 text-green-500 mb-1" />
-                            <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Success Rate</span>
+                            <Target className="h-6 w-6 text-success mb-1" />
+                            <span className="text-xs text-muted-foreground font-bold">Success Rate</span>
                             <span className="font-bold text-foreground text-lg">{Math.round(challenge.success_rate || 0)}%</span>
                         </CardContent>
                     </Card>
@@ -92,9 +92,9 @@ export function ChallengeDescription({ challenge }: { challenge: Challenge }) {
 
                 {/* Scoring Criteria (Rubric) */}
                 {challenge.rubric && Object.keys(challenge.rubric).length > 0 && (
-                    <Card className="bg-muted/50 border-border/50">
+                    <Card className="bg-muted/60 py-0 shadow-none">
                         <CardContent className="p-4">
-                            <h3 className="text-xs text-muted-foreground uppercase font-bold tracking-wider mb-3 flex items-center gap-2">
+                            <h3 className="text-xs text-muted-foreground font-bold mb-3 flex items-center gap-2">
                                 <Target className="h-4 w-4" />
                                 Scoring Criteria
                             </h3>
@@ -122,16 +122,16 @@ export function ChallengeDescription({ challenge }: { challenge: Challenge }) {
 
                 {/* Markdown Content */}
                 {challenge.description_md ? (
-                    <div className="prose prose-invert prose-lg max-w-none">
+                    <div className="prose dark:prose-invert prose-lg max-w-none">
                         <ReactMarkdown
                             components={{
                                 h2: ({ children }) => (
-                                    <h2 className="text-2xl font-bold mt-8 mb-4 text-foreground border-b border-border/50 pb-2">
+                                    <h2 className="font-display text-2xl font-semibold mt-8 mb-4 text-foreground border-b border-border/50 pb-2">
                                         {children}
                                     </h2>
                                 ),
                                 h3: ({ children }) => (
-                                    <h3 className="text-xl font-semibold mt-6 mb-3 text-foreground">
+                                    <h3 className="font-display text-xl font-semibold mt-6 mb-3 text-foreground">
                                         {children}
                                     </h3>
                                 ),
@@ -161,8 +161,8 @@ export function ChallengeDescription({ challenge }: { challenge: Challenge }) {
                                     </strong>
                                 ),
                                 blockquote: ({ children }) => (
-                                    <blockquote className="border-l-4 border-yellow-500/50 bg-yellow-500/10 pl-4 py-3 my-4 rounded-r-lg">
-                                        <div className="text-yellow-200/80">{children}</div>
+                                    <blockquote className="border-l-4 border-points/50 bg-points/10 pl-4 py-3 my-4 rounded-r-lg">
+                                        <div className="text-foreground">{children}</div>
                                     </blockquote>
                                 ),
                                 code: ({ className, children, ...props }) => {
@@ -182,7 +182,7 @@ export function ChallengeDescription({ challenge }: { challenge: Challenge }) {
                                             style={oneDark}
                                             language={match[1]}
                                             PreTag="div"
-                                            className="rounded-xl !bg-muted/50 !my-4"
+                                            className="rounded-xl !bg-[#11183a] dark:!bg-black !my-4 [&_code]:!bg-transparent"
                                             customStyle={{
                                                 padding: "1.25rem",
                                                 fontSize: "0.875rem",
@@ -208,7 +208,7 @@ export function ChallengeDescription({ challenge }: { challenge: Challenge }) {
 
                         {challenge.requirements && challenge.requirements.length > 0 && (
                             <div>
-                                <h3 className="text-2xl font-bold mb-4 text-foreground">Challenge Requirements</h3>
+                                <h3 className="font-display text-2xl font-semibold mb-4 text-foreground">Challenge Requirements</h3>
                                 <ul className="space-y-3 list-disc list-inside text-muted-foreground text-base leading-relaxed">
                                     {challenge.requirements.map((req, idx) => (
                                         <li key={idx}>{req}</li>

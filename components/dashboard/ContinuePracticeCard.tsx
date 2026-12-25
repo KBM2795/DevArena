@@ -22,7 +22,7 @@ export function ContinuePracticeCard({
 }: ContinuePracticeCardProps) {
     return (
         <div className={cn(
-            "group relative bg-card border border-border rounded-3xl p-6 hover:border-primary/40 hover:bg-card/90 transition-all duration-300 hover:-translate-y-1 overflow-hidden shadow-sm",
+            "group relative bg-card rounded-2xl p-6 transition-all duration-300 overflow-hidden shadow-line hover:shadow-line-strong",
             className
         )}>
             {/* Background decoration */}
@@ -32,9 +32,9 @@ export function ContinuePracticeCard({
                 <div className="flex justify-between items-start mb-12">
                     <div className="flex items-center gap-3">
                         {icon && <div className="text-muted-foreground group-hover:text-primary transition-colors">{icon}</div>}
-                        <h3 className="text-xl font-bold">{title}</h3>
+                        <h3 className="font-display text-xl font-semibold">{title}</h3>
                     </div>
-                    <Button size="icon" variant="ghost" className="rounded-full bg-secondary text-muted-foreground hover:bg-accent hover:text-foreground border border-border w-10 h-10">
+                    <Button size="icon" variant="ghost" className="rounded-full text-muted-foreground hover:bg-accent hover:text-foreground border w-10 h-10">
                         <ChevronRight className="h-5 w-5" />
                     </Button>
                 </div>

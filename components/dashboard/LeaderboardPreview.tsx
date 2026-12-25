@@ -55,7 +55,7 @@ export function LeaderboardPreview() {
         return (
             <div className="h-full flex flex-col space-y-4">
                 <div className="flex items-center justify-between px-2">
-                    <h2 className="text-xl font-bold flex items-center gap-2">
+                    <h2 className="font-display text-xl font-semibold flex items-center gap-2">
                         <Trophy className="h-5 w-5 text-primary" />
                         Top Ranked
                     </h2>
@@ -71,7 +71,7 @@ export function LeaderboardPreview() {
         return (
             <div className="h-full flex flex-col space-y-4">
                 <div className="flex items-center justify-between px-2">
-                    <h2 className="text-xl font-bold flex items-center gap-2">
+                    <h2 className="font-display text-xl font-semibold flex items-center gap-2">
                         <Trophy className="h-5 w-5 text-primary" />
                         Top Ranked
                     </h2>
@@ -86,7 +86,7 @@ export function LeaderboardPreview() {
     return (
         <div className="h-full flex flex-col space-y-4">
             <div className="flex items-center justify-between px-2">
-                <h2 className="text-xl font-bold flex items-center gap-2">
+                <h2 className="font-display text-xl font-semibold flex items-center gap-2">
                     <Trophy className="h-5 w-5 text-primary" />
                     Top Ranked
                 </h2>
@@ -99,20 +99,20 @@ export function LeaderboardPreview() {
                 {leaders.map((user) => (
                     <div
                         key={user.user_id}
-                        className="group relative flex items-center gap-4 bg-card border border-border rounded-2xl p-4 overflow-hidden shadow-sm hover:border-primary/50 hover:bg-card/90 transition-all duration-300"
+                        className="group relative flex items-center gap-4 bg-card rounded-2xl p-4 overflow-hidden transition-all duration-300 border border-border hover:border-foreground/25"
                     >
                         {/* Large Rank Number */}
                         <div className="relative shrink-0 flex items-center justify-center w-16">
-                            <span className="text-7xl font-black text-foreground/10 group-hover:text-primary/20 transition-colors italic leading-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-150 select-none">
+                            <span className="text-7xl font-display font-semibold text-foreground/10 group-hover:text-primary/20 transition-colors leading-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-150 select-none">
                                 {user.rank}
                             </span>
-                            <span className="relative z-10 text-4xl font-black bg-gradient-to-b from-foreground to-muted-foreground bg-clip-text text-transparent">
+                            <span className="relative z-10 text-4xl font-display font-semibold">
                                 {user.rank}
                             </span>
                         </div>
 
                         {/* Avatar */}
-                        <div className="shrink-0 relative h-16 w-12 rounded-lg overflow-hidden shadow-md group-hover:scale-105 transition-transform">
+                        <div className="shrink-0 relative h-16 w-12 rounded-lg overflow-hidden group-hover:scale-105 transition-transform">
                             <Avatar className="h-full w-full rounded-none">
                                 <AvatarImage src={user.avatar_url} className="object-cover" />
                                 <AvatarFallback className="rounded-none bg-muted text-lg">
@@ -123,7 +123,7 @@ export function LeaderboardPreview() {
 
                         {/* Content */}
                         <div className="flex-1 min-w-0 flex flex-col justify-center">
-                            <h3 className="font-bold text-lg truncate group-hover:text-primary transition-colors">
+                            <h3 className="font-display font-semibold text-lg truncate group-hover:text-primary transition-colors">
                                 {user.display_name || user.username || "Anonymous"}
                             </h3>
                             <p className="text-xs text-muted-foreground truncate mb-1">

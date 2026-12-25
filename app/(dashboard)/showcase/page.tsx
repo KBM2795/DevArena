@@ -125,7 +125,7 @@ export default function ShowcasePage() {
             {/* Header Section */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h1 className="text-4xl font-extrabold tracking-tight mb-2 bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+                    <h1 className="font-display text-4xl font-semibold tracking-tight mb-2">
                         Project Showcase
                     </h1>
                     <p className="text-muted-foreground text-base max-w-xl">
@@ -140,7 +140,7 @@ export default function ShowcasePage() {
                         asChild
                         size="icon"
                         variant="outline"
-                        className="h-11 w-11 rounded-full bg-secondary border-border hover:bg-secondary/80 text-foreground shadow-sm group cursor-pointer"
+                        className="h-11 w-11 rounded-full text-foreground group cursor-pointer"
                         title="View My Showcases"
                     >
                         <Link href="/stats/projects">
@@ -155,14 +155,14 @@ export default function ShowcasePage() {
                             <DialogTrigger asChild>
                                 <Button
                                     size="icon"
-                                    className="h-11 w-11 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm group cursor-pointer"
+                                    className="h-11 w-11 rounded-full group cursor-pointer"
                                     title="Upload Showcase"
                                 >
                                     <Upload className="h-5 w-5 group-hover:scale-110 transition-transform" />
                                     <span className="sr-only">Upload Showcase</span>
                                 </Button>
                             </DialogTrigger>
-                            <DialogContent className="max-w-md bg-card border border-border rounded-3xl p-6 overflow-hidden shadow-2xl">
+                            <DialogContent className="max-w-md bg-card rounded-2xl p-6 overflow-hidden shadow-float">
                                 <DialogHeader>
                                     <DialogTitle className="font-bold text-lg">Upload a Project Showcase</DialogTitle>
                                     <DialogDescription>
@@ -204,15 +204,15 @@ export default function ShowcasePage() {
                                     <div className="space-y-1.5">
                                         <div className="flex justify-between items-center">
                                             <Label className="text-foreground/80 text-xs font-semibold">
-                                                Video Demo <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                                                Video Demo <span className="text-muted-foreground font-normal text-[11px]">(Optional)</span>
                                             </Label>
                                             <div className="flex gap-1.5 bg-secondary p-0.5 rounded-lg border border-border">
                                                 <button
                                                     type="button"
                                                     onClick={() => setUploadMode("link")}
-                                                    className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                                    className={`px-2 py-0.5 text-[11px] font-bold rounded-md transition-all ${
                                                         uploadMode === "link"
-                                                            ? "bg-primary text-primary-foreground shadow-sm"
+                                                            ? "bg-primary text-primary-foreground"
                                                             : "text-muted-foreground hover:text-foreground"
                                                     }`}
                                                 >
@@ -221,9 +221,9 @@ export default function ShowcasePage() {
                                                 <button
                                                     type="button"
                                                     onClick={() => setUploadMode("file")}
-                                                    className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                                    className={`px-2 py-0.5 text-[11px] font-bold rounded-md transition-all ${
                                                         uploadMode === "file"
-                                                            ? "bg-primary text-primary-foreground shadow-sm"
+                                                            ? "bg-primary text-primary-foreground"
                                                             : "text-muted-foreground hover:text-foreground"
                                                     }`}
                                                 >
@@ -252,7 +252,7 @@ export default function ShowcasePage() {
                                                             <Video className="h-4 w-4 text-primary shrink-0" />
                                                             <div className="min-w-0">
                                                                 <p className="text-xs font-bold text-foreground truncate">{videoFile.name}</p>
-                                                                <p className="text-[10px] text-muted-foreground">
+                                                                <p className="text-[11px] text-muted-foreground">
                                                                     {(videoFile.size / (1024 * 1024)).toFixed(2)} MB
                                                                 </p>
                                                             </div>
@@ -261,7 +261,7 @@ export default function ShowcasePage() {
                                                             type="button"
                                                             variant="ghost"
                                                             size="icon"
-                                                            className="h-8 w-8 rounded-full text-muted-foreground hover:text-red-500 hover:bg-red-500/10"
+                                                            className="h-8 w-8 rounded-full text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                                                             onClick={() => setVideoFile(null)}
                                                         >
                                                             <Trash2 className="h-4 w-4" />
@@ -280,7 +280,7 @@ export default function ShowcasePage() {
                                                         />
                                                         <UploadCloud className="h-7 w-7 text-muted-foreground group-hover:text-primary transition-colors mb-1" />
                                                         <p className="text-xs font-semibold text-foreground">Choose video demo file</p>
-                                                        <p className="text-[10px] text-muted-foreground mt-0.5">MP4, WebM or MOV (Max 100MB)</p>
+                                                        <p className="text-[11px] text-muted-foreground mt-0.5">MP4, WebM or MOV (Max 100MB)</p>
                                                     </div>
                                                 )}
                                             </div>
@@ -289,7 +289,7 @@ export default function ShowcasePage() {
 
                                     <div className="space-y-1.5">
                                         <Label htmlFor="showcase-desc" className="text-foreground/80 text-xs font-semibold flex items-center gap-1">
-                                            Description <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                                            Description <span className="text-muted-foreground font-normal text-[11px]">(Optional)</span>
                                         </Label>
                                         <textarea
                                             id="showcase-desc"
@@ -312,7 +312,7 @@ export default function ShowcasePage() {
                                         <Button
                                             type="button"
                                             variant="outline"
-                                            className="rounded-xl h-11 border-border bg-secondary hover:bg-secondary/80"
+                                            className="h-11"
                                             onClick={() => setOpen(false)}
                                             disabled={submitting}
                                         >
@@ -320,7 +320,7 @@ export default function ShowcasePage() {
                                         </Button>
                                         <Button
                                             type="submit"
-                                            className="rounded-xl h-11 bg-primary text-primary-foreground font-bold px-5"
+                                            className="h-11 font-bold px-5"
                                             disabled={submitting}
                                         >
                                             {submitting ? (
@@ -337,7 +337,7 @@ export default function ShowcasePage() {
                             </DialogContent>
                         </Dialog>
                     ) : (
-                        <Button variant="outline" size="icon" className="h-11 w-11 rounded-full bg-secondary border-border text-muted-foreground opacity-60 cursor-not-allowed" disabled title="Sign in to upload showcase">
+                        <Button variant="outline" size="icon" className="h-11 w-11 rounded-full text-muted-foreground opacity-60 cursor-not-allowed" disabled title="Sign in to upload showcase">
                             <Upload className="h-5 w-5" />
                         </Button>
                     )}

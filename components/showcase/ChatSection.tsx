@@ -121,7 +121,7 @@ export function ChatSection({ challengeId, submissionId, title = "Discussion", d
     }
 
     return (
-        <Card className="bg-card border-border/50 rounded-3xl h-[600px] flex flex-col overflow-hidden">
+        <Card className="bg-card rounded-2xl h-[600px] flex flex-col overflow-hidden shadow-line">
             <CardHeader className="border-b border-border/50 bg-muted/20 pb-4">
                 <CardTitle className="flex items-center gap-2 text-primary">
                     <MessageSquare className="h-5 w-5" />
@@ -140,7 +140,7 @@ export function ChatSection({ challengeId, submissionId, title = "Discussion", d
                 ) : comments.length === 0 ? (
                     <div className="h-full flex flex-col items-center justify-center text-center p-6 text-muted-foreground">
                         <MessageSquare className="h-10 w-10 text-muted-foreground/30 mb-2" />
-                        <h3 className="font-semibold text-foreground">No discussions yet</h3>
+                        <h3 className="font-display font-semibold text-foreground">No discussions yet</h3>
                         <p className="text-xs max-w-xs mt-1">
                             Be the first to share suggestions or ask questions about this project!
                         </p>
@@ -203,7 +203,7 @@ export function ChatSection({ challengeId, submissionId, title = "Discussion", d
                             type="submit"
                             size="icon"
                             disabled={!message.trim() || submitting}
-                            className="rounded-xl shrink-0 h-11 w-11"
+                            className="shrink-0 h-11 w-11"
                         >
                             {submitting ? (
                                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -213,7 +213,7 @@ export function ChatSection({ challengeId, submissionId, title = "Discussion", d
                         </Button>
                     </form>
                 ) : (
-                    <div className="flex items-center gap-2 p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl text-yellow-500/80 text-xs">
+                    <div className="flex items-center gap-2 p-3 bg-points/10 border border-points/20 rounded-xl text-points/80 text-xs">
                         <AlertTriangle className="h-4 w-4" />
                         <span>Please sign in to participate in the discussions.</span>
                     </div>

@@ -31,8 +31,8 @@ export function DashboardHeader() {
     ]
 
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-            <div className="container flex h-16 items-center justify-between px-4 md:px-8 max-w-screen-2xl mx-auto">
+        <header className="sticky top-0 z-50 w-full border-b border-border bg-card">
+            <div className="container mx-auto flex h-16 max-w-screen-2xl items-center justify-between px-4 md:px-8">
                 <div className="flex items-center gap-4 md:gap-8">
                     {/* Mobile Menu Trigger */}
                     <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -91,13 +91,13 @@ export function DashboardHeader() {
                                 priority
                             />
                         </div>
-                        <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary ring-1 ring-primary/20">
+                        <span className="hidden rounded-full bg-tint-yellow px-2 py-0.5 text-xs font-semibold text-foreground sm:inline">
                             Beta
                         </span>
                     </Link>
 
                     {/* Desktop Navigation Tabs */}
-                    <nav className="hidden md:flex items-center gap-1 p-1 bg-secondary/50 rounded-full border border-border">
+                    <nav className="hidden md:flex items-center gap-1">
                         {navItems.map((item) => {
                             const isActive = pathname.startsWith(item.href)
                             return (
@@ -105,10 +105,10 @@ export function DashboardHeader() {
                                     key={item.href}
                                     href={item.href}
                                     className={cn(
-                                        "px-4 py-1.5 rounded-full text-sm font-medium transition-all",
+                                        "rounded-lg px-3.5 py-2 text-[0.95rem] font-medium transition-colors lg:px-4",
                                         isActive
-                                            ? "bg-primary/10 text-primary shadow-sm ring-1 ring-primary/20"
-                                            : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+                                            ? "bg-primary/10 text-primary"
+                                            : "text-muted-foreground hover:bg-muted hover:text-foreground"
                                     )}
                                 >
                                     {item.name}

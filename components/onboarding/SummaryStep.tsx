@@ -82,7 +82,7 @@ export default function SummaryStep({ data }: SummaryStepProps) {
 
             <div className="grid gap-4 md:grid-cols-3">
                 {/* Experience Card */}
-                <Card className="bg-card border-border">
+                <Card className="bg-card shadow-line">
                     <CardHeader className="pb-3">
                         <CardTitle className="text-sm font-medium text-muted-foreground">
                             Experience Level
@@ -99,7 +99,7 @@ export default function SummaryStep({ data }: SummaryStepProps) {
                 </Card>
 
                 {/* Paths Card */}
-                <Card className="bg-card border-border">
+                <Card className="bg-card shadow-line">
                     <CardHeader className="pb-3">
                         <CardTitle className="text-sm font-medium text-muted-foreground">
                             Learning Paths
@@ -125,7 +125,7 @@ export default function SummaryStep({ data }: SummaryStepProps) {
                 </Card>
 
                 {/* Technologies Card */}
-                <Card className="bg-card border-border md:col-span-1">
+                <Card className="bg-card md:col-span-1 shadow-line">
                     <CardHeader className="pb-3">
                         <CardTitle className="text-sm font-medium text-muted-foreground">
                             Technologies ({data.technologies.length})
@@ -155,7 +155,7 @@ export default function SummaryStep({ data }: SummaryStepProps) {
                 transition={{ delay: 0.3 }}
                 className="mt-8 p-6 rounded-xl bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/20 text-center"
             >
-                <h3 className="font-semibold text-lg mb-2">Ready to level up? 🚀</h3>
+                <h3 className="font-display font-semibold text-lg mb-2">Ready to level up? 🚀</h3>
                 <p className="text-muted-foreground text-sm">
                     We&apos;ve curated challenges and projects tailored to your goals.
                     Let&apos;s build something amazing together!

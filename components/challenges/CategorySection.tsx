@@ -21,7 +21,7 @@ export function CategorySection({ title, challenges }: CategorySectionProps) {
     return (
         <div className="space-y-4">
             <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+                <h2 className="font-display text-xl font-semibold">
                     {title}
                 </h2>
                 <div className="h-px flex-1 bg-border/50 ml-4" />

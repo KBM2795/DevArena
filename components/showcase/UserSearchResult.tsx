@@ -22,7 +22,7 @@ export function UserSearchResult({ user }: UserSearchResultProps) {
     const profileUrl = `/users/${user.username || user.id}`
 
     return (
-        <div className="relative flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 p-5 sm:p-6 bg-card/80 hover:bg-card border border-border rounded-3xl transition-all duration-300 shadow-sm hover:shadow-md group">
+        <div className="relative flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 p-5 sm:p-6 bg-card rounded-2xl transition-all duration-300 group shadow-line hover:shadow-line-strong">
             {/* Big YouTube-style circular channel avatar */}
             <Link href={profileUrl} className="shrink-0 self-center sm:self-auto">
                 <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-full overflow-hidden border-2 border-border group-hover:border-primary/50 transition-all duration-300 ring-4 ring-primary/5">
@@ -39,7 +39,7 @@ export function UserSearchResult({ user }: UserSearchResultProps) {
             <div className="flex-1 min-w-0 space-y-2 text-center sm:text-left w-full sm:w-auto">
                 <div>
                     <Link href={profileUrl} className="inline-flex items-center gap-1.5 group/name">
-                        <h3 className="font-extrabold text-lg sm:text-xl text-foreground group-hover/name:text-primary transition-colors truncate">
+                        <h3 className="font-display font-semibold text-lg sm:text-xl text-foreground group-hover/name:text-primary transition-colors truncate">
                             {user.display_name || user.username || "Anonymous"}
                         </h3>
                         <CheckCircle2 className="h-4 w-4 text-primary fill-primary/20 shrink-0" />
@@ -91,7 +91,7 @@ export function UserSearchResult({ user }: UserSearchResultProps) {
                     )}
                     {user.rank > 0 && (
                         <Badge variant="outline" className="text-xs py-0.5 px-2 gap-1 border-primary/30 text-primary">
-                            <Trophy className="h-3 w-3 text-yellow-500" />
+                            <Trophy className="h-3 w-3 text-points" />
                             #{user.rank}
                         </Badge>
                     )}
@@ -103,7 +103,7 @@ export function UserSearchResult({ user }: UserSearchResultProps) {
                 <FollowButton
                     targetUserId={user.id}
                     initialIsFollowing={user.is_following}
-                    className="w-full sm:w-auto min-w-[110px] h-10 rounded-full font-bold shadow-sm"
+                    className="w-full sm:w-auto min-w-[110px] h-10 rounded-full font-bold"
                 />
             </div>
         </div>

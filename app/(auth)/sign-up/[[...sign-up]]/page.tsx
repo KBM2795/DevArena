@@ -2,22 +2,10 @@
 
 import * as React from 'react'
 import Link from "next/link"
-import Image from "next/image"
 import { useSignUp } from '@clerk/nextjs'
 import { useRouter } from 'next/navigation'
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { ArrowLeft, Github } from "lucide-react"
-
-// Google Logo SVG Component
-const GoogleLogo = () => (
-  <svg role="img" viewBox="0 0 24 24" className="w-5 h-5 mr-2">
-    <path
-      fill="currentColor"
-      d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .533 5.347.533 12S5.867 24 12.48 24c3.44 0 6.12-1.133 8.16-3.253 2.08-2.12 2.76-4.907 2.76-7.16 0-.693-.053-1.347-.147-1.92h-10.773z"
-    />
-  </svg>
-)
+import { AuthShell } from "@/components/auth/AuthShell"
+import { AuthError, AuthHeading, Field, OAuthButtons, SubmitButton, textLink } from "@/components/auth/fields"
 
 export default function SignupPage() {
   const { isLoaded, signUp, setActive } = useSignUp()
@@ -30,8 +18,18 @@ export default function SignupPage() {
   const [error, setError] = React.useState('')
   const [message, setMessage] = React.useState('')
   const router = useRouter()
+  const [pending, setPending] = React.useState(false)
 
-  if (!signUp) return null
+  // Disables the submit button while a Clerk request is in flight
+  const submit = (handler: (e: React.FormEvent) => Promise<void>) => async (e: React.FormEvent) => {
+    e.preventDefault()
+    setPending(true)
+    try {
+      await handler(e)
+    } finally {
+      setPending(false)
+    }
+  }
 
   const validateForm = (emailAddress: string, password: string, firstName: string, lastName: string) => {
     if (!emailAddress || !password || !firstName || !lastName) {
@@ -55,7 +53,7 @@ export default function SignupPage() {
     }
 
     if (!lastName.trim()) {
-      setError('Last name cannot contain spaces')
+      setError('Last name cannot be empty')
       return false
     }
 
@@ -152,7 +150,7 @@ export default function SignupPage() {
       await signUp.prepareEmailAddressVerification({
         strategy: 'email_code',
       })
-      setMessage('verification code has been sent')
+      setMessage('Verification code sent')
     } catch (err) {
       console.error(err)
       setError('An error occurred during resend verification')
@@ -160,197 +158,56 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="w-full h-[100vh] min-h-screen lg:grid lg:grid-cols-2">
-      {/* Left Side - Clay Visual */}
-      <div className="hidden lg:flex flex-col relative bg-muted/30 dark:bg-muted/10 items-center justify-center p-12 overflow-hidden">
-        <div className="absolute top-8 left-8 z-20">
-          <Link href="/" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors font-medium cursor-pointer">
-            <ArrowLeft className="w-4 h-4" /> Back to Home
-          </Link>
-        </div>
+    <AuthShell scene="signup">
+      <AuthError message={error} />
 
-        <div className="relative w-full max-w-[600px] aspect-square z-10">
-          <Image
-            src="/assets/clay/signup.png"
-            alt="DevArena Clay Signup"
-            fill
-            className="object-contain drop-shadow-2xl"
-            priority
-          />
-        </div>
-
-        <div className="relative z-10 text-center max-w-md">
-          <h2 className="text-3xl font-bold text-foreground mb-4">Join the Arena</h2>
-          <p className="text-muted-foreground text-lg">
-            Create your account and start measuring your skills against the best.
+      {verifying ? (
+        <>
+          <AuthHeading title="Check your email" text={`Enter the verification code we sent to ${emailAddress}.`} />
+          <form onSubmit={submit(handleVerify)} className="space-y-4">
+            <Field id="code" label="Verification code" inputMode="numeric" autoComplete="one-time-code" value={code}
+              onChange={(e) => setCode(e.target.value)} placeholder="123456" required />
+            <SubmitButton pending={pending}>Verify</SubmitButton>
+          </form>
+          <p className="text-center text-sm text-muted-foreground">
+            Didn&apos;t get it?{' '}
+            <button type="button" className={textLink} onClick={handleResend}>
+              Resend code
+            </button>
           </p>
-        </div>
+          {message && <p role="status" className="text-center text-sm text-muted-foreground">{message}</p>}
+        </>
+      ) : (
+        <>
+          <AuthHeading title="Create your account" text="Then tell us what you like to build." />
 
-        {/* Background blobs */}
-        <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
-      </div>
-
-      {/* Right Side - Form */}
-      <div className="flex items-center justify-center p-8 bg-background">
-        <div className="mx-auto w-full max-w-[400px] space-y-6">
-
-          {error && (
-            <div className="p-3 mb-4 text-sm text-red-500 bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-900/20 rounded-md">
-              {error}
+          <form onSubmit={submit(handleSubmit)} className="space-y-4">
+            <div className="grid grid-cols-2 gap-3">
+              <Field id="first-name" label="First name" autoComplete="given-name" value={firstName}
+                onChange={(e) => setFirstName(e.target.value)} required />
+              <Field id="last-name" label="Last name" autoComplete="family-name" value={lastName}
+                onChange={(e) => setLastName(e.target.value)} required />
             </div>
-          )}
+            <Field id="email" name="email" label="Email" type="email" autoComplete="email" value={emailAddress}
+              onChange={(e) => setEmailAddress(e.target.value)} placeholder="you@example.com" required />
+            <Field id="password" name="password" label="Password" type="password" autoComplete="new-password" value={password}
+              onChange={(e) => setPassword(e.target.value)} placeholder="At least 8 characters" required />
 
-          {verifying ? (
-            /* Verification Form */
-            <div className="flex flex-col space-y-2 text-center lg:text-left">
-              <h1 className="text-3xl font-bold tracking-tight text-foreground">Verify your email</h1>
-              <p className="text-muted-foreground">
-                Enter the verification code sent to your email.
-              </p>
-              <form onSubmit={handleVerify} className="space-y-4 pt-4">
-                <div className="space-y-2">
-                  <label htmlFor="code" className="text-sm font-medium leading-none text-foreground">Verification Code</label>
-                  <Input
-                    id="code"
-                    value={code}
-                    onChange={(e) => setCode(e.target.value)}
-                    placeholder="123456"
-                    required
-                    className="h-12 bg-muted/50 border-input focus:bg-background transition-all"
-                  />
-                </div>
+            <div id="clerk-captcha" />
 
-                <div>
-                  <p>Didn&apos;t receive a code?</p>
-                  <Button
-                    onClick={() => {
-                      handleResend()
-                    }}
-                    type="button" variant="link" className="h-auto p-0 font-normal">
-                    Resend Code
-                  </Button>
-                  {message && <p className="text-sm text-muted-foreground">{message}</p>}
-                </div>
+            <SubmitButton pending={pending || !isLoaded}>Create account</SubmitButton>
+          </form>
 
-                <Button type="submit" className="w-full h-12 text-base font-semibold bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 rounded-lg shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5">
-                  Verify
-                </Button>
-              </form>
-            </div>
-          ) : (
-            /* Signup Form */
-            <>
-              <div className="flex flex-col space-y-2 text-center lg:text-left">
-                <h1 className="text-3xl font-bold tracking-tight text-foreground">Create an account</h1>
-                <p className="text-muted-foreground">
-                  Enter your email below to create your account
-                </p>
-              </div>
+          <OAuthButtons onSelect={handleOAuth} />
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <label htmlFor="first-name" className="text-sm font-medium leading-none text-foreground">First name</label>
-                    <Input
-                      id="first-name"
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
-                      placeholder="John"
-                      required
-                      className="h-12 bg-muted/50 border-input focus:bg-background transition-all"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="last-name" className="text-sm font-medium leading-none text-foreground">Last name</label>
-                    <Input
-                      id="last-name"
-                      value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
-                      placeholder="Doe"
-                      required
-                      className="h-12 bg-muted/50 border-input focus:bg-background transition-all"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium leading-none text-foreground">Email</label>
-                  <Input
-                    id="email"
-                    type="email"
-                    name="email"
-                    value={emailAddress}
-                    onChange={(e) => setEmailAddress(e.target.value)}
-                    placeholder="m@example.com"
-                    required
-                    className="h-12 bg-muted/50 border-input focus:bg-background transition-all"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <label htmlFor="password" className="text-sm font-medium leading-none text-foreground">Password</label>
-                  <Input
-                    id="password"
-                    type="password"
-                    name="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    className="h-12 bg-muted/50 border-input focus:bg-background transition-all"
-                  />
-                </div>
-
-                <div id="clerk-captcha" />
-
-                <Button type="submit" className="w-full h-12 text-base font-semibold bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 rounded-lg shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5" size="lg">
-                  {!isLoaded ? "Loading..." : "Sign Up"}
-                </Button>
-
-                <div className="relative my-4">
-                  <div className="absolute inset-0 flex items-center">
-                    <span className="w-full border-t" />
-                  </div>
-                  <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-background px-2 text-muted-foreground">
-                      Or continue with
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-3">
-                  <Button
-                    variant="outline"
-                    type="button"
-                    onClick={() => handleOAuth('oauth_google')}
-                    className="w-full h-12 text-base font-medium border-input hover:bg-muted hover:text-foreground transition-all"
-                  >
-                    <GoogleLogo />
-                    Google
-                  </Button>
-                  <Button
-                    variant="outline"
-                    type="button"
-                    onClick={() => handleOAuth('oauth_github')}
-                    className="w-full h-12 text-base font-medium border-input hover:bg-muted hover:text-foreground transition-all"
-                  >
-                    <Github className="w-5 h-5 mr-2" />
-                    GitHub
-                  </Button>
-                </div>
-              </form>
-
-              <div className="text-center text-sm text-muted-foreground">
-                Already have an account?{" "}
-                <Link href="/login" className="font-semibold text-indigo-600 hover:text-indigo-500 hover:underline cursor-pointer">
-                  Log in
-                </Link>
-              </div>
-            </>
-          )}
-
-        </div>
-      </div>
-    </div>
+          <p className="text-center text-sm text-muted-foreground">
+            Already have an account?{' '}
+            <Link href="/login" className={textLink}>
+              Log in
+            </Link>
+          </p>
+        </>
+      )}
+    </AuthShell>
   )
 }

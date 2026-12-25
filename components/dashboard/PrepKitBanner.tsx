@@ -9,23 +9,21 @@ export function PrepKitBanner() {
     const router = useRouter()
 
     return (
-        <div className="group relative bg-card border border-border rounded-3xl p-8 hover:border-primary/40 hover:bg-card/90 transition-all duration-300 overflow-hidden shadow-sm">
-            {/* Background decoration */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+        <div className="group relative bg-[#17203a] text-white dark:bg-secondary rounded-2xl p-8 transition-all duration-300 overflow-hidden">
 
             <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                        <h2 className="text-2xl md:text-3xl font-bold">Starter pack (Made for you)</h2>
-                        <Badge className="bg-[#4F46E5] text-white hover:bg-[#4F46E5]/90 border-0">New</Badge>
+                        <h2 className="font-display text-2xl md:text-3xl font-semibold">Starter pack (Made for you)</h2>
+                        <Badge className="bg-[#ffcb4d] text-[#17203a]">New</Badge>
                     </div>
-                    <p className="text-muted-foreground">
+                    <p className="text-white/70">
                         53 Practice Challenges 
                     </p>
                 </div>
                 <Button 
                 onClick={() => {router.push("/challenges")}}
-                size="lg" className="bg-[#10B981] hover:bg-[#10B981]/90 text-white border-0 shadow-lg shadow-[#10B981]/20 rounded-xl px-8 font-bold">
+                size="lg" className="h-12 px-8 text-base">
                     Start Preparation
                 </Button>
             </div>

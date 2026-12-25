@@ -152,7 +152,7 @@ export function NotificationsPopover() {
                 <Button variant="ghost" size="icon" className="relative text-muted-foreground hover:text-foreground transition-colors">
                     <Bell className="h-5 w-5" />
                     {unreadCount > 0 && (
-                        <span className="absolute top-2 right-2 h-2 w-2 bg-red-500 rounded-full animate-pulse ring-2 ring-background" />
+                        <span className="absolute top-2 right-2 h-2 w-2 bg-destructive rounded-full animate-pulse ring-2 ring-background" />
                     )}
                 </Button>
             </PopoverTrigger>
@@ -193,7 +193,7 @@ export function NotificationsPopover() {
                                             <p className="text-xs text-muted-foreground line-clamp-2">
                                                 {notification.message}
                                             </p>
-                                            <p className="text-[10px] text-muted-foreground/60 pt-1">
+                                            <p className="text-[11px] text-muted-foreground/60 pt-1">
                                                 {formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}
                                             </p>
                                         </div>

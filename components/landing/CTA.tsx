@@ -1,56 +1,80 @@
-import { Button } from "@/components/ui/button"
-import Image from "next/image"
-import { ArrowRight } from "lucide-react"
+"use client"
+
+import Link from "next/link"
+import { motion, useScroll, useTransform } from "framer-motion"
+import { useRef } from "react"
+
+import { primaryButton } from "@/components/marketing/buttons"
+import { Clay, Clouds, type ArtName } from "@/components/marketing/Clay"
+import { Title } from "@/components/marketing/Title"
+import { useRoomy } from "@/components/marketing/useRoomy"
+import { cn } from "@/lib/utils"
+
+/* [art, left, top, width, side it leaves to] in vw */
+const CURTAIN: [ArtName, number, number, number, 1 | -1][] = [
+  ["cloud-b", -9, 9, 46, -1],
+  ["cloud-a", 24, 15, 40, -1],
+  ["cloud-b", 52, 8, 50, 1],
+  ["cloud-a", 74, 19, 38, 1],
+  ["cloud-a", -12, 25, 42, -1],
+  ["cloud-b", 14, 29, 48, -1],
+  ["cloud-b", 46, 27, 52, 1],
+  ["cloud-b", -14, 38, 50, -1],
+  ["cloud-a", 28, 40, 44, -1],
+  ["cloud-b", 60, 37, 52, 1],
+  ["cloud-b", 26, 19, 50, 1],
+  ["cloud-a", -6, -5, 36, -1],
+  ["cloud-b", 20, -7, 40, -1],
+  ["cloud-a", 50, -6, 36, 1],
+  ["cloud-b", 74, -7, 42, 1],
+]
 
 export function CTA() {
-    return (
-        <section className="py-24 px-4 md:px-8 relative">
-            <div className="container mx-auto max-w-7xl relative">
-                <div className="bg-card border border-border shadow-xl rounded-[48px] p-8 md:p-20 text-center relative overflow-hidden flex flex-col items-center justify-center min-h-[500px]">
-                    {/* Decorative Clay Element - Bottom Left as requested */}
-                    <div className="absolute bottom-[-90px] right-[-5px] md:bottom-[-140px] md:right-[-20px] w-96 h-96 md:w-[600px] md:h-[600px] z-10 pointer-events-none opacity-100 block">
-                        <Image
-                            src="/assets/claytoys/tech_arena.png"
-                            alt="Tech Arena Clay Toy"
-                            width={600}
-                            height={600}
-                            className="object-contain w-full h-full drop-shadow-2xl "
-                        />
-                    </div>
+  const section = useRef<HTMLElement>(null)
+  const roomy = useRoomy()
+  const { scrollYProgress } = useScroll({ target: section, offset: ["start end", "end end"] })
+  const rocketX = useTransform(scrollYProgress, [0.1, 1], ["-30vw", "82vw"])
+  const rocketY = useTransform(scrollYProgress, [0.1, 0.55, 1], [90, 16, 0])
+  const leftX = useTransform(scrollYProgress, [0.42, 0.78], ["0vw", "-85vw"])
+  const rightX = useTransform(scrollYProgress, [0.42, 0.78], ["0vw", "85vw"])
+  const crowdY = useTransform(scrollYProgress, [0, 1], ["16%", "0%"])
 
-                    <div className="absolute top-[-60px] left-[-40px] md:top-[-200px] md:left-[-10px] w-48 h-48 md:w-[300px] md:h-[600px] z-10 pointer-events-none opacity-100 hidden lg:block">
-                        <Image
-                            src="/assets/claytoys/6.png"
-                            alt="Tech Arena Clay Toy"
-                            width={600}
-                            height={600}
-                            className="object-contain w-full h-full drop-shadow-2xl "
-                        />
-                    </div>
-
-                    <div className="relative z-10 max-w-3xl h-[500px] md:h-[400px] mx-auto space-y-4 md:space-y-8">
-                        <h2 className="text-3xl md:text-6xl font-bold tracking-tight text-foreground leading-tight">
-                            Ready to build your <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-600">
-                                verified portfolio?
-                            </span>
-                        </h2>
-
-                        <p className="text-sm md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                            Stop endless tutorial loops. Build real software, get automated AI reviews, showcase your work, and discuss with the developer community on DevArena 2.0.
-                        </p>
-
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
-                            <Button size="lg" className="h-12 px-8 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-lg transition-all hover:scale-105">
-                                Start Building Now
-                            </Button>
-                            <Button variant="outline" size="lg" className="h-12 px-8 rounded-full border-border bg-secondary text-foreground hover:bg-secondary/80 font-semibold text-lg transition-all hover:scale-105">
-                                Explore Showcase <ArrowRight className="ml-2 h-5 w-5" />
-                            </Button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    )
+  return (
+    <section ref={section} className="sky relative overflow-hidden rounded-t-[2.5rem] md:rounded-t-[4rem]">
+      <div className="stars absolute inset-0" />
+      <Clouds className="top-[22%]" />
+      {roomy && (
+        <motion.div aria-hidden className="absolute left-0 top-4 w-40" style={{ x: rocketX, y: rocketY, rotate: -14 }}>
+          <Clay name="rocket" className="w-full" sizes="240px" />
+        </motion.div>
+      )}
+      {roomy &&
+        CURTAIN.map(([name, left, top, width, side], i) => (
+          <motion.div
+            key={i}
+            aria-hidden
+            className="pointer-events-none absolute z-20 night-cloud"
+            style={{ left: `${left}vw`, top: `${top}vw`, width: `${width}vw`, x: side < 0 ? leftX : rightX }}
+          >
+            <Clay name={name} className="w-full" sizes="50vw" />
+          </motion.div>
+        ))}
+      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-5 pt-24 text-center md:pt-40">
+        <Title className="text-[clamp(3rem,8vw,6rem)] leading-[0.9] md:text-[clamp(3rem,8vw,6rem)]">They saved you a spot</Title>
+        <p className="mt-5 max-w-md text-xl font-medium leading-snug">
+          You already built something. Give it a page people can watch, read and reply to.
+        </p>
+        <Link href="/sign-up" className={cn(primaryButton, "mt-7 h-14 px-9 text-xl")}>
+          Create account
+        </Link>
+      </div>
+      <motion.div
+        className="relative left-1/2 -mt-4 w-[max(100%,46rem)] md:-mt-16"
+        style={{ x: "-50%", y: roomy ? crowdY : 0 }}
+      >
+        <Clay name="crowd" className="landscape w-full" sizes="100vw" alt="A clay arena with developers gathering outside" />
+        <div className="absolute inset-x-0 bottom-0 -bottom-px h-1/3 bg-gradient-to-t from-[var(--ground)] from-5% to-transparent" />
+      </motion.div>
+    </section>
+  )
 }

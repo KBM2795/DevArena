@@ -106,7 +106,7 @@ export default function PathStep({ selected, onSelect }: PathStepProps) {
                                     {path.icon}
                                 </div>
                                 <div>
-                                    <h3 className="font-semibold text-lg">{path.label}</h3>
+                                    <h3 className="font-display font-semibold text-lg">{path.label}</h3>
                                     <p className="text-muted-foreground text-sm mt-1">
                                         {path.description}
                                     </p>

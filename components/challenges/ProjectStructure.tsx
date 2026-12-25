@@ -59,10 +59,10 @@ export function ProjectStructure({ template, templateUrl }: ProjectStructureProp
     const treeData = template?.template_tree || defaultStructure
 
     return (
-        <Card className="bg-card border-border/50 rounded-3xl overflow-hidden h-full flex flex-col">
+        <Card className="bg-card rounded-2xl overflow-hidden h-full flex flex-col shadow-line">
             <CardHeader className="py-4 px-6 border-b border-border/50 flex flex-row items-center justify-between space-y-0 gap-4">
                 <CardTitle className="text-sm font-bold text-foreground flex items-center gap-2 shrink-0">
-                    <Folder className="h-4 w-4 text-blue-400" />
+                    <Folder className="h-4 w-4 text-info" />
                     Template Structure
                 </CardTitle>
                 <div className="flex items-center gap-1">
@@ -91,7 +91,7 @@ export function ProjectStructure({ template, templateUrl }: ProjectStructureProp
                 {template && (
                     <div className="flex items-center gap-4 mb-4 text-xs text-muted-foreground border-b border-border/50 pb-3">
                         <span className="flex items-center gap-1">
-                            <Pencil className="h-3 w-3 text-green-500" />
+                            <Pencil className="h-3 w-3 text-success" />
                             Editable
                         </span>
                         <span className="flex items-center gap-1">
@@ -144,10 +144,10 @@ function FileTreeNode({ node, level, showEditIndicators }: { node: FileNode, lev
                         {isOpen ? <ChevronDown className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}
                     </span>
                 )}
-                <Icon className={cn("h-4 w-4 shrink-0", node.type === "folder" ? "text-blue-400" : "text-muted-foreground")} />
+                <Icon className={cn("h-4 w-4 shrink-0", node.type === "folder" ? "text-info" : "text-muted-foreground")} />
                 <span className={cn(
                     node.type === "folder" && "font-semibold text-foreground/90",
-                    isEditable && showEditIndicators && "text-green-400",
+                    isEditable && showEditIndicators && "text-success",
                     isReadonly && showEditIndicators && "text-muted-foreground/60"
                 )}>
                     {node.name}
@@ -156,7 +156,7 @@ function FileTreeNode({ node, level, showEditIndicators }: { node: FileNode, lev
                 {showEditIndicators && (
                     <>
                         {isEditable && (
-                            <Pencil className="h-3 w-3 text-green-500 ml-auto" />
+                            <Pencil className="h-3 w-3 text-success ml-auto" />
                         )}
                         {isReadonly && (
                             <Lock className="h-3 w-3 text-muted-foreground/40 ml-auto" />

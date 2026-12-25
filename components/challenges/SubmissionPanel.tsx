@@ -220,9 +220,9 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
 
     if (!isSignedIn) {
         return (
-            <Card className="bg-card border-border/50 rounded-3xl h-full flex flex-col justify-center items-center p-8 text-center">
+            <Card className="bg-card rounded-2xl h-full flex flex-col justify-center items-center p-8 text-center shadow-line">
                 <Info className="h-10 w-10 text-muted-foreground/40 mb-3" />
-                <h3 className="text-lg font-bold text-foreground">Join DevArena</h3>
+                <h3 className="font-display text-lg font-semibold text-foreground">Join DevArena</h3>
                 <p className="text-muted-foreground text-sm max-w-xs mt-1 mb-4">
                     Sign in to submit your project solution and earn showcase contributions.
                 </p>
@@ -232,7 +232,7 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
 
     if (loading) {
         return (
-            <Card className="bg-card border-border/50 rounded-3xl h-full flex flex-col items-center justify-center py-16">
+            <Card className="bg-card rounded-2xl h-full flex flex-col items-center justify-center py-16 shadow-line">
                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
                 <span className="text-xs text-muted-foreground mt-2">Checking your submissions...</span>
             </Card>
@@ -242,10 +242,10 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
     // Showcase view mode: when submission exists and editMode is false
     if (submission && !editMode) {
         return (
-            <Card className="bg-card border-border/50 rounded-3xl h-full flex flex-col relative overflow-hidden">
+            <Card className="bg-card rounded-2xl h-full flex flex-col relative overflow-hidden shadow-line">
                 <div className="absolute inset-0 bg-primary/5 pointer-events-none" />
                 <CardHeader className="pb-3">
-                    <CardTitle className="flex items-center gap-2 text-green-400">
+                    <CardTitle className="flex items-center gap-2 text-success">
                         <CheckCircle2 className="h-5 w-5" />
                         Project Showcase Submitted
                     </CardTitle>
@@ -257,7 +257,7 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                 <CardContent className="flex-1 space-y-4">
                     <div className="bg-muted/30 border border-border/20 p-4 rounded-2xl space-y-2">
                         <div className="flex justify-between items-start">
-                            <h3 className="font-bold text-foreground text-base">{submission.title}</h3>
+                            <h3 className="font-display font-semibold text-foreground text-base">{submission.title}</h3>
                             <div className="flex items-center gap-1.5 shrink-0">
                                 <Button
                                     variant="ghost"
@@ -272,7 +272,7 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                                     variant="ghost"
                                     size="sm"
                                     onClick={handleDelete}
-                                    className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-red-500 hover:bg-red-500/5 gap-1.5"
+                                    className="h-8 px-2.5 rounded-full text-xs text-muted-foreground hover:text-destructive hover:bg-destructive/5 gap-1.5"
                                 >
                                     <Trash2 className="h-3.5 w-3.5" />
                                     Delete
@@ -287,7 +287,7 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                     </div>
 
                     <div className="flex gap-2 w-full">
-                        <Button variant="outline" size="sm" className="flex-1 rounded-xl h-10 border-border/50 hover:bg-muted" asChild>
+                        <Button variant="outline" size="sm" className="flex-1 h-10 hover:bg-muted" asChild>
                             <a href={submission.repo_url} target="_blank" rel="noopener noreferrer" className="gap-2">
                                 <Github className="h-4 w-4" />
                                 Repository
@@ -295,9 +295,9 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                             </a>
                         </Button>
                         {submission.video_url && (
-                            <Button variant="outline" size="sm" className="flex-1 rounded-xl h-10 border-border/50 hover:bg-muted" asChild>
+                            <Button variant="outline" size="sm" className="flex-1 h-10 hover:bg-muted" asChild>
                                 <a href={submission.video_url} target="_blank" rel="noopener noreferrer" className="gap-2">
-                                    <Video className="h-4 w-4 text-red-500" />
+                                    <Video className="h-4 w-4 text-destructive" />
                                     Demo Video
                                     <ExternalLink className="h-3 w-3" />
                                 </a>
@@ -316,7 +316,7 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
 
     // Submit / Edit form view
     return (
-        <Card className="bg-card border-border/50 rounded-3xl h-full flex flex-col">
+        <Card className="bg-card rounded-2xl h-full flex flex-col shadow-line">
             <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-foreground font-bold">
                     <Github className="h-5 w-5 text-primary" />
@@ -364,15 +364,15 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                     <div className="space-y-1.5">
                         <div className="flex justify-between items-center">
                             <Label className="text-foreground/80 text-xs font-semibold">
-                                Video Demo <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                                Video Demo <span className="text-muted-foreground font-normal text-[11px]">(Optional)</span>
                             </Label>
                             <div className="flex gap-1.5 bg-muted/40 p-0.5 rounded-lg border border-border/40">
                                 <button
                                     type="button"
                                     onClick={() => setUploadMode("link")}
-                                    className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                    className={`px-2 py-0.5 text-[11px] font-bold rounded-md transition-all ${
                                         uploadMode === "link"
-                                            ? "bg-primary text-primary-foreground shadow-sm"
+                                            ? "bg-primary text-primary-foreground"
                                             : "text-muted-foreground hover:text-foreground"
                                     }`}
                                 >
@@ -381,9 +381,9 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                                 <button
                                     type="button"
                                     onClick={() => setUploadMode("file")}
-                                    className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                    className={`px-2 py-0.5 text-[11px] font-bold rounded-md transition-all ${
                                         uploadMode === "file"
-                                            ? "bg-primary text-primary-foreground shadow-sm"
+                                            ? "bg-primary text-primary-foreground"
                                             : "text-muted-foreground hover:text-foreground"
                                     }`}
                                 >
@@ -412,7 +412,7 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                                             <Video className="h-4 w-4 text-primary shrink-0" />
                                             <div className="min-w-0">
                                                 <p className="text-xs font-bold text-foreground truncate">{videoFile.name}</p>
-                                                <p className="text-[10px] text-muted-foreground">
+                                                <p className="text-[11px] text-muted-foreground">
                                                     {(videoFile.size / (1024 * 1024)).toFixed(2)} MB
                                                 </p>
                                             </div>
@@ -421,7 +421,7 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                                             type="button"
                                             variant="ghost"
                                             size="icon"
-                                            className="h-8 w-8 rounded-full text-muted-foreground hover:text-red-500 hover:bg-red-500/5"
+                                            className="h-8 w-8 rounded-full text-muted-foreground hover:text-destructive hover:bg-destructive/5"
                                             onClick={() => setVideoFile(null)}
                                         >
                                             <Trash2 className="h-4 w-4" />
@@ -440,7 +440,7 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                                         />
                                         <UploadCloud className="h-7 w-7 text-muted-foreground group-hover:text-primary transition-colors mb-1" />
                                         <p className="text-xs font-semibold text-foreground">Choose video demo file</p>
-                                        <p className="text-[10px] text-muted-foreground mt-0.5">MP4, WebM or MOV (Max 100MB)</p>
+                                        <p className="text-[11px] text-muted-foreground mt-0.5">MP4, WebM or MOV (Max 100MB)</p>
                                     </div>
                                 )}
                             </div>
@@ -450,7 +450,7 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                     {/* Description (Optional) */}
                     <div className="space-y-1.5">
                         <Label htmlFor="description" className="text-foreground/80 text-xs font-semibold flex items-center gap-1">
-                            Description <span className="text-muted-foreground font-normal text-[10px]">(Optional)</span>
+                            Description <span className="text-muted-foreground font-normal text-[11px]">(Optional)</span>
                         </Label>
                         <textarea
                             id="description"
@@ -463,7 +463,7 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                     </div>
 
                     {errorMsg && (
-                        <div className="rounded-xl bg-red-500/10 border border-red-500/20 p-3 text-xs text-red-300 flex gap-2 items-start">
+                        <div className="rounded-xl bg-destructive/10 border border-destructive/20 p-3 text-xs text-destructive flex gap-2 items-start">
                             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
                             <p>{errorMsg}</p>
                         </div>
@@ -474,7 +474,7 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                     <Button
                         type="submit"
                         disabled={submitting}
-                        className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl font-bold h-11 text-sm"
+                        className="flex-1 font-bold h-11 text-sm"
                     >
                         {submitting ? (
                             <>
@@ -491,7 +491,7 @@ export function SubmissionPanel({ challengeId, maxScore, isSolved }: SubmissionP
                         <Button
                             type="button"
                             variant="outline"
-                            className="bg-muted border-0 hover:bg-muted/80 rounded-xl h-11"
+                            className="bg-muted hover:bg-muted/80 h-11"
                             onClick={() => setEditMode(false)}
                             disabled={submitting}
                         >

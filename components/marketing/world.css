@@ -1,0 +1,361 @@
+/* The public pages: a clay world with a day (light) and a night (dark).
+   Everything is scoped to .marketing so the dashboard keeps its own theme. */
+
+.marketing {
+  --background: #f3f8fd;
+  --foreground: #17203a;
+  --card: #ffffff;
+  --card-foreground: #17203a;
+  --popover: #ffffff;
+  --popover-foreground: #17203a;
+  --primary: #c93a27;
+  --primary-foreground: #ffffff;
+  --secondary: #e5eef8;
+  --secondary-foreground: #17203a;
+  --muted: #e8f0f9;
+  --muted-foreground: #525f7a;
+  --accent: #e8f0f9;
+  --accent-foreground: #17203a;
+  --border: #d5e1ee;
+  --input: #c4d3e4;
+  --ring: #2563b8;
+  --points: #a35f00;
+
+  --sky-top: #6fb9ef;
+  --sky-low: #dff1fd;
+  --grass: #7ba873;
+  --field: #bfe0b0;
+  --field-ink: #17301a;
+  --ground: #2f6a35;
+  --blue: #cde5fb;
+  --yellow: #ffdf9b;
+  --green: #cbeabf;
+  --violet: #e2d6fa;
+  --ribbon: #f5bf3f;
+
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.dark .marketing {
+  --background: #000000;
+  --foreground: #fafafa;
+  --card: #101010;
+  --card-foreground: #fafafa;
+  --popover: #141414;
+  --popover-foreground: #fafafa;
+  --primary: #ff8063;
+  --primary-foreground: #240c06;
+  --secondary: #1c1c1c;
+  --secondary-foreground: #fafafa;
+  --muted: #1a1a1a;
+  --muted-foreground: #a6a6a6;
+  --accent: #222222;
+  --accent-foreground: #fafafa;
+  --border: #272727;
+  --input: #333333;
+  --ring: #8fbcff;
+  --points: #ffcb4d;
+
+  --sky-top: #000000;
+  --sky-low: #141414;
+  --grass: #2c4a3e;
+  --field: #0e1f15;
+  --field-ink: #e6f5e4;
+  --ground: #0a1a12;
+  --blue: #181818;
+  --yellow: #2e2209;
+  --green: #12281a;
+  --violet: #202020;
+  --ribbon: #e0a72c;
+}
+
+/* --- light on the clay --- */
+.sky {
+  background: linear-gradient(var(--sky-top), var(--sky-low) 75%);
+}
+.landscape,
+.clay {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.dark .clay {
+  filter: brightness(0.9);
+}
+.dark .clay.landscape {
+  filter: brightness(0.5) saturate(0.85) hue-rotate(14deg);
+}
+.stars {
+  opacity: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 28% 62%, #fff, transparent),
+    radial-gradient(2px 2px at 44% 30%, #ffe9b8, transparent),
+    radial-gradient(1px 1px at 61% 74%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 76% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 52%, #cfe0ff, transparent);
+  background-size: 260px 220px;
+}
+.dark .stars {
+  opacity: 0.85;
+}
+
+/* --- clay buttons: a raised edge that presses in --- */
+.clay-btn {
+  box-shadow:
+    inset 0 2px 1px rgb(255 255 255 / 0.4),
+    inset 0 -4px 0 rgb(0 0 0 / 0.16),
+    0 8px 16px -8px rgb(10 16 40 / 0.45);
+  transition:
+    transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.18s;
+}
+.clay-btn:hover {
+  transform: translateY(-2px);
+}
+.clay-btn:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 rgb(0 0 0 / 0.16),
+    0 2px 6px -3px rgb(10 16 40 / 0.45);
+}
+
+/* --- hero: static by default, pinned walk-in on roomy screens --- */
+.walk-stage {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: clip;
+}
+.walk-window {
+  position: relative;
+  margin-top: -5rem;
+  padding: 0 1.25rem 5rem;
+}
+.walk-anchor {
+  position: absolute;
+  top: calc(max(100svh, 640px) - 11rem);
+}
+@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .walk {
+    height: 250vh;
+  }
+  .walk-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+  .walk-stage {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    min-height: 0;
+  }
+  .walk-window {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 4.5rem 2rem 1rem;
+    transform: translateY(110vh);
+    pointer-events: none;
+  }
+  .walk-window > * {
+    pointer-events: auto;
+  }
+  .walk-anchor {
+    top: calc(100% - 100svh);
+  }
+}
+
+/* --- FAQ answers slide open where the browser supports it --- */
+.faq::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    content-visibility 0.35s allow-discrete;
+}
+.faq[open]::details-content {
+  height: auto;
+}
+
+html.day-night::view-transition-old(root),
+html.day-night::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.marketing) {
+    scroll-behavior: smooth;
+    interpolate-size: allow-keywords;
+  }
+  .float {
+    animation: float var(--float-time, 7s) ease-in-out var(--float-delay, 0s) infinite alternate;
+  }
+  .drift {
+    animation: drift var(--drift-time, 60s) linear var(--drift-delay, 0s) infinite;
+  }
+  .pop {
+    animation: pop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) var(--pop-delay, 0s) both;
+  }
+  .bob {
+    animation: bob 0.9s ease-in-out infinite alternate;
+  }
+  .rock {
+    animation: rock 5s ease-in-out infinite alternate;
+  }
+  .marquee {
+    animation: marquee 48s linear infinite;
+  }
+  .marquee-wrap:hover .marquee {
+    animation-play-state: paused;
+  }
+  .stars {
+    animation: twinkle 5s ease-in-out infinite alternate;
+  }
+  .pixel-run {
+    animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+}
+
+@keyframes float {
+  from { transform: translateY(-9px) rotate(-5deg); }
+  to { transform: translateY(11px) rotate(6deg); }
+}
+@keyframes drift {
+  from { transform: translateX(-30vw); }
+  to { transform: translateX(125vw); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(40%) scale(0.6, 0.4); }
+}
+@keyframes bob {
+  from { transform: translateY(3px) rotate(-5deg); }
+  to { transform: translateY(-7px) rotate(5deg); }
+}
+@keyframes rock {
+  from { transform: rotate(-2deg) scale(1.12); }
+  to { transform: rotate(2deg) scale(1.12); }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes twinkle {
+  from { background-position: 0 0; filter: brightness(0.7); }
+  to { background-position: 0 0; filter: brightness(1.3); }
+}
+
+/* ================= second layer: texture and character ================= */
+
+.marketing { --pit: #a9c9ec; }
+.dark .marketing { --pit: #111111; }
+
+/* Speckled grain, so flat colour reads as material. */
+.grain::after,
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.32;
+  mix-blend-mode: soft-light;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.6' intercept='-.8'/%3E%3CfeFuncG type='linear' slope='2.6' intercept='-.8'/%3E%3CfeFuncB type='linear' slope='2.6' intercept='-.8'/%3E%3CfeFuncA type='discrete' tableValues='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+.puck {
+  background:
+    radial-gradient(circle at 32% 24%, rgb(255 255 255 / 0.5), transparent 42%),
+    radial-gradient(circle at 60% 85%, rgb(0 0 0 / 0.18), transparent 55%),
+    var(--puck);
+  box-shadow:
+    inset 0 3px 3px rgb(255 255 255 / 0.45),
+    inset 0 -9px 12px -3px rgb(0 0 0 / 0.25),
+    0 12px 16px -9px rgb(10 16 40 / 0.55);
+}
+.puck[aria-pressed="true"] {
+  outline: 5px solid var(--card);
+  outline-offset: -11px;
+}
+.puck:focus-visible {
+  outline: 4px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 1.15s cubic-bezier(0.22, 1.3, 0.36, 1) both;
+    transform-origin: 50% 100%;
+  }
+  .clay-btn:hover {
+    animation: jelly 0.55s ease-out;
+  }
+  .sway {
+    transform-origin: 50% 96%;
+    animation: sway 3.6s ease-in-out var(--sway-delay, 0s) infinite alternate;
+  }
+  .crawl {
+    animation: crawl 0.32s ease-in-out infinite alternate;
+  }
+  .marquee-back {
+    animation: marquee 56s linear infinite reverse;
+  }
+  .dark .comet {
+    animation: comet 9s ease-in var(--comet-delay, 2s) infinite;
+  }
+}
+
+.comet {
+  position: absolute;
+  width: 130px;
+  height: 3px;
+  border-radius: 3px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #fff6d8);
+}
+
+@keyframes rise {
+  0% { transform: translateY(46%) scale(1.04, 0.6); }
+  65% { transform: translateY(-2%) scale(0.99, 1.03); }
+  100% { transform: none; }
+}
+@keyframes jelly {
+  0% { scale: 1 1; }
+  30% { scale: 1.07 0.92; }
+  55% { scale: 0.96 1.05; }
+  78% { scale: 1.02 0.98; }
+  100% { scale: 1 1; }
+}
+@keyframes sway {
+  from { transform: rotate(-2.6deg) skewX(-1deg); }
+  to { transform: rotate(3deg) skewX(1.5deg); }
+}
+@keyframes crawl {
+  from { transform: translateY(0) rotate(-3deg); }
+  to { transform: translateY(-2.5px) rotate(3deg); }
+}
+@keyframes comet {
+  0% { opacity: 0; transform: rotate(28deg) translateX(0); }
+  2% { opacity: 1; }
+  9% { opacity: 0; transform: rotate(28deg) translateX(620px); }
+  100% { opacity: 0; transform: rotate(28deg) translateX(620px); }
+}
+
+.ribbon {
+  box-shadow:
+    inset 0 5px 0 rgb(255 255 255 / 0.28),
+    inset 0 -6px 0 rgb(0 0 0 / 0.14),
+    0 18px 30px -18px rgb(10 16 40 / 0.6);
+}
+.marquee-wrap:hover .marquee-back { animation-play-state: paused; }
+
+.dark .night-cloud { filter: brightness(0.32) grayscale(1); }

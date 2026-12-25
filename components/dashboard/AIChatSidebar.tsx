@@ -53,7 +53,7 @@ export function AIChatSidebar({ children }: { children: React.ReactNode }) {
             <SheetTrigger asChild>
                 {children}
             </SheetTrigger>
-            <SheetContent className="w-full sm:w-[540px] flex flex-col bg-card border-l-0 sm:border-l border-border p-0 shadow-2xl h-[100dvh]">
+            <SheetContent className="w-full sm:w-[540px] flex flex-col bg-card border-l-0 sm:border-l p-0 h-[100dvh] shadow-float">
                 {/* Header */}
                 <SheetHeader className="p-4 sm:p-6 border-b border-border bg-secondary/30 shrink-0">
                     <SheetTitle className="flex items-center gap-3">
@@ -65,8 +65,8 @@ export function AIChatSidebar({ children }: { children: React.ReactNode }) {
                             <span className="font-bold text-lg">Arena Assistant</span>
                             <span className="text-xs text-muted-foreground flex items-center gap-1.5">
                                 <span className="relative flex h-2 w-2">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
                                 </span>
                                 {isStreaming ? "Thinking..." : "Online & Ready"}
                             </span>
@@ -91,7 +91,7 @@ export function AIChatSidebar({ children }: { children: React.ReactNode }) {
 
                             {/* Bubble */}
                             <div className={`flex flex-col max-w-[85%] space-y-1 ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
-                                <div className={`px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm ${msg.role === 'user'
+                                <div className={`px-4 py-3 rounded-2xl text-sm leading-relaxed ${msg.role === 'user'
                                     ? 'bg-primary text-primary-foreground rounded-tr-sm'
                                     : 'bg-secondary/70 border border-border text-foreground rounded-tl-sm'
                                     }`}>
@@ -105,7 +105,7 @@ export function AIChatSidebar({ children }: { children: React.ReactNode }) {
                                         getMessageText(msg)
                                     )}
                                 </div>
-                                <span className="text-[10px] text-muted-foreground px-1 opacity-70">
+                                <span className="text-[11px] text-muted-foreground px-1 opacity-70">
                                     {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                 </span>
                             </div>
@@ -119,7 +119,7 @@ export function AIChatSidebar({ children }: { children: React.ReactNode }) {
                                 <Bot className="h-5 w-5" />
                             </div>
                             <div className="flex flex-col max-w-[85%] space-y-1 items-start">
-                                <div className="px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm bg-secondary/70 border border-border text-foreground rounded-tl-sm">
+                                <div className="px-4 py-3 rounded-2xl text-sm leading-relaxed bg-secondary/70 border border-border text-foreground rounded-tl-sm">
                                     <div className="flex items-center gap-2 text-muted-foreground">
                                         <Loader2 className="h-4 w-4 animate-spin" />
                                         <span className="text-xs">Thinking...</span>
@@ -136,7 +136,7 @@ export function AIChatSidebar({ children }: { children: React.ReactNode }) {
                                 <Bot className="h-5 w-5" />
                             </div>
                             <div className="flex flex-col max-w-[85%] space-y-2 items-start">
-                                <div className="px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm bg-destructive/5 border border-destructive/10 text-destructive rounded-tl-sm">
+                                <div className="px-4 py-3 rounded-2xl text-sm leading-relaxed bg-destructive/5 border border-destructive/10 text-destructive rounded-tl-sm">
                                     Something went wrong. Please try again.
                                 </div>
                                 <Button
@@ -154,7 +154,7 @@ export function AIChatSidebar({ children }: { children: React.ReactNode }) {
                 </div>
 
                 {/* Input Area */}
-                <div className="p-3 sm:p-4 bg-card border-t border-border shrink-0">
+                <div className="p-3 sm:p-4 bg-card border-t shrink-0 shadow-line">
                     <div className="relative flex items-end gap-2 bg-secondary/60 p-2 rounded-xl border border-border focus-within:border-primary/50 focus-within:ring-1 focus-within:ring-primary/20 transition-all">
                         <Input
                             placeholder="Ask about code..."
@@ -173,7 +173,7 @@ export function AIChatSidebar({ children }: { children: React.ReactNode }) {
                             size="icon"
                             onClick={handleSend}
                             disabled={!input.trim() || isStreaming || isLoading}
-                            className="shrink-0 h-10 w-10 rounded-lg bg-primary hover:bg-primary/90 transition-all shadow-lg hover:shadow-primary/25"
+                            className="shrink-0 h-10 w-10 transition-all hover:shadow-primary/25"
                         >
                             {isStreaming || isLoading ? (
                                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -183,7 +183,7 @@ export function AIChatSidebar({ children }: { children: React.ReactNode }) {
                         </Button>
                     </div>
                     <div className="text-center mt-2 hidden sm:block">
-                        <span className="text-[10px] text-muted-foreground/60">
+                        <span className="text-[11px] text-muted-foreground/60">
                             Powered by Gemini · AI can make mistakes. Review generated code.
                         </span>
                     </div>

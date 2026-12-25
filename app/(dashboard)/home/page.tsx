@@ -76,8 +76,6 @@ const HomePage = () => {
 
   return (
     <div className="relative isolate min-h-[calc(100vh-theme(spacing.20))]">
-      {/* Background Gradients/Accents */}
-      <div className="fixed top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none -z-10" />
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 h-full">
 
@@ -102,7 +100,7 @@ const HomePage = () => {
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-5 w-5 text-primary" />
-                <h3 className="text-lg font-bold">Recommended for You</h3>
+                <h3 className="font-display text-lg font-semibold">Recommended for You</h3>
               </div>
               <Link
                 href="/challenges?tab=starter-pack"
@@ -133,7 +131,7 @@ const HomePage = () => {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-12 bg-card rounded-2xl border border-border shadow-sm">
+              <div className="text-center py-12 bg-card rounded-2xl shadow-line">
                 <Sparkles className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
                 <p className="text-muted-foreground">
                   Complete your onboarding to get personalized challenge recommendations!
